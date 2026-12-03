@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muscle Manual Midterm Studio — Verified O·I·A·N, Public-Domain Plates & Anki SRS</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-solid: #ffffff;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, 0.11);
+    --red: #ff3b30;
+    --orange: #ff9500;
+    --green: #34c759;
+    --border: rgba(0, 0, 0, 0.09);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.12);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --transition: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 245, 247, 0.86);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+  }
+
+  .topbar-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0071e3, #34aadc);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+  }
+
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand p {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .segmented-nav {
+    display: inline-flex;
+    background: rgba(118, 118, 128, 0.12);
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 16px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.28s var(--transition);
+  }
+
+  .nav-btn.active {
+    background: var(--surface-solid);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-weight: 600;
+  }
+
+  main {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 26px 24px 80px;
+  }
+
+  .view-panel {
+    display: none;
+    animation: fadeSlideUp 0.4s var(--transition) forwards;
+  }
+
+  .view-panel.active { display: block; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--transition), box-shadow 0.25s var(--transition);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+
+  .stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-top: 2px;
+  }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 440px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text-secondary);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.22s var(--transition);
+  }
+
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 3px 10px rgba(0, 113, 227, 0.25);
+  }
+
+  .muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 18px;
+  }
+
+  .muscle-card {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.28s var(--transition), box-shadow 0.28s var(--transition), border-color 0.28s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .muscle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0, 113, 227, 0.28);
+  }
+
+  .m-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .m-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .m-sub {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .m-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .visual-switcher {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eef2f6;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 4px;
+  }
+
+  .vis-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .vis-tab.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .muscle-diagram-box {
+    background: linear-gradient(180deg, #f8f9fc 0%, #f1f4f9 100%);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .muscle-diagram-box svg {
+    width: 100%;
+    height: 92px;
+    display: block;
+  }
+
+  .plate-box {
+    display: none;
+    background: #faf8f5;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .plate-box.active { display: block; }
+  .schematic-box.hidden { display: none; }
+
+  .plate-box img {
+    max-width: 100%;
+    max-height: 210px;
+    border-radius: 8px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .plate-caption {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  .fiber-pulse {
+    animation: fiberFlow 2.6s ease-in-out infinite;
+  }
+
+  @keyframes fiberFlow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  .oia-row {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 8px;
+    font-size: 13px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .oia-tag {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-top: 2px;
+  }
+
+  .tag-o { color: #d93829; }
+  .tag-i { color: #0066cc; }
+  .tag-a { color: #248a3d; }
+  .tag-n { color: #8944ab; }
+
+  .atlas-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .atlas-layout { grid-template-columns: 1fr; }
+  }
+
+  .svg-stage {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .view-toggle button {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+  }
+
+  .view-toggle button.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  svg.body-map {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    user-select: none;
+  }
+
+  .muscle-zone {
+    cursor: pointer;
+    transition: fill 0.25s ease, opacity 0.25s ease;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+  }
+
+  .muscle-zone:hover {
+    filter: brightness(1.1);
+    stroke: #1d1d1f;
+    stroke-width: 2.2;
+  }
+
+  .muscle-zone.selected {
+    fill: #0071e3 !important;
+    stroke: #1d1d1f;
+    stroke-width: 2.5;
+    animation: pulseZone 1.8s infinite ease-in-out;
+  }
+
+  @keyframes pulseZone {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.78; }
+  }
+
+  .atlas-inspector {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .anki-wrapper { max-width: 780px; margin: 0 auto; }
+
+  .anki-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    background: var(--surface-solid);
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  .anki-select {
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .anki-counts {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cnt-new { color: var(--accent); }
+  .cnt-learn { color: var(--red); }
+  .cnt-due { color: var(--green); }
+
+  .flashcard-scene {
+    perspective: 1400px;
+    height: 460px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+
+  .flashcard-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.62s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .flashcard-3d.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafe 100%);
+    overflow-y: auto;
+  }
+
+  .card-front-center {
+    text-align: center;
+    margin: auto 0;
+  }
+
+  .card-front-center h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+  }
+
+  .card-prompt-type {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .anki-ratings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .rate-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.18s var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .rate-btn:hover { transform: translateY(-2px); }
+  .rate-btn span { font-size: 11px; opacity: 0.9; font-weight: 500; }
+
+  .btn-again { background: var(--red); }
+  .btn-hard { background: var(--orange); }
+  .btn-good { background: var(--accent); }
+  .btn-easy { background: var(--green); }
+
+  .show-ans-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    background: var(--text);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .quiz-box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .quiz-option {
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    margin-top: 10px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s var(--transition);
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .quiz-option.correct {
+    border-color: var(--green);
+    background: rgba(52, 199, 89, 0.14);
+    color: #166534;
+    font-weight: 600;
+  }
+
+  .quiz-option.wrong {
+    border-color: var(--red);
+    background: rgba(255, 59, 48, 0.13);
+    color: #991b1b;
+  }
+
+  .rationale-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-size: 13.5px;
+    display: none;
+  }
+
+  .primary-action {
+    margin-top: 18px;
+    padding: 11px 22px;
+    border-radius: 11px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kbd-hint {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>Muscle Manual Midterm Studio</h1>
+        <p>Verified O · I · A · N Database, Public-Domain Gray's Plates & Anki SRS</p>
+      </div>
+    </div>
+
+    <nav class="segmented-nav" role="tablist">
+      <button class="nav-btn active" data-tab="explorer">Muscle Explorer</button>
+      <button class="nav-btn" data-tab="atlas">Interactive Body Atlas</button>
+      <button class="nav-btn" data-tab="anki">Anki Flashcards</button>
+      <button class="nav-btn" data-tab="quiz">Midterm Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Verified Muscles</div>
+      <div class="stat-val" id="statTotalMuscles">0</div>
+      <div class="stat-sub">Line-of-Pull SVG + Gray's Plate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Anki Card Deck</div>
+      <div class="stat-val" id="statTotalCards">0</div>
+      <div class="stat-sub">O/I/A, Reverse Action & Innervation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Mastered Cards</div>
+      <div class="stat-val" id="statMastered" style="color: var(--green);">0</div>
+      <div class="stat-sub">Saved Automatically in Browser</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Midterm Quiz Score</div>
+      <div class="stat-val" id="statQuizScore" style="color: var(--accent);">0%</div>
+      <div class="stat-sub" id="statQuizCount">0 Questions Answered</div>
+    </div>
+  </section>
+
+  <!-- TAB 1: MUSCLE EXPLORER -->
+  <section id="tab-explorer" class="view-panel active">
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="muscleSearch" placeholder="Search muscle, origin, insertion, action, or nerve..." />
+      </div>
+      <div class="group-pills" id="groupPills"></div>
+    </div>
+    <div class="muscle-grid" id="muscleGrid"></div>
+  </section>
+
+  <!-- TAB 2: INTERACTIVE BODY ATLAS -->
+  <section id="tab-atlas" class="view-panel">
+    <div class="atlas-layout">
+      <div class="svg-stage">
+        <div class="view-toggle">
+          <button id="btnViewAnterior" class="active">Anterior View</button>
+          <button id="btnViewPosterior">Posterior View</button>
+          <button id="btnViewPlate">Full-Body Gray's Plate</button>
+        </div>
+        <div id="svgContainer"></div>
+        <p style="font-size:12px; color:var(--text-secondary); margin-top:10px;">
+          Click any anatomical region to inspect its muscles, schematics, and public-domain plates.
+        </p>
+      </div>
+
+      <div class="atlas-inspector" id="atlasInspector">
+        <span class="m-badge" id="atlasRegionBadge">Regional Muscle Map</span>
+        <h2 id="atlasRegionTitle" style="margin:8px 0 4px; font-size:22px;">Select a Muscle Region</h2>
+        <p id="atlasRegionDesc" style="color:var(--text-secondary); font-size:13.5px; margin-bottom:16px;"></p>
+        <div id="atlasMuscleList" style="display:flex; flex-direction:column; gap:12px; max-height:560px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ANKI FLASHCARDS -->
+  <section id="tab-anki" class="view-panel">
+    <div class="anki-wrapper">
+      <div class="anki-toolbar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="ankiGroupFilter" class="anki-select"></select>
+          <select id="ankiModeFilter" class="anki-select">
+            <option value="all">All Card Types (O/I, Action, Nerve)</option>
+            <option value="oia">Origin, Insertion & Action</option>
+            <option value="action">Reverse: Action &#8594; Muscle</option>
+            <option value="nerve">Innervation (Nerve Supply)</option>
+          </select>
+        </div>
+        <div class="anki-counts">
+          <span class="cnt-new" id="ankiNewCount">New: 0</span>
+          <span class="cnt-learn" id="ankiLearnCount">Learning: 0</span>
+          <span class="cnt-due" id="ankiDueCount">Mastered: 0</span>
+          <button id="resetAnkiBtn" style="border:none; background:none; color:var(--text-secondary); text-decoration:underline; cursor:pointer; font-size:12px;">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="flashcard-scene" id="flashcardScene">
+        <div class="flashcard-3d" id="flashcard3D">
+          <div class="card-face front">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary);">
+              <span id="cardGroupLabel">Group</span>
+              <span id="cardNumberLabel">Card 1 / 1</span>
+            </div>
+            <div class="card-front-center">
+              <div class="card-prompt-type" id="cardPromptTag">Recall Origin · Insertion · Action</div>
+              <h2 id="cardFrontText">Loading Deck...</h2>
+              <p id="cardFrontSub" style="color:var(--text-secondary); font-size:14px;"></p>
+            </div>
+            <div style="text-align:center; font-size:12px; color:var(--text-secondary);">
+              Click card or press <strong>Space</strong> to flip
+            </div>
+          </div>
+
+          <div class="card-face back">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 id="cardBackTitle" style="font-size:20px; color:var(--accent);">Muscle Name</h3>
+                <span class="m-badge" id="cardBackSubgroup">Subgroup</span>
+              </div>
+              <div id="cardBackVisual" style="margin-bottom:8px;"></div>
+              <div id="cardBackDetails"></div>
+            </div>
+            <div style="text-align:center; font-size:11.5px; color:var(--text-secondary); margin-top:10px;">
+              Rate your recall below to schedule next review
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ankiShowContainer">
+        <button class="show-ans-btn" id="showAnswerBtn">Show Answer (Space)</button>
+      </div>
+
+      <div class="anki-ratings" id="ankiRatingContainer" style="display:none;">
+        <button class="rate-btn btn-again" data-q="1">Again<span>&lt; 1m (Key 1)</span></button>
+        <button class="rate-btn btn-hard" data-q="2">Hard<span>12h (Key 2)</span></button>
+        <button class="rate-btn btn-good" data-q="3">Good<span>1d (Key 3)</span></button>
+        <button class="rate-btn btn-easy" data-q="4">Easy<span>4d (Key 4)</span></button>
+      </div>
+      <div class="kbd-hint">Keyboard shortcuts: Space = Flip · 1 = Again · 2 = Hard · 3 = Good · 4 = Easy</div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MIDTERM QUIZ -->
+  <section id="tab-quiz" class="view-panel">
+    <div class="quiz-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <span class="m-badge" id="quizCategoryBadge">Midterm Practice Generator</span>
+        <select id="quizGroupSelect" class="anki-select"></select>
+      </div>
+      <h2 id="quizQuestionText" style="font-size:20px; letter-spacing:-0.015em; margin-bottom:14px;">Loading question...</h2>
+      <div id="quizOptionsContainer"></div>
+      <div class="rationale-box" id="quizRationale"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="primary-action" id="nextQuizBtn">Next Question &#8594;</button>
+        <span id="quizStreakLabel" style="font-size:13px; font-weight:600; color:var(--text-secondary);">Streak: 0</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Public-Domain Gray's Anatomy (1918) Plate URLs via Wikimedia Commons
+const GRAYS_PLATES = {
+  mastication: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/0/06/Gray383.png",
+    caption: "Gray's Anatomy (1918) Plate 383 — Pterygoid & Mastication Region (Public Domain)"
+  },
+  head_face: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Muscles_anterior_labeled.png",
+    caption: "Gray's Anatomy / Häggström — Anterior Superficial Musculature (Public Domain)"
+  },
+  neck: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gray384.png",
+    caption: "Gray's Anatomy (1918) Plate 384 — Prevertebral & Deep Cervical Muscles (Public Domain)"
+  },
+  abdomen: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Gray392.png",
+    caption: "Gray's Anatomy (1918) Plate 392 — Anterior & Lateral Abdominal Wall (Public Domain)"
+  },
+  back: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/9/95/Gray409.png",
+    caption: "Gray's Anatomy (1918) Plate 409 — Superficial & Intermediate Back Muscles (Public Domain)"
+  },
+  shoulder_ant: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/d/de/Gray410.png",
+    caption: "Gray's Anatomy (1918) Plate 410 — Anterior Shoulder & Superficial Arm (Public Domain)"
+  },
+  arm_deep: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Gray411.png",
+    caption: "Gray's Anatomy (1918) Plate 411 — Deep Anterior Arm: Coracobrachialis & Brachialis (Public Domain)"
+  },
+  forearm_post: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Gray418.png",
+    caption: "Gray's Anatomy (1918) Plate 418 — Posterior Forearm Extensor Compartment (Public Domain)"
+  },
+  hip_thigh_ant: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Gray430.png",
+    caption: "Gray's Anatomy (1918) Plate 430 — Iliopsoas & Anterior Thigh Compartment (Public Domain)"
+  },
+  leg_foot: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Gray439.png",
+    caption: "Gray's Anatomy (1918) Plate 439 — Deep Posterior Leg & Ankle Tendons (Public Domain)"
+  }
+};
+
+function getPlateForMuscle(m) {
+  if (m.subgroup === "Mastication") return GRAYS_PLATES.mastication;
+  if (m.group === "Head & Face") return GRAYS_PLATES.head_face;
+  if (m.group === "Neck") return GRAYS_PLATES.neck;
+  if (m.subgroup.includes("Abdominal") || m.subgroup.includes("Thoracic")) return GRAYS_PLATES.abdomen;
+  if (m.group === "Torso & Back") return GRAYS_PLATES.back;
+  if (m.name.includes("Coracobrachialis") || m.name.includes("Brachialis")) return GRAYS_PLATES.arm_deep;
+  if (m.group === "Shoulder & Arm") return GRAYS_PLATES.shoulder_ant;
+  if (m.group === "Forearm & Hand") return GRAYS_PLATES.forearm_post;
+  if (m.group === "Pelvis & Hip" || m.group === "Thigh & Knee") return GRAYS_PLATES.hip_thigh_ant;
+  return GRAYS_PLATES.leg_foot;
+}
+
+const MUSCLE_DB = [
+  // ================= 1. HEAD & FACE =================
+  { name: "Frontalis (Epicranius)", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Galea aponeurotica (epicranial aponeurosis) — no bony attachment",
+    insertion: "Skin and subcutaneous tissue of eyebrows and root of nose",
+    action: "Draws scalp anteriorly to raise eyebrows and wrinkle forehead horizontally (surprise expression)",
+    nerve: "Facial nerve (CN VII - temporal branch)" },
+  { name: "Occipitalis (Epicranius)", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Lateral 2/3 of superior nuchal line and external occipital protuberance (EOP)",
+    insertion: "Galea aponeurotica",
+    action: "Draws scalp posteriorly; anchors galea aponeurotica to assist raising eyebrows",
+    nerve: "Facial nerve (CN VII - posterior auricular branch)" },
+  { name: "Orbicularis Oculi", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Nasal process of frontal bone, medial palpebral ligament, and lacrimal crest",
+    insertion: "Circumferentially around orbit; upper and lower eyelids",
+    action: "Closes eye tightly (orbital part), blinks/gently closes eyelid (palpebral part), drains tears",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Corrugator Supercilii", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Medial supraorbital margin of frontal bone",
+    insertion: "Skin of medial portion of eyebrows",
+    action: "Draws eyebrows downward and medially (frowning / vertical glabellar wrinkles)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Procerus", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Nasal bone and upper lateral nasal cartilages",
+    insertion: "Skin of lower forehead between eyebrows",
+    action: "Draws medial eyebrow downward; wrinkles skin over bridge of nose",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Nasalis", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Maxilla (lateral to nose and superior to canine alveolar process)",
+    insertion: "Opposite nasalis over upper nasal cartilage and alar cartilage of nose",
+    action: "Flares nostrils (alar part) and compresses nasal aperture (transverse part)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Depressor Septi Nasi", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Incisive fossa of maxilla",
+    insertion: "Nasal septum and alar cartilage of nose",
+    action: "Pulls nasal septum inferiorly and constricts nostrils",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Levator Labii Superioris Alaeque Nasi", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Frontal process of maxilla",
+    insertion: "Lateral slip: upper lip muscles; Medial slip: alar cartilage of nose",
+    action: "Elevates and everts upper lip; flares nostrils",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Levator Labii Superioris", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Medial inferior orbital margin of maxilla",
+    insertion: "Skin and muscles of upper lip",
+    action: "Elevates and everts upper lip",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Zygomaticus Minor", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Zygomatic bone (anterior to zygomaticotemporal suture)",
+    insertion: "Skin, fascia, and muscles of upper lip",
+    action: "Elevates and everts upper lip (smiling)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Zygomaticus Major", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Zygomatic bone (posterior to zygomaticomaxillary suture)",
+    insertion: "Modiolus (near angle of mouth)",
+    action: "Elevates and draws angle of mouth superiorly and laterally (smiling)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Levator Anguli Oris", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Canine fossa below infraorbital foramen of maxilla",
+    insertion: "Modiolus (angle of mouth)",
+    action: "Elevates angle of mouth (smiling)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Risorius", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Parotid fascia (superficial to masseter)",
+    insertion: "Modiolus (angle of mouth)",
+    action: "Draws angle of mouth laterally (grimace / false smile)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Buccinator", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Posterior alveolar processes of maxilla and mandible, pterygomandibular raphe",
+    insertion: "Modiolus and orbicularis oris at angle of mouth",
+    action: "Compresses cheeks against teeth during chewing; expels air (whistling/blowing)",
+    nerve: "Facial nerve (CN VII - buccal branch)" },
+  { name: "Orbicularis Oris", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Maxilla, mandible, modiolus, and adjacent facial muscles",
+    insertion: "Circumferentially around lips and mucous membrane of mouth",
+    action: "Closes mouth, compresses and protrudes lips (puckering/whistling)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Depressor Anguli Oris", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Oblique line of mandible (lateral to mental tubercle)",
+    insertion: "Modiolus (angle of mouth)",
+    action: "Depresses angle of mouth (frowning)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Depressor Labii Inferioris", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Anterior mandible (between symphysis and mental foramen)",
+    insertion: "Skin and fascia of lower lip",
+    action: "Draws lower lip downward and laterally; everts lower lip",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Mentalis", group: "Head & Face", subgroup: "Facial Expression",
+    origin: "Incisive fossa of mandible",
+    insertion: "Skin and fascia of chin",
+    action: "Elevates and protrudes lower lip; wrinkles skin of chin (pouting)",
+    nerve: "Facial nerve (CN VII)" },
+  { name: "Masseter", group: "Head & Face", subgroup: "Mastication",
+    origin: "Superficial: zygomatic process of maxilla & anterior 2/3 of zygomatic arch; Deep: posterior zygomatic arch",
+    insertion: "Angle, lateral ramus, and coronoid process of mandible",
+    action: "Elevates mandible (clenches teeth); superficial fibers assist protraction, deep fibers assist retraction",
+    nerve: "Trigeminal nerve (CN V3 - mandibular division)" },
+  { name: "Temporalis", group: "Head & Face", subgroup: "Mastication",
+    origin: "Temporal fossa and deep surface of temporal fascia",
+    insertion: "Coronoid process and anterior border of ramus of mandible",
+    action: "Elevates mandible (closes jaw); posterior horizontal fibers retract mandible",
+    nerve: "Trigeminal nerve (CN V3 - mandibular division)" },
+  { name: "Medial Pterygoid", group: "Head & Face", subgroup: "Mastication",
+    origin: "Medial surface of lateral pterygoid plate of sphenoid, pyramidal process of palatine, maxillary tuberosity",
+    insertion: "Inner (medial) surface of mandibular ramus and angle of mandible",
+    action: "Elevates mandible (clenches teeth), protracts mandible, and assists contralateral deviation",
+    nerve: "Trigeminal nerve (CN V3 - mandibular division)" },
+  { name: "Lateral Pterygoid", group: "Head & Face", subgroup: "Mastication",
+    origin: "Superior head: greater wing of sphenoid; Inferior head: lateral surface of lateral pterygoid plate",
+    insertion: "Superior: TMJ capsule & articular disc; Inferior: pterygoid fovea on neck of mandibular condyle",
+    action: "Protracts mandible and depresses mandible (only mastication muscle that opens mouth); contralateral deviation",
+    nerve: "Trigeminal nerve (CN V3 - mandibular division)" },
+  { name: "Superior Rectus", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Common tendinous ring (annulus of Zinn) around optic canal",
+    insertion: "Superior sclera just posterior to cornea",
+    action: "Elevates eye (looks up), adducts, and intorts eye",
+    nerve: "Oculomotor nerve (CN III)" },
+  { name: "Inferior Rectus", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Common tendinous ring (annulus of Zinn)",
+    insertion: "Inferior sclera just posterior to cornea",
+    action: "Depresses eye (looks down), adducts, and extorts eye",
+    nerve: "Oculomotor nerve (CN III)" },
+  { name: "Medial Rectus", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Common tendinous ring (annulus of Zinn)",
+    insertion: "Medial sclera just posterior to cornea",
+    action: "Adducts eye (looks medially)",
+    nerve: "Oculomotor nerve (CN III)" },
+  { name: "Lateral Rectus", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Common tendinous ring (annulus of Zinn)",
+    insertion: "Lateral sclera just posterior to cornea",
+    action: "Abducts eye (looks laterally)",
+    nerve: "Abducens nerve (CN VI)" },
+  { name: "Superior Oblique", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Body of sphenoid bone (superomedial to optic canal)",
+    insertion: "Upper lateral quadrant of posterior sclera (passes through trochlea pulley)",
+    action: "Depresses, abducts, and intorts eye (strongest depression when eye is adducted)",
+    nerve: "Trochlear nerve (CN IV)" },
+  { name: "Inferior Oblique", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Anterior orbital floor (orbital surface of maxilla lateral to nasolacrimal groove)",
+    insertion: "Lower lateral quadrant of posterior sclera",
+    action: "Elevates, abducts, and extorts eye (strongest elevation when eye is adducted)",
+    nerve: "Oculomotor nerve (CN III)" },
+  { name: "Levator Palpebrae Superioris", group: "Head & Face", subgroup: "Extraocular Eye",
+    origin: "Lesser wing of sphenoid bone (anterior to optic canal)",
+    insertion: "Upper eyelid (superior tarsal plate and skin)",
+    action: "Elevates upper eyelid",
+    nerve: "Oculomotor nerve (CN III)" },
+
+  // ================= 2. NECK =================
+  { name: "Platysma", group: "Neck", subgroup: "Superficial Anterior Neck",
+    origin: "Superficial fascia over upper deltoid and pectoralis major",
+    insertion: "Inferior border of mandible; skin and subcutaneous tissue of lower face and angle of mouth",
+    action: "Depresses mandible and lower lip/angle of mouth; tenses and wrinkles skin of neck",
+    nerve: "Facial nerve (CN VII - cervical branch)" },
+  { name: "Sternocleidomastoid (SCM)", group: "Neck", subgroup: "Superficial Anterior Neck",
+    origin: "Sternal head: anterior manubrium of sternum; Clavicular head: superior surface of medial 1/3 of clavicle",
+    insertion: "Mastoid process of temporal bone and lateral 1/2 of superior nuchal line",
+    action: "Unilateral: rotates head to opposite side, laterally flexes to same side; Bilateral: flexes lower neck & extends upper head",
+    nerve: "Motor: Spinal accessory nerve (CN XI); Proprioception/Sensory: C2-C3 cervical plexus" },
+  { name: "Digastric", group: "Neck", subgroup: "Suprahyoid",
+    origin: "Anterior belly: digastric fossa of mandible; Posterior belly: mastoid notch of temporal bone",
+    insertion: "Intermediate tendon attached to body and greater horn of hyoid bone via fibrous loop",
+    action: "Elevates hyoid and base of tongue during swallowing; depresses mandible (opens mouth)",
+    nerve: "Anterior belly: Mylohyoid nerve (CN V3); Posterior belly: Facial nerve (CN VII)" },
+  { name: "Mylohyoid", group: "Neck", subgroup: "Suprahyoid",
+    origin: "Mylohyoid line of mandible",
+    insertion: "Median fibrous raphe and body of hyoid bone",
+    action: "Elevates hyoid and floor of mouth/tongue; depresses mandible",
+    nerve: "Mylohyoid nerve (branch of inferior alveolar nerve, CN V3)" },
+  { name: "Stylohyoid", group: "Neck", subgroup: "Suprahyoid",
+    origin: "Styloid process of temporal bone",
+    insertion: "Body of hyoid bone (junction with greater horn)",
+    action: "Elevates and retracts hyoid bone during swallowing",
+    nerve: "Facial nerve (CN VII - stylohyoid branch)" },
+  { name: "Geniohyoid", group: "Neck", subgroup: "Suprahyoid",
+    origin: "Inferior genial tubercle (mental spine) of mandible",
+    insertion: "Anterior body of hyoid bone",
+    action: "Elevates and draws hyoid bone anteriorly; depresses mandible",
+    nerve: "C1 spinal nerve via Hypoglossal nerve (CN XII)" },
+  { name: "Sternohyoid", group: "Neck", subgroup: "Infrahyoid",
+    origin: "Posterior manubrium of sternum and medial end of clavicle",
+    insertion: "Inferior border of body of hyoid bone",
+    action: "Depresses hyoid bone and larynx after swallowing",
+    nerve: "Ansa cervicalis (C1-C3)" },
+  { name: "Sternothyroid", group: "Neck", subgroup: "Infrahyoid",
+    origin: "Posterior manubrium of sternum and 1st costal cartilage",
+    insertion: "Oblique line of thyroid cartilage",
+    action: "Depresses thyroid cartilage and larynx",
+    nerve: "Ansa cervicalis (C1-C3)" },
+  { name: "Thyrohyoid", group: "Neck", subgroup: "Infrahyoid",
+    origin: "Oblique line of thyroid cartilage",
+    insertion: "Inferior border of body and greater horn of hyoid bone",
+    action: "Depresses hyoid bone; elevates thyroid cartilage/larynx when hyoid is fixed",
+    nerve: "C1 spinal nerve via Hypoglossal nerve (CN XII)" },
+  { name: "Omohyoid", group: "Neck", subgroup: "Infrahyoid",
+    origin: "Inferior belly: superior border of scapula near suprascapular notch",
+    insertion: "Superior belly: inferior border of body of hyoid (via intermediate tendon anchored to clavicle)",
+    action: "Depresses, retracts, and stabilizes hyoid bone",
+    nerve: "Ansa cervicalis (C1-C3)" },
+  { name: "Longus Colli (Cervicis)", group: "Neck", subgroup: "Deep Anterior Prevertebral",
+    origin: "Anterior bodies of C5-T3 and transverse processes of C3-C5",
+    insertion: "Anterior arch of C1 (atlas), bodies of C2-C4, and TPs of C5-C6",
+    action: "Flexes and laterally flexes neck; weakly rotates neck",
+    nerve: "Cervical spinal nerves (ventral rami C2-C6)" },
+  { name: "Longus Capitis", group: "Neck", subgroup: "Deep Anterior Prevertebral",
+    origin: "Anterior tubercles of transverse processes of C3-C6",
+    insertion: "Basilar part of occipital bone",
+    action: "Flexes and laterally flexes head and upper neck",
+    nerve: "Cervical spinal nerves (ventral rami C1-C3)" },
+  { name: "Rectus Capitis Anterior", group: "Neck", subgroup: "Deep Anterior Prevertebral",
+    origin: "Anterior base of transverse process and lateral mass of atlas (C1)",
+    insertion: "Basilar part of occipital bone (anterior to foramen magnum)",
+    action: "Flexes head at atlanto-occipital joint",
+    nerve: "Cervical spinal nerves (ventral rami C1-C2)" },
+  { name: "Rectus Capitis Lateralis", group: "Neck", subgroup: "Deep Anterior Prevertebral",
+    origin: "Superior surface of transverse process of atlas (C1)",
+    insertion: "Jugular process of occipital bone",
+    action: "Laterally flexes head at atlanto-occipital joint",
+    nerve: "Cervical spinal nerves (ventral rami C1-C2)" },
+  { name: "Anterior Scalene", group: "Neck", subgroup: "Scalenes",
+    origin: "Anterior tubercles of transverse processes of C3-C6",
+    insertion: "Scalene tubercle on inner border of 1st rib",
+    action: "Flexes and laterally flexes neck; rotates neck contralaterally; elevates 1st rib (forced inspiration)",
+    nerve: "Cervical spinal nerves (ventral rami C4-C6)" },
+  { name: "Middle Scalene", group: "Neck", subgroup: "Scalenes",
+    origin: "Posterior tubercles of transverse processes of C2-C7",
+    insertion: "Superior surface of 1st rib (posterior to subclavian groove)",
+    action: "Laterally flexes and assists flexion of neck; elevates 1st rib during inspiration",
+    nerve: "Cervical spinal nerves (ventral rami C3-C8)" },
+  { name: "Posterior Scalene", group: "Neck", subgroup: "Scalenes",
+    origin: "Posterior tubercles of transverse processes of C5-C7",
+    insertion: "Outer surface of 2nd rib",
+    action: "Laterally flexes neck; elevates 2nd rib during forced inspiration",
+    nerve: "Cervical spinal nerves (ventral rami C6-C8)" },
+  { name: "Splenius Capitis", group: "Neck", subgroup: "Posterior Neck",
+    origin: "Lower half of nuchal ligament and spinous processes of C7-T3",
+    insertion: "Mastoid process of temporal bone and lateral superior nuchal line",
+    action: "Bilateral: extends head and neck; Unilateral: laterally flexes and rotates head to ipsilateral side",
+    nerve: "Dorsal rami of middle cervical spinal nerves (C3-C5)" },
+  { name: "Splenius Cervicis", group: "Neck", subgroup: "Posterior Neck",
+    origin: "Spinous processes of T3-T6",
+    insertion: "Posterior tubercles of transverse processes of C1-C3",
+    action: "Bilateral: extends neck; Unilateral: laterally flexes and rotates neck to ipsilateral side",
+    nerve: "Dorsal rami of lower cervical spinal nerves (C5-C7)" },
+  { name: "Rectus Capitis Posterior Major", group: "Neck", subgroup: "Suboccipital",
+    origin: "Spinous process of axis (C2)",
+    insertion: "Lateral 1/2 of inferior nuchal line of occipital bone",
+    action: "Bilateral: extends head; Unilateral: rotates and laterally flexes head to ipsilateral side",
+    nerve: "Suboccipital nerve (dorsal ramus of C1)" },
+  { name: "Rectus Capitis Posterior Minor", group: "Neck", subgroup: "Suboccipital",
+    origin: "Posterior tubercle of atlas (C1)",
+    insertion: "Medial 1/2 of inferior nuchal line of occipital bone",
+    action: "Extends head at atlanto-occipital joint",
+    nerve: "Suboccipital nerve (dorsal ramus of C1)" },
+  { name: "Obliquus Capitis Superior", group: "Neck", subgroup: "Suboccipital",
+    origin: "Superior surface of transverse process of atlas (C1)",
+    insertion: "Occipital bone between superior and inferior nuchal lines",
+    action: "Bilateral: extends head; Unilateral: laterally flexes head to ipsilateral side",
+    nerve: "Suboccipital nerve (dorsal ramus of C1)" },
+  { name: "Obliquus Capitis Inferior", group: "Neck", subgroup: "Suboccipital",
+    origin: "Spinous process of axis (C2)",
+    insertion: "Inferior/posterior aspect of transverse process of atlas (C1)",
+    action: "Rotates atlas (C1) and head to ipsilateral side at atlantoaxial joint",
+    nerve: "Suboccipital nerve (dorsal ramus of C1)" },
+
+  // ================= 3. TORSO & BACK =================
+  { name: "Trapezius", group: "Torso & Back", subgroup: "Superficial Back",
+    origin: "EOP, medial superior nuchal line, nuchal ligament, spinous processes of C7-T12",
+    insertion: "Lateral 1/3 of clavicle, acromion, and spine of scapula",
+    action: "Upper: elevates & upwardly rotates scapula, extends/laterally flexes head; Middle: retracts scapula; Lower: depresses & upwardly rotates scapula",
+    nerve: "Spinal accessory nerve (CN XI - motor); C3-C4 ventral rami (proprioception)" },
+  { name: "Latissimus Dorsi", group: "Torso & Back", subgroup: "Superficial Back",
+    origin: "Spinous processes T7-L5, thoracolumbar fascia, iliac crest, inferior 3-4 ribs, inferior angle of scapula",
+    insertion: "Floor of intertubercular (bicipital) groove of humerus",
+    action: "Extends, adducts, and medially rotates humerus; depresses/downwardly rotates scapula; anterior pelvic tilt",
+    nerve: "Thoracodorsal nerve (C6, C7, C8)" },
+  { name: "Levator Scapulae", group: "Torso & Back", subgroup: "Superficial Back",
+    origin: "Posterior tubercles of transverse processes of C1-C4",
+    insertion: "Superior medial border of scapula (from superior angle to root of spine)",
+    action: "Elevates and downwardly rotates scapula; extends and laterally flexes neck",
+    nerve: "Dorsal scapular nerve (C5) and cervical spinal nerves (C3, C4)" },
+  { name: "Rhomboid Major", group: "Torso & Back", subgroup: "Superficial Back",
+    origin: "Spinous processes of T2-T5 and supraspinous ligament",
+    insertion: "Medial border of scapula from root of spine to inferior angle",
+    action: "Retracts (adducts), elevates, and downwardly rotates scapula; stabilizes scapula",
+    nerve: "Dorsal scapular nerve (C4, C5)" },
+  { name: "Rhomboid Minor", group: "Torso & Back", subgroup: "Superficial Back",
+    origin: "Lower nuchal ligament and spinous processes of C7-T1",
+    insertion: "Medial border of scapula at root of spine of scapula",
+    action: "Retracts (adducts), elevates, and downwardly rotates scapula",
+    nerve: "Dorsal scapular nerve (C4, C5)" },
+  { name: "Serratus Posterior Superior", group: "Torso & Back", subgroup: "Intermediate Back",
+    origin: "Lower nuchal ligament and spinous processes of C7-T3",
+    insertion: "Superior borders of ribs 2-5",
+    action: "Elevates ribs 2-5 (assists forced inspiration)",
+    nerve: "Intercostal nerves (T2-T5)" },
+  { name: "Serratus Posterior Inferior", group: "Torso & Back", subgroup: "Intermediate Back",
+    origin: "Spinous processes of T11-L2 and thoracolumbar fascia",
+    insertion: "Inferior borders of ribs 9-12",
+    action: "Depresses ribs 9-12 (assists forced expiration and stabilizes lower ribs)",
+    nerve: "Intercostal and subcostal nerves (T9-T12)" },
+  { name: "Iliocostalis (Erector Spinae)", group: "Torso & Back", subgroup: "Erector Spinae (Lateral)",
+    origin: "Medial iliac crest, sacrum, thoracolumbar fascia (lumborum); angles of ribs 7-12 (thoracis); ribs 3-6 (cervicis)",
+    insertion: "Angles of ribs 7-12 (lumborum); angles of ribs 1-6 (thoracis); TPs of C4-C6 (cervicis)",
+    action: "Bilateral: extends spine; Unilateral: laterally flexes and rotates spine to ipsilateral side",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Longissimus (Erector Spinae)", group: "Torso & Back", subgroup: "Erector Spinae (Intermediate)",
+    origin: "Iliac crest, posterior sacrum, TPs of L1-L5 (thoracis); TPs T1-T5 (cervicis); TPs & articular processes C5-T4 (capitis)",
+    insertion: "TPs of T1-T12 & ribs 4-12 (thoracis); TPs C2-C6 (cervicis); mastoid process of temporal bone (capitis)",
+    action: "Bilateral: extends spine and head; Unilateral: laterally flexes and rotates spine/head to ipsilateral side",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Spinalis (Erector Spinae)", group: "Torso & Back", subgroup: "Erector Spinae (Medial)",
+    origin: "Spinous processes of T11-L2 (thoracis); SP of C7 & nuchal ligament (cervicis); blends with semispinalis capitis",
+    insertion: "Spinous processes of T4-T8 (thoracis); SP of C2 (cervicis); occipital bone (capitis)",
+    action: "Bilateral: extends spine and head; Unilateral: laterally flexes spine",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Semispinalis (Capitis, Cervicis, Thoracis)", group: "Torso & Back", subgroup: "Transversospinalis",
+    origin: "Transverse processes of C4-T10 (spans 4-6 segments)",
+    insertion: "Occipital bone between superior & inferior nuchal lines (capitis) and SPs of C2-T4",
+    action: "Bilateral: extends head, neck, and thoracic spine; Unilateral: rotates spine contralaterally",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Multifidus", group: "Torso & Back", subgroup: "Transversospinalis",
+    origin: "Posterior sacrum, PSIS, mammillary processes of L1-L5, TPs of T1-T12, articular processes of C4-C7",
+    insertion: "Spinous processes of vertebrae 2-4 segments superior (from L5 to C2)",
+    action: "Bilateral: extends and stabilizes vertebral column; Unilateral: rotates spine to contralateral side",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Rotatores (Brevis & Longus)", group: "Torso & Back", subgroup: "Transversospinalis",
+    origin: "Transverse processes of C3-L5 (most developed in thoracic spine)",
+    insertion: "Base of spinous process and lamina 1-2 segments superior",
+    action: "Unilateral: rotates spine to contralateral side; Bilateral: extends and provides proprioceptive stability",
+    nerve: "Dorsal rami of spinal nerves" },
+  { name: "Quadratus Lumborum (QL)", group: "Torso & Back", subgroup: "Deep Posterior Trunk",
+    origin: "Posterior iliac crest and iliolumbar ligament",
+    insertion: "Inferior border of 12th rib and transverse processes of L1-L4",
+    action: "Elevates ipsilateral pelvis ('hip hiker'), laterally flexes trunk, fixes/depresses 12th rib in respiration",
+    nerve: "Subcostal nerve (T12) and lumbar plexus ventral rami (L1-L4)" },
+  { name: "Rectus Abdominis", group: "Torso & Back", subgroup: "Anterior Abdominal Wall",
+    origin: "Pubic crest and pubic symphysis",
+    insertion: "Costal cartilages of ribs 5-7 and xiphoid process of sternum",
+    action: "Flexes trunk (lumbar spine), posterior pelvic tilt, compresses abdominal viscera",
+    nerve: "Thoracoabdominal nerves (T7-T11) and subcostal nerve (T12)" },
+  { name: "External Abdominal Oblique", group: "Torso & Back", subgroup: "Anterior Abdominal Wall",
+    origin: "External surfaces of lower 8 ribs (ribs 5-12)",
+    insertion: "Linea alba (via rectus sheath), pubic tubercle, and anterior half of iliac crest",
+    action: "Bilateral: flexes trunk & posterior pelvic tilt; Unilateral: ipsilateral lateral flexion & contralateral trunk rotation",
+    nerve: "Thoracoabdominal nerves (T7-T11) and subcostal nerve (T12)" },
+  { name: "Internal Abdominal Oblique", group: "Torso & Back", subgroup: "Anterior Abdominal Wall",
+    origin: "Thoracolumbar fascia, anterior 2/3 of iliac crest, and lateral half of inguinal ligament",
+    insertion: "Inferior borders of ribs 10-12, linea alba (via rectus sheath), and pectineal line of pubis",
+    action: "Bilateral: flexes trunk & posterior pelvic tilt; Unilateral: ipsilateral lateral flexion & ipsilateral trunk rotation",
+    nerve: "Lower intercostal, subcostal, iliohypogastric, and ilioinguinal nerves (T7-L1)" },
+  { name: "Transversus Abdominis", group: "Torso & Back", subgroup: "Anterior Abdominal Wall",
+    origin: "Inner surfaces of costal cartilages 7-12, thoracolumbar fascia, iliac crest, and inguinal ligament",
+    insertion: "Linea alba (via rectus sheath), pubic crest, and pectineal line",
+    action: "Compresses and stabilizes abdominal contents ('anatomical corset'); increases intra-abdominal pressure",
+    nerve: "Lower intercostal, subcostal, iliohypogastric, and ilioinguinal nerves (T7-L1)" },
+  { name: "Diaphragm", group: "Torso & Back", subgroup: "Thoracic Respiration",
+    origin: "Xiphoid process, inner surfaces of lower 6 ribs/costal cartilages, and L1-L3 vertebral bodies (crura)",
+    insertion: "Central tendon of diaphragm",
+    action: "Prime mover of inspiration (flattens dome to increase thoracic volume); assists Valsalva maneuver",
+    nerve: "Phrenic nerve (C3, C4, C5)" },
+  { name: "External & Internal Intercostals", group: "Torso & Back", subgroup: "Thoracic Respiration",
+    origin: "Inferior border of rib above (external fibers run inferomedially; internal fibers run inferolaterally)",
+    insertion: "Superior border of rib below",
+    action: "External: elevates ribs during inspiration; Internal: depresses ribs during forced expiration",
+    nerve: "Intercostal nerves (T1-T11)" },
+
+  // ================= 4. SHOULDER & ARM =================
+  { name: "Deltoid", group: "Shoulder & Arm", subgroup: "Shoulder Girdle",
+    origin: "Lateral 1/3 of clavicle, acromion, and spine of scapula",
+    insertion: "Deltoid tuberosity of humerus",
+    action: "Middle: abducts arm; Anterior: flexes & medially rotates arm; Posterior: extends & laterally rotates arm",
+    nerve: "Axillary nerve (C5, C6)" },
+  { name: "Supraspinatus (Rotator Cuff)", group: "Shoulder & Arm", subgroup: "Rotator Cuff (SITS)",
+    origin: "Supraspinous fossa of scapula",
+    insertion: "Superior facet of greater tubercle of humerus",
+    action: "Initiates abduction of arm (first 15°) and stabilizes humeral head in glenoid fossa",
+    nerve: "Suprascapular nerve (C5, C6)" },
+  { name: "Infraspinatus (Rotator Cuff)", group: "Shoulder & Arm", subgroup: "Rotator Cuff (SITS)",
+    origin: "Infraspinous fossa of scapula",
+    insertion: "Middle facet of greater tubercle of humerus",
+    action: "Laterally (externally) rotates arm and stabilizes glenohumeral joint",
+    nerve: "Suprascapular nerve (C5, C6)" },
+  { name: "Teres Minor (Rotator Cuff)", group: "Shoulder & Arm", subgroup: "Rotator Cuff (SITS)",
+    origin: "Superior 2/3 of lateral border of scapula",
+    insertion: "Inferior facet of greater tubercle of humerus",
+    action: "Laterally (externally) rotates arm, weakly adducts arm, and stabilizes glenohumeral joint",
+    nerve: "Axillary nerve (C5, C6)" },
+  { name: "Subscapularis (Rotator Cuff)", group: "Shoulder & Arm", subgroup: "Rotator Cuff (SITS)",
+    origin: "Subscapular fossa of scapula",
+    insertion: "Lesser tubercle of humerus",
+    action: "Medially (internally) rotates arm and stabilizes anterior glenohumeral joint",
+    nerve: "Upper and lower subscapular nerves (C5, C6)" },
+  { name: "Teres Major", group: "Shoulder & Arm", subgroup: "Scapulohumeral",
+    origin: "Inferior angle and lower 1/3 of lateral border of scapula",
+    insertion: "Medial lip of intertubercular (bicipital) groove of humerus",
+    action: "Adducts, medially rotates, and extends humerus",
+    nerve: "Lower subscapular nerve (C5, C6, C7)" },
+  { name: "Serratus Anterior", group: "Shoulder & Arm", subgroup: "Thoracoscapular",
+    origin: "Outer surfaces of ribs 1-8 (or 1-9)",
+    insertion: "Anterior costal surface of medial border of scapula",
+    action: "Protracts (abducts) and upwardly rotates scapula; holds medial border against thoracic wall (prevents winging)",
+    nerve: "Long thoracic nerve (C5, C6, C7)" },
+  { name: "Pectoralis Major", group: "Shoulder & Arm", subgroup: "Anterior Thoracic",
+    origin: "Medial 1/2 of clavicle, anterior sternum, costal cartilages 1-6, and external oblique aponeurosis",
+    insertion: "Lateral lip of intertubercular (bicipital) groove of humerus",
+    action: "Adducts, medially rotates, and horizontally adducts humerus; clavicular head flexes shoulder",
+    nerve: "Lateral pectoral nerve (C5-C7) and Medial pectoral nerve (C8-T1)" },
+  { name: "Pectoralis Minor", group: "Shoulder & Arm", subgroup: "Anterior Thoracic",
+    origin: "Anterior surfaces of ribs 3-5 (near costal cartilages)",
+    insertion: "Medial border and superior surface of coracoid process of scapula",
+    action: "Protracts, depresses, and downwardly rotates scapula; elevates ribs 3-5 during forced inspiration",
+    nerve: "Medial pectoral nerve (C8, T1)" },
+  { name: "Subclavius", group: "Shoulder & Arm", subgroup: "Anterior Thoracic",
+    origin: "Junction of 1st rib and its costal cartilage",
+    insertion: "Inferior surface of middle 1/3 of clavicle",
+    action: "Depresses and stabilizes clavicle at sternoclavicular joint; elevates 1st rib",
+    nerve: "Nerve to subclavius (C5, C6)" },
+  { name: "Coracobrachialis", group: "Shoulder & Arm", subgroup: "Anterior Arm",
+    origin: "Apex of coracoid process of scapula",
+    insertion: "Middle 1/3 of medial shaft of humerus",
+    action: "Flexes and adducts arm at glenohumeral joint",
+    nerve: "Musculocutaneous nerve (C5, C6, C7)" },
+  { name: "Biceps Brachii", group: "Shoulder & Arm", subgroup: "Anterior Arm",
+    origin: "Long head: supraglenoid tubercle of scapula; Short head: coracoid process of scapula",
+    insertion: "Radial tuberosity and bicipital aponeurosis into deep forearm fascia",
+    action: "Supinates forearm, flexes elbow, and flexes shoulder (long head stabilizes anterior humeral head)",
+    nerve: "Musculocutaneous nerve (C5, C6)" },
+  { name: "Brachialis", group: "Shoulder & Arm", subgroup: "Anterior Arm",
+    origin: "Distal half of anterior surface of humerus",
+    insertion: "Ulnar tuberosity and coronoid process of ulna",
+    action: "Prime mover of elbow flexion (in all forearm positions)",
+    nerve: "Musculocutaneous nerve (C5, C6) [small lateral contribution from radial nerve C7]" },
+  { name: "Triceps Brachii", group: "Shoulder & Arm", subgroup: "Posterior Arm",
+    origin: "Long head: infraglenoid tubercle of scapula; Lateral head: posterior humerus superior to radial groove; Medial head: posterior humerus inferior to radial groove",
+    insertion: "Olecranon process of ulna",
+    action: "Prime mover of elbow extension; long head also extends and adducts shoulder",
+    nerve: "Radial nerve (C6, C7, C8)" },
+  { name: "Anconeus", group: "Shoulder & Arm", subgroup: "Posterior Arm",
+    origin: "Lateral epicondyle of humerus",
+    insertion: "Lateral surface of olecranon and superior posterior ulna",
+    action: "Assists elbow extension and stabilizes elbow joint; abducts ulna during pronation",
+    nerve: "Radial nerve (C6, C7, C8)" },
+
+  // ================= 5. FOREARM & HAND =================
+  { name: "Pronator Teres", group: "Forearm & Hand", subgroup: "Anterior Forearm (Superficial)",
+    origin: "Humeral head: medial epicondyle of humerus; Ulnar head: coronoid process of ulna",
+    insertion: "Middle of lateral surface of radius (pronator tuberosity)",
+    action: "Pronates forearm and weakly flexes elbow",
+    nerve: "Median nerve (C6, C7)" },
+  { name: "Flexor Carpi Radialis", group: "Forearm & Hand", subgroup: "Anterior Forearm (Superficial)",
+    origin: "Medial epicondyle of humerus (via common flexor tendon)",
+    insertion: "Anterior bases of 2nd and 3rd metacarpals",
+    action: "Flexes and radially deviates (abducts) wrist",
+    nerve: "Median nerve (C6, C7)" },
+  { name: "Palmaris Longus", group: "Forearm & Hand", subgroup: "Anterior Forearm (Superficial)",
+    origin: "Medial epicondyle of humerus (via common flexor tendon)",
+    insertion: "Flexor retinaculum and palmar aponeurosis",
+    action: "Flexes wrist and tenses palmar aponeurosis",
+    nerve: "Median nerve (C7, C8)" },
+  { name: "Flexor Carpi Ulnaris", group: "Forearm & Hand", subgroup: "Anterior Forearm (Superficial)",
+    origin: "Humeral head: medial epicondyle; Ulnar head: olecranon and proximal 2/3 of posterior ulna",
+    insertion: "Pisiform, hook of hamate, and base of 5th metacarpal",
+    action: "Flexes and ulnarly deviates (adducts) wrist",
+    nerve: "Ulnar nerve (C7, C8, T1)" },
+  { name: "Flexor Digitorum Superficialis", group: "Forearm & Hand", subgroup: "Anterior Forearm (Intermediate)",
+    origin: "Medial epicondyle of humerus, coronoid process of ulna, and oblique line of radius",
+    insertion: "Sides of middle phalanges of digits 2-5 (split tendons)",
+    action: "Flexes PIP and MCP joints of digits 2-5; assists wrist flexion",
+    nerve: "Median nerve (C7, C8, T1)" },
+  { name: "Flexor Digitorum Profundus", group: "Forearm & Hand", subgroup: "Anterior Forearm (Deep)",
+    origin: "Proximal 3/4 of anterior and medial ulna and interosseous membrane",
+    insertion: "Bases of distal phalanges of digits 2-5",
+    action: "Flexes DIP, PIP, and MCP joints of digits 2-5; assists wrist flexion",
+    nerve: "Radial half (digits 2-3): Anterior interosseous nerve (Median C8-T1); Ulnar half (digits 4-5): Ulnar nerve (C8-T1)" },
+  { name: "Flexor Pollicis Longus", group: "Forearm & Hand", subgroup: "Anterior Forearm (Deep)",
+    origin: "Anterior surface of middle radius and adjacent interosseous membrane",
+    insertion: "Base of distal phalanx of thumb (1st digit)",
+    action: "Flexes IP, MCP, and CMC joints of thumb",
+    nerve: "Anterior interosseous nerve (Median nerve C7, C8)" },
+  { name: "Pronator Quadratus", group: "Forearm & Hand", subgroup: "Anterior Forearm (Deep)",
+    origin: "Distal 1/4 of anterior surface of ulna",
+    insertion: "Distal 1/4 of anterior surface of radius",
+    action: "Prime mover of forearm pronation; binds radius and ulna distally",
+    nerve: "Anterior interosseous nerve (Median nerve C7, C8)" },
+  { name: "Brachioradialis", group: "Forearm & Hand", subgroup: "Posterior/Lateral Forearm",
+    origin: "Proximal 2/3 of lateral supracondylar ridge of humerus",
+    insertion: "Lateral surface of distal radius just proximal to styloid process",
+    action: "Flexes elbow (strongest in neutral 'hammer' position); returns forearm toward mid-pronation/supination",
+    nerve: "Radial nerve (C5, C6)" },
+  { name: "Extensor Carpi Radialis Longus", group: "Forearm & Hand", subgroup: "Posterior Forearm (Superficial)",
+    origin: "Distal 1/3 of lateral supracondylar ridge of humerus",
+    insertion: "Dorsal base of 2nd metacarpal",
+    action: "Extends and radially deviates (abducts) wrist",
+    nerve: "Radial nerve (C5, C6)" },
+  { name: "Extensor Carpi Radialis Brevis", group: "Forearm & Hand", subgroup: "Posterior Forearm (Superficial)",
+    origin: "Lateral epicondyle of humerus (via common extensor tendon)",
+    insertion: "Dorsal base of 3rd metacarpal",
+    action: "Extends and radially deviates (abducts) wrist",
+    nerve: "Deep branch of radial nerve / PIN (C7, C8)" },
+  { name: "Extensor Digitorum", group: "Forearm & Hand", subgroup: "Posterior Forearm (Superficial)",
+    origin: "Lateral epicondyle of humerus (via common extensor tendon)",
+    insertion: "Extensor expansions of digits 2-5 (middle and distal phalanges)",
+    action: "Extends digits 2-5 (MCP, PIP, DIP) and extends wrist",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Extensor Digiti Minimi", group: "Forearm & Hand", subgroup: "Posterior Forearm (Superficial)",
+    origin: "Lateral epicondyle of humerus (via common extensor tendon)",
+    insertion: "Extensor expansion of 5th digit (little finger)",
+    action: "Extends 5th digit at MCP and IP joints; assists wrist extension",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Extensor Carpi Ulnaris", group: "Forearm & Hand", subgroup: "Posterior Forearm (Superficial)",
+    origin: "Lateral epicondyle of humerus and posterior border of ulna",
+    insertion: "Dorsal base of 5th metacarpal",
+    action: "Extends and ulnarly deviates (adducts) wrist",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Supinator", group: "Forearm & Hand", subgroup: "Posterior Forearm (Deep)",
+    origin: "Lateral epicondyle of humerus, radial collateral & annular ligaments, and supinator crest of ulna",
+    insertion: "Lateral, posterior, and anterior surfaces of proximal 1/3 of radius",
+    action: "Supinates forearm (primary supinator during slow/unresisted motion)",
+    nerve: "Deep branch of radial nerve (C6, C7)" },
+  { name: "Abductor Pollicis Longus", group: "Forearm & Hand", subgroup: "Posterior Forearm (Deep)",
+    origin: "Posterior surfaces of proximal ulna, radius, and interosseous membrane",
+    insertion: "Lateral base of 1st metacarpal",
+    action: "Abducts and extends thumb at CMC joint; radially deviates wrist",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Extensor Pollicis Brevis", group: "Forearm & Hand", subgroup: "Posterior Forearm (Deep)",
+    origin: "Posterior distal 1/3 of radius and interosseous membrane",
+    insertion: "Dorsal base of proximal phalanx of thumb",
+    action: "Extends thumb at MCP and CMC joints; radially deviates wrist",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Extensor Pollicis Longus", group: "Forearm & Hand", subgroup: "Posterior Forearm (Deep)",
+    origin: "Posterior middle 1/3 of ulna and interosseous membrane",
+    insertion: "Dorsal base of distal phalanx of thumb",
+    action: "Extends thumb at IP, MCP, and CMC joints; radially deviates wrist",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Extensor Indicis", group: "Forearm & Hand", subgroup: "Posterior Forearm (Deep)",
+    origin: "Posterior distal 1/3 of ulna and interosseous membrane",
+    insertion: "Extensor expansion of 2nd digit (index finger)",
+    action: "Extends index finger independently and assists wrist extension",
+    nerve: "Posterior interosseous nerve / Radial (C7, C8)" },
+  { name: "Thenar Group (APB, FPB, Opponens Pollicis)", group: "Forearm & Hand", subgroup: "Intrinsic Hand",
+    origin: "Flexor retinaculum, scaphoid tubercle, and trapezium",
+    insertion: "Lateral base of 1st proximal phalanx (APB, FPB) and lateral 1st metacarpal (Opponens)",
+    action: "Abducts, flexes, and opposes thumb across palm",
+    nerve: "Recurrent branch of Median nerve (C8, T1) [deep head of FPB via Ulnar nerve]" },
+  { name: "Hypothenar Group (ADM, FDM, Opponens DM)", group: "Forearm & Hand", subgroup: "Intrinsic Hand",
+    origin: "Pisiform, hook of hamate, and flexor retinaculum",
+    insertion: "Medial base of 5th proximal phalanx (ADM, FDM) and medial 5th metacarpal (Opponens)",
+    action: "Abducts, flexes, and opposes 5th digit (little finger)",
+    nerve: "Deep branch of Ulnar nerve (C8, T1)" },
+  { name: "Adductor Pollicis", group: "Forearm & Hand", subgroup: "Intrinsic Hand",
+    origin: "Oblique head: capitate & bases of 2nd-3rd metacarpals; Transverse head: anterior 3rd metacarpal",
+    insertion: "Medial base of proximal phalanx of thumb",
+    action: "Adducts thumb toward palm (key pinch)",
+    nerve: "Deep branch of Ulnar nerve (C8, T1)" },
+  { name: "Lumbricals (Hand 1-4)", group: "Forearm & Hand", subgroup: "Intrinsic Hand",
+    origin: "Tendons of flexor digitorum profundus (1-2 unipennate; 3-4 bipennate)",
+    insertion: "Lateral aspects of extensor expansions of digits 2-5",
+    action: "Flexes MCP joints while simultaneously extending PIP and DIP joints",
+    nerve: "Lumbricals 1-2: Median nerve (C8, T1); Lumbricals 3-4: Ulnar nerve (C8, T1)" },
+  { name: "Dorsal & Palmar Interossei (Hand)", group: "Forearm & Hand", subgroup: "Intrinsic Hand",
+    origin: "Adjacent sides of metacarpals (Dorsal: 4 bipennate; Palmar: 3 unipennate on MCs 2, 4, 5)",
+    insertion: "Bases of proximal phalanges and extensor expansions of digits 2-5",
+    action: "Dorsal abduct fingers from 3rd digit (DAB); Palmar adduct fingers toward 3rd digit (PAD); flex MCP & extend IP",
+    nerve: "Deep branch of Ulnar nerve (C8, T1)" },
+
+  // ================= 6. PELVIS & HIP =================
+  { name: "Psoas Major (Iliopsoas)", group: "Pelvis & Hip", subgroup: "Anterior Hip Flexors",
+    origin: "Transverse processes of L1-L5, vertebral bodies of T12-L5, and intervening IV discs",
+    insertion: "Lesser trochanter of femur (via iliopsoas tendon)",
+    action: "Prime mover of hip flexion; laterally rotates thigh; flexes/laterally flexes lumbar spine; anterior pelvic tilt",
+    nerve: "Lumbar plexus ventral rami (L1, L2, L3 [occasionally L4])" },
+  { name: "Iliacus (Iliopsoas)", group: "Pelvis & Hip", subgroup: "Anterior Hip Flexors",
+    origin: "Upper 2/3 of iliac fossa, iliac crest, and ala of sacrum",
+    insertion: "Lesser trochanter of femur (via iliopsoas tendon)",
+    action: "Prime mover of hip flexion; laterally rotates thigh; anterior pelvic tilt",
+    nerve: "Femoral nerve (L2, L3)" },
+  { name: "Gluteus Maximus", group: "Pelvis & Hip", subgroup: "Gluteal Region",
+    origin: "Posterior iliac crest, posterior gluteal line, posterior sacrum, coccyx, and sacrotuberous ligament",
+    insertion: "Iliotibial tract (75%) and gluteal tuberosity of femur (25%)",
+    action: "Prime mover of hip extension and lateral rotation; upper fibers abduct, lower fibers adduct; posterior pelvic tilt",
+    nerve: "Inferior gluteal nerve (L5, S1, S2)" },
+  { name: "Gluteus Medius", group: "Pelvis & Hip", subgroup: "Gluteal Region",
+    origin: "External surface of ilium between anterior and posterior gluteal lines",
+    insertion: "Lateral surface of greater trochanter of femur",
+    action: "Abducts hip and stabilizes pelvis during single-leg stance (prevents Trendelenburg drop); anterior fibers medially rotate",
+    nerve: "Superior gluteal nerve (L4, L5, S1)" },
+  { name: "Gluteus Minimus", group: "Pelvis & Hip", subgroup: "Gluteal Region",
+    origin: "External surface of ilium between anterior and inferior gluteal lines",
+    insertion: "Anterior surface of greater trochanter of femur",
+    action: "Abducts and medially rotates thigh; stabilizes pelvis during gait",
+    nerve: "Superior gluteal nerve (L4, L5, S1)" },
+  { name: "Tensor Fasciae Latae (TFL)", group: "Pelvis & Hip", subgroup: "Gluteal / Lateral Hip",
+    origin: "Anterior superior iliac spine (ASIS) and anterior outer lip of iliac crest",
+    insertion: "Iliotibial (IT) band (inserting on Gerdy's tubercle of lateral tibial condyle)",
+    action: "Flexes, abducts, and medially rotates hip; tenses IT band to stabilize lateral knee",
+    nerve: "Superior gluteal nerve (L4, L5, S1)" },
+  { name: "Piriformis", group: "Pelvis & Hip", subgroup: "Deep Lateral Rotators",
+    origin: "Anterior (pelvic) surface of sacrum and sacrotuberous ligament",
+    insertion: "Superior border of greater trochanter of femur",
+    action: "Laterally rotates extended hip; abducts flexed hip (past 60° flexion); stabilizes femoral head",
+    nerve: "Nerve to piriformis (S1, S2)" },
+  { name: "Obturator Internus", group: "Pelvis & Hip", subgroup: "Deep Lateral Rotators",
+    origin: "Internal surface of obturator membrane and surrounding pelvic bones",
+    insertion: "Medial surface of greater trochanter (trochanteric fossa)",
+    action: "Laterally rotates extended hip; abducts flexed hip",
+    nerve: "Nerve to obturator internus (L5, S1, S2)" },
+  { name: "Superior & Inferior Gemellus", group: "Pelvis & Hip", subgroup: "Deep Lateral Rotators",
+    origin: "Superior: ischial spine; Inferior: superior aspect of ischial tuberosity",
+    insertion: "Medial surface of greater trochanter (blends with obturator internus tendon)",
+    action: "Laterally rotates extended hip; abducts flexed hip",
+    nerve: "Superior: Nerve to obturator internus (L5-S2); Inferior: Nerve to quadratus femoris (L4-S1)" },
+  { name: "Obturator Externus", group: "Pelvis & Hip", subgroup: "Deep Lateral Rotators",
+    origin: "External surface of obturator membrane and pubic/ischial rami",
+    insertion: "Trochanteric fossa of femur",
+    action: "Laterally rotates hip and weakly adducts thigh",
+    nerve: "Obturator nerve (L3, L4)" },
+  { name: "Quadratus Femoris", group: "Pelvis & Hip", subgroup: "Deep Lateral Rotators",
+    origin: "Lateral border of ischial tuberosity",
+    insertion: "Quadrate tubercle on intertrochanteric crest of femur",
+    action: "Laterally rotates and weakly adducts hip",
+    nerve: "Nerve to quadratus femoris (L4, L5, S1)" },
+
+  // ================= 7. THIGH & KNEE =================
+  { name: "Sartorius", group: "Thigh & Knee", subgroup: "Anterior Thigh",
+    origin: "Anterior superior iliac spine (ASIS)",
+    insertion: "Superior medial surface of tibia (pes anserinus)",
+    action: "Flexes, abducts, and laterally rotates hip; flexes and medially rotates knee ('tailor's muscle' - cross-legged sitting)",
+    nerve: "Femoral nerve (L2, L3)" },
+  { name: "Rectus Femoris (Quadriceps)", group: "Thigh & Knee", subgroup: "Anterior Thigh (Quads)",
+    origin: "Straight head: anterior inferior iliac spine (AIIS); Reflected head: ilium superior to acetabulum",
+    insertion: "Base of patella and tibial tuberosity (via patellar ligament)",
+    action: "Extends knee and flexes hip (only quadriceps muscle crossing both hip and knee)",
+    nerve: "Femoral nerve (L2, L3, L4)" },
+  { name: "Vastus Lateralis (Quadriceps)", group: "Thigh & Knee", subgroup: "Anterior Thigh (Quads)",
+    origin: "Greater trochanter and lateral lip of linea aspera of femur",
+    insertion: "Lateral border of patella and tibial tuberosity (via patellar ligament)",
+    action: "Extends knee",
+    nerve: "Femoral nerve (L2, L3, L4)" },
+  { name: "Vastus Medialis (Quadriceps)", group: "Thigh & Knee", subgroup: "Anterior Thigh (Quads)",
+    origin: "Intertrochanteric line and medial lip of linea aspera of femur",
+    insertion: "Medial border of patella and tibial tuberosity (via patellar ligament)",
+    action: "Extends knee (VMO stabilizes patella medially during terminal extension)",
+    nerve: "Femoral nerve (L2, L3, L4)" },
+  { name: "Vastus Intermedius (Quadriceps)", group: "Thigh & Knee", subgroup: "Anterior Thigh (Quads)",
+    origin: "Anterior and lateral surfaces of shaft of femur",
+    insertion: "Base of patella and tibial tuberosity (via patellar ligament)",
+    action: "Extends knee",
+    nerve: "Femoral nerve (L2, L3, L4)" },
+  { name: "Pectineus", group: "Thigh & Knee", subgroup: "Medial Thigh (Adductors)",
+    origin: "Pectineal line (pecten pubis) of superior pubic ramus",
+    insertion: "Pectineal line of femur (just inferior to lesser trochanter)",
+    action: "Adducts and flexes hip",
+    nerve: "Femoral nerve (L2, L3) [occasionally obturator nerve]" },
+  { name: "Adductor Longus", group: "Thigh & Knee", subgroup: "Medial Thigh (Adductors)",
+    origin: "Body of pubis inferior to pubic crest",
+    insertion: "Middle 1/3 of medial lip of linea aspera of femur",
+    action: "Adducts and flexes hip",
+    nerve: "Obturator nerve (L2, L3, L4)" },
+  { name: "Adductor Brevis", group: "Thigh & Knee", subgroup: "Medial Thigh (Adductors)",
+    origin: "Body and inferior ramus of pubis",
+    insertion: "Pectineal line and proximal 1/3 of medial lip of linea aspera",
+    action: "Adducts and flexes hip",
+    nerve: "Obturator nerve (L2, L3, L4)" },
+  { name: "Adductor Magnus", group: "Thigh & Knee", subgroup: "Medial Thigh (Adductors)",
+    origin: "Adductor part: inferior pubic & ischial rami; Hamstring part: ischial tuberosity",
+    insertion: "Adductor part: gluteal tuberosity, linea aspera, medial supracondylar line; Hamstring part: adductor tubercle",
+    action: "Adducts hip; adductor part flexes hip, hamstring part extends hip",
+    nerve: "Adductor part: Obturator nerve (L2-L4); Hamstring part: Tibial division of sciatic nerve (L4)" },
+  { name: "Gracilis", group: "Thigh & Knee", subgroup: "Medial Thigh (Adductors)",
+    origin: "Body and inferior ramus of pubis",
+    insertion: "Superior medial surface of tibia (pes anserinus)",
+    action: "Adducts hip; flexes and medially rotates knee",
+    nerve: "Obturator nerve (L2, L3)" },
+  { name: "Biceps Femoris (Hamstrings)", group: "Thigh & Knee", subgroup: "Posterior Thigh (Hamstrings)",
+    origin: "Long head: ischial tuberosity; Short head: lateral lip of linea aspera & lateral supracondylar line",
+    insertion: "Head of fibula (lateral side)",
+    action: "Flexes knee and laterally rotates flexed leg; long head extends hip",
+    nerve: "Long head: Tibial division of sciatic nerve (L5-S2); Short head: Common fibular division of sciatic nerve (L5-S2)" },
+  { name: "Semitendinosus (Hamstrings)", group: "Thigh & Knee", subgroup: "Posterior Thigh (Hamstrings)",
+    origin: "Ischial tuberosity",
+    insertion: "Superior medial surface of tibia (pes anserinus)",
+    action: "Extends hip, flexes knee, and medially rotates flexed leg",
+    nerve: "Tibial division of sciatic nerve (L5, S1, S2)" },
+  { name: "Semimembranosus (Hamstrings)", group: "Thigh & Knee", subgroup: "Posterior Thigh (Hamstrings)",
+    origin: "Ischial tuberosity",
+    insertion: "Posterior aspect of medial condyle of tibia",
+    action: "Extends hip, flexes knee, and medially rotates flexed leg",
+    nerve: "Tibial division of sciatic nerve (L5, S1, S2)" },
+
+  // ================= 8. LEG & FOOT =================
+  { name: "Tibialis Anterior", group: "Leg & Foot", subgroup: "Anterior Leg",
+    origin: "Lateral condyle and proximal 2/3 of anterolateral tibia and interosseous membrane",
+    insertion: "Medial and plantar surfaces of medial cuneiform and base of 1st metatarsal",
+    action: "Dorsiflexes ankle and inverts foot; supports medial longitudinal arch",
+    nerve: "Deep fibular (peroneal) nerve (L4, L5)" },
+  { name: "Extensor Digitorum Longus", group: "Leg & Foot", subgroup: "Anterior Leg",
+    origin: "Lateral condyle of tibia, proximal 3/4 of anterior fibula, and interosseous membrane",
+    insertion: "Middle and distal phalanges of toes 2-5 (via dorsal digital expansions)",
+    action: "Extends toes 2-5 (MTP & IP joints) and dorsiflexes/everts foot",
+    nerve: "Deep fibular (peroneal) nerve (L5, S1)" },
+  { name: "Extensor Hallucis Longus", group: "Leg & Foot", subgroup: "Anterior Leg",
+    origin: "Middle anterior surface of fibula and interosseous membrane",
+    insertion: "Dorsal base of distal phalanx of great toe (hallux)",
+    action: "Extends great toe (MTP & IP) and dorsiflexes/inverts ankle",
+    nerve: "Deep fibular (peroneal) nerve (L5, S1)" },
+  { name: "Fibularis (Peroneus) Tertius", group: "Leg & Foot", subgroup: "Anterior Leg",
+    origin: "Distal 1/3 of anterior surface of fibula and interosseous membrane",
+    insertion: "Dorsal base of 5th metatarsal",
+    action: "Dorsiflexes and everts foot",
+    nerve: "Deep fibular (peroneal) nerve (L5, S1)" },
+  { name: "Fibularis (Peroneus) Longus", group: "Leg & Foot", subgroup: "Lateral Leg",
+    origin: "Head and proximal 2/3 of lateral surface of fibula",
+    insertion: "Plantar surfaces of medial cuneiform and base of 1st metatarsal (crosses sole)",
+    action: "Everts foot and weakly plantarflexes ankle; supports transverse & lateral longitudinal arches",
+    nerve: "Superficial fibular (peroneal) nerve (L5, S1, S2)" },
+  { name: "Fibularis (Peroneus) Brevis", group: "Leg & Foot", subgroup: "Lateral Leg",
+    origin: "Distal 2/3 of lateral surface of fibula",
+    insertion: "Tuberosity on lateral base of 5th metatarsal",
+    action: "Everts foot and weakly plantarflexes ankle",
+    nerve: "Superficial fibular (peroneal) nerve (L5, S1, S2)" },
+  { name: "Gastrocnemius", group: "Leg & Foot", subgroup: "Superficial Posterior Leg",
+    origin: "Lateral head: lateral femoral condyle; Medial head: popliteal surface above medial femoral condyle",
+    insertion: "Posterior surface of calcaneus via calcaneal (Achilles) tendon",
+    action: "Plantarflexes ankle (when knee is extended) and flexes knee (non-weight-bearing)",
+    nerve: "Tibial nerve (S1, S2)" },
+  { name: "Soleus", group: "Leg & Foot", subgroup: "Superficial Posterior Leg",
+    origin: "Posterior head & proximal 1/4 of fibula, soleal line & medial border of tibia",
+    insertion: "Posterior surface of calcaneus via calcaneal (Achilles) tendon",
+    action: "Plantarflexes ankle regardless of knee angle; key postural muscle preventing forward sway",
+    nerve: "Tibial nerve (S1, S2)" },
+  { name: "Plantaris", group: "Leg & Foot", subgroup: "Superficial Posterior Leg",
+    origin: "Inferior end of lateral supracondylar line of femur",
+    insertion: "Posterior calcaneus (medial to Achilles tendon)",
+    action: "Weakly assists plantarflexion of ankle and flexion of knee; rich in proprioceptors",
+    nerve: "Tibial nerve (S1, S2)" },
+  { name: "Popliteus", group: "Leg & Foot", subgroup: "Deep Posterior Leg",
+    origin: "Lateral surface of lateral femoral condyle and lateral meniscus",
+    insertion: "Posterior proximal tibia superior to soleal line",
+    action: "'Unlocks' fully extended knee (laterally rotates femur on planted tibia, or medially rotates free tibia)",
+    nerve: "Tibial nerve (L4, L5, S1)" },
+  { name: "Tibialis Posterior", group: "Leg & Foot", subgroup: "Deep Posterior Leg",
+    origin: "Posterior proximal 2/3 of tibia, fibula, and interosseous membrane",
+    insertion: "Navicular tuberosity, all 3 cuneiforms, cuboid, sustentaculum tali, and bases of MTs 2-4",
+    action: "Prime mover of foot inversion and plantarflexes ankle; primary dynamic supporter of medial arch",
+    nerve: "Tibial nerve (L4, L5)" },
+  { name: "Flexor Digitorum Longus", group: "Leg & Foot", subgroup: "Deep Posterior Leg",
+    origin: "Posterior middle 1/3 of tibia (inferior to soleal line)",
+    insertion: "Plantar bases of distal phalanges of toes 2-5",
+    action: "Flexes toes 2-5 (DIP, PIP, MTP) and plantarflexes/inverts foot",
+    nerve: "Tibial nerve (S2, S3)" },
+  { name: "Flexor Hallucis Longus", group: "Leg & Foot", subgroup: "Deep Posterior Leg",
+    origin: "Inferior 2/3 of posterior fibula and interosseous membrane",
+    insertion: "Plantar base of distal phalanx of great toe (hallux)",
+    action: "Flexes great toe (push-off phase of gait) and plantarflexes/inverts foot",
+    nerve: "Tibial nerve (S2, S3)" },
+  { name: "Extensor Digitorum & Hallucis Brevis", group: "Leg & Foot", subgroup: "Dorsal Foot",
+    origin: "Superolateral surface of calcaneus",
+    insertion: "Proximal phalanx of hallux (EHB) and dorsal expansions of toes 2-4 (EDB)",
+    action: "Extends toes 1-4 at MTP/IP joints",
+    nerve: "Deep fibular (peroneal) nerve (L5, S1)" },
+  { name: "Plantar Layer 1 (Abductor Hallucis, FDB, Abductor Digiti Minimi)", group: "Leg & Foot", subgroup: "Intrinsic Plantar Foot",
+    origin: "Medial & lateral processes of calcaneal tuberosity and plantar aponeurosis",
+    insertion: "Medial proximal phalanx of hallux, middle phalanges of toes 2-5, lateral proximal phalanx of 5th toe",
+    action: "Abducts hallux, flexes toes 2-5 at PIP/MTP, abducts 5th toe, and supports longitudinal arches",
+    nerve: "Abductor hallucis & FDB: Medial plantar nerve (S1-S2); Abductor digiti minimi: Lateral plantar nerve (S1-S2)" },
+  { name: "Plantar Layer 2 (Quadratus Plantae & Lumbricals)", group: "Leg & Foot", subgroup: "Intrinsic Plantar Foot",
+    origin: "QP: medial & lateral calcaneus; Lumbricals: tendons of flexor digitorum longus",
+    insertion: "QP: lateral margin of FDL tendon; Lumbricals: medial dorsal expansions of toes 2-5",
+    action: "QP realigns oblique pull of FDL; Lumbricals flex MTP and extend PIP/DIP joints of toes 2-5",
+    nerve: "QP & Lumbricals 2-4: Lateral plantar nerve; 1st Lumbrical: Medial plantar nerve" },
+  { name: "Plantar Layer 3 (FHB, Adductor Hallucis, FDM Brevis)", group: "Leg & Foot", subgroup: "Intrinsic Plantar Foot",
+    origin: "Cuboid, lateral cuneiform, bases of MTs 2-4, transverse metatarsal ligament, and 5th MT base",
+    insertion: "Medial & lateral proximal phalanx of hallux (FHB), lateral hallux (AddH), proximal phalanx of 5th toe",
+    action: "Flexes and adducts hallux (maintains transverse arch); flexes 5th toe at MTP",
+    nerve: "FHB: Medial plantar nerve; Adductor hallucis & FDM brevis: Lateral plantar nerve" },
+  { name: "Plantar Layer 4 (Dorsal & Plantar Interossei)", group: "Leg & Foot", subgroup: "Intrinsic Plantar Foot",
+    origin: "Dorsal: adjacent sides of MTs 1-5; Plantar: medial sides of MTs 3-5",
+    insertion: "Bases of proximal phalanges and dorsal expansions (Dorsal on toes 2-4; Plantar on toes 3-5)",
+    action: "Dorsal abduct toes 2-4 from 2nd toe axis (DAB); Plantar adduct toes 3-5 toward 2nd toe (PAD)",
+    nerve: "Lateral plantar nerve (S2, S3)" }
+];
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+let svgUidCounter = 0;
+
+function renderMuscleDiagramSVG(muscle) {
+  svgUidCounter++;
+  const h = hashStr(muscle.name);
+  const gradId = `mGrad_${h}_${svgUidCounter}`;
+  const angleShift = ((h % 26) - 13);
+  const bellyWidth = 10 + (h % 8);
+  const isPennate = /rectus|vastus|deltoid|trapezius|pectoralis|interossei|lumbricals|gastrocnemius|soleus|oblique|pterygoid|splenius/i.test(muscle.name);
+
+  const x1 = 76;
+  const y1 = 44 - angleShift * 0.4;
+  const x2 = 244;
+  const y2 = 44 + angleShift * 0.4;
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+
+  const shortOrigin = escapeHTML(muscle.origin.split(";")[0].split(",")[0].slice(0, 26));
+  const shortIns = escapeHTML(muscle.insertion.split(";")[0].split(",")[0].slice(0, 26));
+
+  let striationLines = "";
+  for (let i = -2; i <= 2; i++) {
+    const offset = i * (bellyWidth * 0.28);
+    const sx1 = mx - 38;
+    const sy1 = my + offset - (isPennate ? i * 2.2 : 0);
+    const sx2 = mx + 38;
+    const sy2 = my + offset + (isPennate ? i * 2.2 : 0);
+    striationLines += `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#fff" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 320 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line of pull diagram for ${escapeHTML(muscle.name)}">
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ff3b30"/>
+          <stop offset="50%" stop-color="#e64535"/>
+          <stop offset="100%" stop-color="#0071e3"/>
+        </linearGradient>
+      </defs>
+      <line x1="${x1}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="${x1}" y1="${y1.toFixed(1)}" x2="${(mx - 44).toFixed(1)}" y2="${(my - angleShift * 0.14).toFixed(1)}" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="${(mx + 44).toFixed(1)}" y1="${(my + angleShift * 0.14).toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse class="fiber-pulse" cx="${mx}" cy="${my.toFixed(1)}" rx="46" ry="${bellyWidth}" transform="rotate(${(angleShift * 0.45).toFixed(1)} ${mx} ${my.toFixed(1)})" fill="url(#${gradId})"/>
+      ${striationLines}
+      <circle cx="${x1}" cy="${y1.toFixed(1)}" r="5.5" fill="#d93829" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="${x2}" cy="${y2.toFixed(1)}" r="5.5" fill="#0066cc" stroke="#fff" stroke-width="1.5"/>
+      <text x="8" y="14" font-size="9.5" font-weight="700" fill="#d93829">ORIGIN</text>
+      <text x="8" y="25" font-size="8.5" fill="#334155">${shortOrigin}</text>
+      <text x="312" y="14" text-anchor="end" font-size="9.5" font-weight="700" fill="#0066cc">INSERTION</text>
+      <text x="312" y="25" text-anchor="end" font-size="8.5" fill="#334155">${shortIns}</text>
+      <text x="${mx}" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">${escapeHTML(muscle.subgroup)} · ${escapeHTML(muscle.nerve)}</text>
+    </svg>
+  `;
+}
+
+function renderDualVisualHTML(muscle, uidPrefix) {
+  const plate = getPlateForMuscle(muscle);
+  const uid = `${uidPrefix}_${++svgUidCounter}`;
+  return `
+    <div class="visual-switcher">
+      <button type="button" class="vis-tab active" onclick="switchMuscleVisual('${uid}', 'svg', this)">Line-of-Pull Schematic</button>
+      <button type="button" class="vis-tab" onclick="switchMuscleVisual('${uid}', 'plate', this)">Gray's Anatomy Plate (1918)</button>
+    </div>
+    <div id="vis_svg_${uid}" class="muscle-diagram-box schematic-box">
+      ${renderMuscleDiagramSVG(muscle)}
+    </div>
+    <div id="vis_plate_${uid}" class="plate-box">
+      <img src="${plate.url}" alt="${escapeHTML(plate.caption)}" loading="lazy" onerror="this.alt='Public-domain plate unavailable offline'; this.style.display='none';"/>
+      <div class="plate-caption">${escapeHTML(plate.caption)}</div>
+    </div>
+  `;
+}
+
+window.switchMuscleVisual = function(uid, mode, btn) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll(".vis-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const svgEl = document.getElementById(`vis_svg_${uid}`);
+  const plateEl = document.getElementById(`vis_plate_${uid}`);
+  if (mode === "plate") {
+    svgEl.classList.add("hidden");
+    plateEl.classList.add("active");
+  } else {
+    svgEl.classList.remove("hidden");
+    plateEl.classList.remove("active");
+  }
+};
+
+let activeGroup = "All";
+let searchQuery = "";
+let atlasMode = "anterior";
+
+const ANKI_CARDS = [];
+MUSCLE_DB.forEach((m, idx) => {
+  ANKI_CARDS.push({ id: `m_${idx}_oia`, type: "oia", promptTag: "Recall Origin · Insertion · Action", front: m.name, frontSub: `${m.group} — ${m.subgroup}`, muscle: m });
+  ANKI_CARDS.push({ id: `m_${idx}_act`, type: "action", promptTag: "Identify Muscle by Primary Action", front: m.action, frontSub: `Region: ${m.group} (${m.subgroup})`, muscle: m });
+  ANKI_CARDS.push({ id: `m_${idx}_nrv`, type: "nerve", promptTag: "Recall Innervation & Attachments", front: `What nerve innervates ${m.name}?`, frontSub: `Group: ${m.group}`, muscle: m });
+});
+
+let ankiProgress = JSON.parse(localStorage.getItem("anatomy_anki_v4") || "{}");
+let ankiQueue = [];
+let currentCardIndex = 0;
+let isCardFlipped = false;
+
+function init() {
+  document.getElementById("statTotalMuscles").textContent = MUSCLE_DB.length;
+  document.getElementById("statTotalCards").textContent = ANKI_CARDS.length;
+  setupNavigation();
+  setupExplorer();
+  setupAtlas();
+  setupAnki();
+  setupQuiz();
+  updateStats();
+}
+
+function updateStats() {
+  const mastered = Object.values(ankiProgress).filter(v => v >= 3).length;
+  document.getElementById("statMastered").textContent = mastered;
+}
+
+function setupNavigation() {
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+}
+
+function setupExplorer() {
+  const groups = ["All", ...new Set(MUSCLE_DB.map(m => m.group))];
+  const pillContainer = document.getElementById("groupPills");
+
+  groups.forEach(g => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (g === "All" ? " active" : "");
+    const count = g === "All" ? MUSCLE_DB.length : MUSCLE_DB.filter(m => m.group === g).length;
+    btn.textContent = `${g} (${count})`;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeGroup = g;
+      renderMuscleCards();
+    });
+    pillContainer.appendChild(btn);
+  });
+
+  document.getElementById("muscleSearch").addEventListener("input", e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderMuscleCards();
+  });
+
+  renderMuscleCards();
+}
+
+function renderMuscleCards() {
+  const grid = document.getElementById("muscleGrid");
+  const filtered = MUSCLE_DB.filter(m => {
+    const matchGroup = activeGroup === "All" || m.group === activeGroup;
+    const hay = `${m.name} ${m.group} ${m.subgroup} ${m.origin} ${m.insertion} ${m.action} ${m.nerve}`.toLowerCase();
+    return matchGroup && (!searchQuery || hay.includes(searchQuery));
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-secondary);">No muscles matched "${escapeHTML(searchQuery)}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((m, idx) => `
+    <article class="muscle-card">
+      <div class="m-header">
+        <div>
+          <div class="m-title">${escapeHTML(m.name)}</div>
+          <div class="m-sub">${escapeHTML(m.subgroup)}</div>
+        </div>
+        <span class="m-badge">${escapeHTML(m.group)}</span>
+      </div>
+      ${renderDualVisualHTML(m, `exp_${idx}`)}
+      <div class="oia-row"><span class="oia-tag tag-o">Origin</span><span>${escapeHTML(m.origin)}</span></div>
+      <div class="oia-row"><span class="oia-tag tag-i">Insertion</span><span>${escapeHTML(m.insertion)}</span></div>
+      <div class="oia-row"><span class="oia-tag tag-a">Action</span><span>${escapeHTML(m.action)}</span></div>
+      <div class="oia-row"><span class="oia-tag tag-n">Nerve</span><span>${escapeHTML(m.nerve)}</span></div>
+    </article>
+  `).join("");
+}
+
+const REGION_INFO = {
+  head_neck_ant: { title: "Head, Face & Anterior Neck", groups: ["Head & Face", "Neck"], desc: "Facial expression (CN VII), mastication (CN V3), suprahyoid/infrahyoid swallowing muscles, SCM (CN XI), and scalenes." },
+  chest_shoulder_ant: { title: "Anterior Thorax & Shoulder", groups: ["Shoulder & Arm"], desc: "Pectoralis major & minor, subclavius, serratus anterior, anterior deltoid, and subscapularis." },
+  arm_forearm_ant: { title: "Anterior Arm, Forearm & Hand", groups: ["Forearm & Hand", "Shoulder & Arm"], desc: "Elbow flexors, pronators, wrist/digit flexors, and intrinsic hand musculature." },
+  abdomen_ant: { title: "Anterior Abdominal Wall & Thorax", groups: ["Torso & Back"], desc: "Rectus abdominis, external/internal obliques, transversus abdominis, diaphragm, and intercostals." },
+  pelvis_thigh_ant: { title: "Anterior Hip & Thigh", groups: ["Pelvis & Hip", "Thigh & Knee"], desc: "Iliopsoas, sartorius, TFL, quadriceps femoris, and medial thigh adductors." },
+  leg_foot_ant: { title: "Anterior & Lateral Leg and Foot", groups: ["Leg & Foot"], desc: "Dorsiflexors, lateral fibular evertors, dorsal foot extensors, and plantar intrinsic layers." },
+  neck_back_post: { title: "Posterior Neck & Spine/Back", groups: ["Torso & Back", "Neck"], desc: "Suboccipitals, splenius, trapezius, rhomboids, levator scapulae, latissimus dorsi, erector spinae, transversospinalis, and QL." },
+  shoulder_arm_post: { title: "Posterior Shoulder & Arm", groups: ["Shoulder & Arm", "Forearm & Hand"], desc: "Posterior deltoid, supraspinatus, infraspinatus, teres minor/major, triceps, anconeus, and forearm extensors." },
+  glute_hamstring_post: { title: "Gluteals, Deep Rotators & Hamstrings", groups: ["Pelvis & Hip", "Thigh & Knee"], desc: "Gluteus maximus/medius/minimus, deep lateral rotators, and hamstrings." },
+  calf_plantar_post: { title: "Posterior Leg & Plantar Foot", groups: ["Leg & Foot"], desc: "Gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, FDL, FHL, and plantar foot layers." }
+};
+
+function setupAtlas() {
+  const btnAnt = document.getElementById("btnViewAnterior");
+  const btnPost = document.getElementById("btnViewPosterior");
+  const btnPlate = document.getElementById("btnViewPlate");
+
+  function setActiveAtlasBtn(activeBtn) {
+    [btnAnt, btnPost, btnPlate].forEach(b => b.classList.remove("active"));
+    activeBtn.classList.add("active");
+  }
+
+  btnAnt.addEventListener("click", () => {
+    atlasMode = "anterior";
+    setActiveAtlasBtn(btnAnt);
+    renderBodySVG();
+    selectAtlasRegion("head_neck_ant");
+  });
+
+  btnPost.addEventListener("click", () => {
+    atlasMode = "posterior";
+    setActiveAtlasBtn(btnPost);
+    renderBodySVG();
+    selectAtlasRegion("neck_back_post");
+  });
+
+  btnPlate.addEventListener("click", () => {
+    atlasMode = "plate";
+    setActiveAtlasBtn(btnPlate);
+    renderBodySVG();
+  });
+
+  renderBodySVG();
+  selectAtlasRegion("head_neck_ant");
+}
+
+function renderBodySVG() {
+  const container = document.getElementById("svgContainer");
+  if (atlasMode === "plate") {
+    container.innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start;">
+        <div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Muscles_anterior_labeled.png" alt="Anterior Superficial Musculature (Public Domain)" style="width:100%; border-radius:10px; border:1px solid var(--border);"/>
+          <div class="plate-caption">Anterior Superficial Muscles (Public Domain)</div>
+        </div>
+        <div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Gray409.png" alt="Posterior Superficial Back Musculature (Gray's 1918)" style="width:100%; border-radius:10px; border:1px solid var(--border);"/>
+          <div class="plate-caption">Posterior Trunk & Scapular Muscles (Gray's 1918)</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (atlasMode === "anterior") {
+    container.innerHTML = `
+      <svg class="body-map" viewBox="0 0 320 550" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="160" cy="48" rx="28" ry="35" fill="#f2d3c2" stroke="#c89e88"/>
+        <g class="muscle-zone" data-region="head_neck_ant" fill="#e05a47">
+          <ellipse cx="160" cy="46" rx="23" ry="29" opacity="0.85"/>
+          <path d="M144 78 L160 106 L176 78 L170 108 L150 108 Z"/>
+        </g>
+        <g class="muscle-zone" data-region="chest_shoulder_ant" fill="#d9483b">
+          <path d="M106 108 Q160 100 214 108 L204 162 Q160 172 116 162 Z"/>
+          <ellipse cx="98" cy="124" rx="16" ry="24" transform="rotate(15 98 124)"/>
+          <ellipse cx="222" cy="124" rx="16" ry="24" transform="rotate(-15 222 124)"/>
+        </g>
+        <g class="muscle-zone" data-region="abdomen_ant" fill="#e66c5c">
+          <path d="M118 164 L202 164 L196 254 L124 254 Z"/>
+          <line x1="160" y1="166" x2="160" y2="252" stroke="#fff" stroke-width="1.5"/>
+        </g>
+        <g class="muscle-zone" data-region="arm_forearm_ant" fill="#cf4336">
+          <rect x="76" y="142" width="22" height="72" rx="11" transform="rotate(10 87 178)"/>
+          <rect x="64" y="212" width="19" height="76" rx="9" transform="rotate(12 73 250)"/>
+          <rect x="222" y="142" width="22" height="72" rx="11" transform="rotate(-10 233 178)"/>
+          <rect x="237" y="212" width="19" height="76" rx="9" transform="rotate(-12 246 250)"/>
+        </g>
+        <g class="muscle-zone" data-region="pelvis_thigh_ant" fill="#d9483b">
+          <path d="M116 256 L158 266 L154 392 L114 392 Z"/>
+          <path d="M204 256 L162 266 L166 392 L206 392 Z"/>
+        </g>
+        <g class="muscle-zone" data-region="leg_foot_ant" fill="#e05a47">
+          <path d="M116 400 L152 400 L146 516 L122 516 Z"/>
+          <path d="M168 400 L204 400 L198 516 L174 516 Z"/>
+          <ellipse cx="130" cy="530" rx="16" ry="10"/>
+          <ellipse cx="190" cy="530" rx="16" ry="10"/>
+        </g>
+      </svg>`;
+  } else {
+    container.innerHTML = `
+      <svg class="body-map" viewBox="0 0 320 550" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="160" cy="48" rx="28" ry="35" fill="#e5bfa9" stroke="#c89e88"/>
+        <g class="muscle-zone" data-region="neck_back_post" fill="#c93b2b">
+          <path d="M144 68 L176 68 L212 114 L188 252 L132 252 L108 114 Z"/>
+          <line x1="160" y1="70" x2="160" y2="250" stroke="#fff" stroke-width="1.5"/>
+        </g>
+        <g class="muscle-zone" data-region="shoulder_arm_post" fill="#e05a47">
+          <ellipse cx="98" cy="124" rx="17" ry="25" transform="rotate(15 98 124)"/>
+          <ellipse cx="222" cy="124" rx="17" ry="25" transform="rotate(-15 222 124)"/>
+          <rect x="76" y="144" width="22" height="72" rx="11" transform="rotate(10 87 180)"/>
+          <rect x="64" y="214" width="19" height="76" rx="9" transform="rotate(12 73 252)"/>
+          <rect x="222" y="144" width="22" height="72" rx="11" transform="rotate(-10 233 180)"/>
+          <rect x="237" y="214" width="19" height="76" rx="9" transform="rotate(-12 246 252)"/>
+        </g>
+        <g class="muscle-zone" data-region="glute_hamstring_post" fill="#d9483b">
+          <ellipse cx="138" cy="272" rx="24" ry="24"/>
+          <ellipse cx="182" cy="272" rx="24" ry="24"/>
+          <path d="M116 294 L156 294 L152 394 L116 394 Z"/>
+          <path d="M164 294 L204 294 L204 394 L168 394 Z"/>
+        </g>
+        <g class="muscle-zone" data-region="calf_plantar_post" fill="#e05a47">
+          <ellipse cx="134" cy="442" rx="19" ry="42"/>
+          <ellipse cx="186" cy="442" rx="19" ry="42"/>
+          <rect x="127" y="482" width="14" height="44" rx="6"/>
+          <rect x="179" y="482" width="14" height="44" rx="6"/>
+        </g>
+      </svg>`;
+  }
+
+  container.querySelectorAll(".muscle-zone").forEach(zone => {
+    zone.addEventListener("click", () => selectAtlasRegion(zone.dataset.region));
+  });
+}
+
+function selectAtlasRegion(key) {
+  document.querySelectorAll(".muscle-zone").forEach(z => {
+    z.classList.toggle("selected", z.dataset.region === key);
+  });
+
+  const info = REGION_INFO[key];
+  document.getElementById("atlasRegionTitle").textContent = info.title;
+  document.getElementById("atlasRegionDesc").textContent = info.desc;
+
+  const matches = MUSCLE_DB.filter(m => info.groups.includes(m.group));
+  document.getElementById("atlasRegionBadge").textContent = `${matches.length} Muscles in Region`;
+
+  document.getElementById("atlasMuscleList").innerHTML = matches.map((m, idx) => `
+    <div style="padding:14px; border-radius:12px; background:var(--bg); border:1px solid var(--border);">
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14.5px; margin-bottom:6px;">
+        <span>${escapeHTML(m.name)}</span>
+        <span style="color:var(--accent); font-size:12px;">${escapeHTML(m.subgroup)}</span>
+      </div>
+      ${renderDualVisualHTML(m, `atl_${idx}`)}
+      <div style="font-size:12.5px; margin-top:6px;"><strong>O:</strong> ${escapeHTML(m.origin)}</div>
+      <div style="font-size:12.5px;"><strong>I:</strong> ${escapeHTML(m.insertion)}</div>
+      <div style="font-size:12.5px; color:#1f7a34;"><strong>A:</strong> ${escapeHTML(m.action)}</div>
+      <div style="font-size:12px; color:#7c3aed;"><strong>N:</strong> ${escapeHTML(m.nerve)}</div>
+    </div>
+  `).join("");
+}
+
+function setupAnki() {
+  const groupSel = document.getElementById("ankiGroupFilter");
+  ["All", ...new Set(MUSCLE_DB.map(m => m.group))].forEach(g => {
+    const opt = document.createElement("option");
+    opt.value = g;
+    opt.textContent = g === "All" ? "All Muscle Groups" : g;
+    groupSel.appendChild(opt);
+  });
+
+  groupSel.addEventListener("change", rebuildAnkiQueue);
+  document.getElementById("ankiModeFilter").addEventListener("change", rebuildAnkiQueue);
+  document.getElementById("flashcardScene").addEventListener("click", e => {
+    if (e.target.closest(".vis-tab")) return;
+    flipCard();
+  });
+  document.getElementById("showAnswerBtn").addEventListener("click", flipCard);
+
+  document.querySelectorAll(".rate-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      rateAnkiCard(parseInt(btn.dataset.q, 10));
+    });
+  });
+
+  document.getElementById("resetAnkiBtn").addEventListener("click", () => {
+    ankiProgress = {};
+    localStorage.removeItem("anatomy_anki_v4");
+    rebuildAnkiQueue();
+    updateStats();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!document.getElementById("tab-anki").classList.contains("active")) return;
+    if (!ankiQueue.length) return;
+    if (e.code === "Space") { e.preventDefault(); flipCard(); }
+    if (isCardFlipped && ["1", "2", "3", "4"].includes(e.key)) {
+      rateAnkiCard(parseInt(e.key, 10));
+    }
+  });
+
+  rebuildAnkiQueue();
+}
+
+function rebuildAnkiQueue() {
+  const gFilter = document.getElementById("ankiGroupFilter").value;
+  const mFilter = document.getElementById("ankiModeFilter").value;
+
+  ankiQueue = ANKI_CARDS.filter(c => {
+    const gOk = gFilter === "All" || c.muscle.group === gFilter;
+    const mOk = mFilter === "all" || c.type === mFilter;
+    return gOk && mOk;
+  });
+
+  ankiQueue.sort((a, b) => (ankiProgress[a.id] || 0) - (ankiProgress[b.id] || 0) + (Math.random() - 0.5) * 0.4);
+  currentCardIndex = 0;
+  renderAnkiCard();
+}
+
+function renderAnkiCard() {
+  if (!ankiQueue.length) {
+    document.getElementById("cardFrontText").textContent = "No cards in this filter.";
+    document.getElementById("cardFrontSub").textContent = "";
+    return;
+  }
+  const card = ankiQueue[currentCardIndex % ankiQueue.length];
+  isCardFlipped = false;
+  document.getElementById("flashcard3D").classList.remove("flipped");
+  document.getElementById("ankiShowContainer").style.display = "block";
+  document.getElementById("ankiRatingContainer").style.display = "none";
+
+  document.getElementById("cardGroupLabel").textContent = card.muscle.group;
+  document.getElementById("cardNumberLabel").textContent = `Card ${(currentCardIndex % ankiQueue.length) + 1} / ${ankiQueue.length}`;
+  document.getElementById("cardPromptTag").textContent = card.promptTag;
+  document.getElementById("cardFrontText").textContent = card.front;
+  document.getElementById("cardFrontSub").textContent = card.frontSub;
+
+  document.getElementById("cardBackTitle").textContent = card.muscle.name;
+  document.getElementById("cardBackSubgroup").textContent = `${card.muscle.group} · ${card.muscle.subgroup}`;
+  document.getElementById("cardBackVisual").innerHTML = renderDualVisualHTML(card.muscle, "anki_back");
+  document.getElementById("cardBackDetails").innerHTML = `
+    <div class="oia-row"><span class="oia-tag tag-o">Origin</span><span>${escapeHTML(card.muscle.origin)}</span></div>
+    <div class="oia-row"><span class="oia-tag tag-i">Insertion</span><span>${escapeHTML(card.muscle.insertion)}</span></div>
+    <div class="oia-row"><span class="oia-tag tag-a">Action</span><span>${escapeHTML(card.muscle.action)}</span></div>
+    <div class="oia-row"><span class="oia-tag tag-n">Nerve</span><span>${escapeHTML(card.muscle.nerve)}</span></div>
+  `;
+
+  let newCnt = 0, learnCnt = 0, dueCnt = 0;
+  ankiQueue.forEach(c => {
+    const st = ankiProgress[c.id] || 0;
+    if (st === 0) newCnt++;
+    else if (st < 3) learnCnt++;
+    else dueCnt++;
+  });
+  document.getElementById("ankiNewCount").textContent = `New: ${newCnt}`;
+  document.getElementById("ankiLearnCount").textContent = `Learning: ${learnCnt}`;
+  document.getElementById("ankiDueCount").textContent = `Mastered: ${dueCnt}`;
+}
+
+function flipCard() {
+  if (!ankiQueue.length) return;
+  isCardFlipped = !isCardFlipped;
+  document.getElementById("flashcard3D").classList.toggle("flipped", isCardFlipped);
+  document.getElementById("ankiShowContainer").style.display = isCardFlipped ? "none" : "block";
+  document.getElementById("ankiRatingContainer").style.display = isCardFlipped ? "grid" : "none";
+}
+
+function rateAnkiCard(quality) {
+  if (!ankiQueue.length) return;
+  const card = ankiQueue[currentCardIndex % ankiQueue.length];
+  ankiProgress[card.id] = quality;
+  localStorage.setItem("anatomy_anki_v4", JSON.stringify(ankiProgress));
+  updateStats();
+  if (quality === 1 && ankiQueue.length > 3) {
+    ankiQueue.splice(currentCardIndex + 3, 0, card);
+  }
+  currentCardIndex++;
+  renderAnkiCard();
+}
+
+let quizAnswered = 0;
+let quizCorrect = 0;
+let quizStreak = 0;
+
+function setupQuiz() {
+  const sel = document.getElementById("quizGroupSelect");
+  ["All", ...new Set(MUSCLE_DB.map(m => m.group))].forEach(g => {
+    const opt = document.createElement("option");
+    opt.value = g;
+    opt.textContent = g === "All" ? "All Body Regions" : g;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener("change", generateQuizQuestion);
+  document.getElementById("nextQuizBtn").addEventListener("click", generateQuizQuestion);
+  generateQuizQuestion();
+}
+
+function generateQuizQuestion() {
+  const g = document.getElementById("quizGroupSelect").value;
+  const pool = g === "All" ? MUSCLE_DB : MUSCLE_DB.filter(m => m.group === g);
+  const target = pool[Math.floor(Math.random() * pool.length)];
+
+  const qTypes = ["action", "origin", "insertion", "nerve"];
+  const qType = qTypes[Math.floor(Math.random() * qTypes.length)];
+
+  let prompt = "";
+  let getChoiceText = m => m.name;
+
+  if (qType === "action") prompt = `Which muscle performs: "${target.action}"?`;
+  else if (qType === "origin") prompt = `Which muscle originates from: "${target.origin}"?`;
+  else if (qType === "insertion") prompt = `Which muscle inserts onto: "${target.insertion}"?`;
+  else {
+    prompt = `What is the primary nerve innervation of ${target.name}?`;
+    getChoiceText = m => m.nerve;
+  }
+
+  const distractors = [];
+  const usedLabels = new Set([getChoiceText(target)]);
+  let safety = 0;
+  while (distractors.length < 3 && safety < 200) {
+    safety++;
+    const cand = MUSCLE_DB[Math.floor(Math.random() * MUSCLE_DB.length)];
+    const label = getChoiceText(cand);
+    if (!usedLabels.has(label)) {
+      usedLabels.add(label);
+      distractors.push(cand);
+    }
+  }
+
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+  document.getElementById("quizCategoryBadge").textContent = `${target.group} · ${target.subgroup}`;
+  document.getElementById("quizQuestionText").textContent = prompt;
+  const rBox = document.getElementById("quizRationale");
+  rBox.style.display = "none";
+
+  const optContainer = document.getElementById("quizOptionsContainer");
+  optContainer.innerHTML = "";
+
+  options.forEach(optObj => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.textContent = getChoiceText(optObj);
+    btn.addEventListener("click", () => {
+      const allBtns = optContainer.querySelectorAll(".quiz-option");
+      allBtns.forEach(b => b.disabled = true);
+      quizAnswered++;
+
+      const isRight = getChoiceText(optObj) === getChoiceText(target);
+      if (isRight) {
+        btn.classList.add("correct");
+        quizCorrect++;
+        quizStreak++;
+      } else {
+        btn.classList.add("wrong");
+        quizStreak = 0;
+        allBtns.forEach(b => {
+          if (b.textContent === getChoiceText(target)) b.classList.add("correct");
+        });
+      }
+
+      const pct = Math.round((quizCorrect / quizAnswered) * 100);
+      document.getElementById("statQuizScore").textContent = `${pct}%`;
+      document.getElementById("statQuizCount").textContent = `${quizCorrect}/${quizAnswered} Correct`;
+      document.getElementById("quizStreakLabel").textContent = `Streak: ${quizStreak}`;
+
+      rBox.innerHTML = `<strong>${escapeHTML(target.name)} (${escapeHTML(target.subgroup)}):</strong><br>
+        <strong>O:</strong> ${escapeHTML(target.origin)} · <strong>I:</strong> ${escapeHTML(target.insertion)}<br>
+        <strong>A:</strong> ${escapeHTML(target.action)} · <strong>N:</strong> ${escapeHTML(target.nerve)}`;
+      rBox.style.display = "block";
+    });
+    optContainer.appendChild(btn);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
