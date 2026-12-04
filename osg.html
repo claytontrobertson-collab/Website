@@ -1,0 +1,4238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSG — Operative Sorcerous Grimoire, Astrological Timing Engine &amp; Offline Corpus Reader</title>
+<style>
+  :root {
+    --bg-primary: #09090b;
+    --bg-secondary: #121216;
+    --bg-tertiary: #1a1a21;
+    --bg-elevated: #22222b;
+    --bg-glass: rgba(18, 18, 22, 0.88);
+    --text-primary: #f4f4f6;
+    --text-secondary: #b4b4c0;
+    --text-tertiary: #787887;
+    --gold: #d4af37;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+    --crimson: #e05252;
+    --crimson-soft: rgba(224, 82, 82, 0.14);
+    --azure: #4da3ff;
+    --azure-soft: rgba(77, 163, 255, 0.14);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.14);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.8);
+    --radius-lg: 20px;
+    --radius-md: 13px;
+    --radius-sm: 8px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-mono: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  [data-theme="parchment"] {
+    --bg-primary: #f7f4ec;
+    --bg-secondary: #fcfaf4;
+    --bg-tertiary: #efe9db;
+    --bg-elevated: #e6decb;
+    --bg-glass: rgba(252, 250, 244, 0.90);
+    --text-primary: #1c1915;
+    --text-secondary: #4a4338;
+    --text-tertiary: #7d7362;
+    --gold: #8c6518;
+    --gold-soft: rgba(140, 101, 24, 0.12);
+    --crimson: #9b2226;
+    --crimson-soft: rgba(155, 34, 38, 0.11);
+    --azure: #1d4ed8;
+    --azure-soft: rgba(29, 78, 216, 0.10);
+    --emerald: #047857;
+    --emerald-soft: rgba(4, 120, 87, 0.10);
+    --border-light: rgba(28, 25, 21, 0.10);
+    --border-strong: rgba(28, 25, 21, 0.22);
+    --shadow-sm: 0 4px 12px rgba(28, 25, 21, 0.06);
+    --shadow-md: 0 14px 32px rgba(28, 25, 21, 0.10);
+    --shadow-lg: 0 24px 60px rgba(28, 25, 21, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.62;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  #cosmosCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  header.navbar, main, footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes spinSlowRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  @keyframes panelIn {
+    0% { opacity: 0; transform: translateY(16px) scale(0.99); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes cardSlide {
+    0% { opacity: 0; transform: translateX(12px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes oduFlip {
+    0% { transform: rotateY(90deg) scale(0.85); opacity: 0; }
+    100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+  }
+
+  /* Navigation */
+  header.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: var(--bg-glass);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border-light);
+    height: 62px;
+  }
+
+  .nav-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .brand-emblem {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--gold);
+    transform: rotate(45deg);
+    display: inline-block;
+    box-shadow: 0 0 10px var(--gold-soft);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    transition: transform 0.25s var(--spring), background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn.gold {
+    background: var(--gold);
+    color: #0b0b0d;
+    border-color: transparent;
+  }
+
+  .btn.crimson {
+    background: var(--crimson);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .btn.azure {
+    background: var(--azure);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, 0.2);
+    color: var(--text-secondary);
+  }
+
+  .scroll-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--azure));
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 22px 24px;
+    text-align: center;
+  }
+
+  .sigil-wheel {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 12px;
+    position: relative;
+    animation: floatBob 5.5s ease-in-out infinite;
+  }
+
+  .sigil-wheel svg.outer {
+    position: absolute;
+    inset: 0;
+    animation: spinSlow 40s linear infinite;
+  }
+
+  .sigil-wheel svg.inner {
+    position: absolute;
+    inset: 12px;
+    animation: spinSlowRev 26s linear infinite;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 4px 13px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 4.2vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hero p.lead {
+    max-width: 860px;
+    margin: 0 auto 22px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  /* Primary Navigation Tabs */
+  .tab-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    padding: 6px;
+    border-radius: 18px;
+    max-width: 1260px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+  }
+
+  .main-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.25s ease, color 0.2s ease, transform 0.25s var(--spring);
+  }
+
+  .main-tab:hover {
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  .main-tab[aria-selected="true"] {
+    background: var(--bg-elevated);
+    color: var(--gold);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Panels */
+  .view-panel {
+    display: none;
+    max-width: 1360px;
+    margin: 26px auto 80px;
+    padding: 0 22px;
+  }
+
+  .view-panel.active {
+    display: block;
+    animation: panelIn 0.42s var(--ease) both;
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .sec-head h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sec-head p {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    max-width: 780px;
+  }
+
+  /* Master-Detail Reader Layout */
+  .reader-grid {
+    display: grid;
+    grid-template-columns: 375px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .reader-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .toc-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+
+  .search-field {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    margin-bottom: 12px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-field:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+
+  .toc-group {
+    margin-bottom: 14px;
+  }
+
+  .toc-group-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .toc-item {
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
+  }
+
+  .toc-item:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    transform: translateX(3px);
+  }
+
+  .toc-item.active {
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-weight: 600;
+    transform: translateX(4px);
+  }
+
+  .toc-item.active.crimson-mode {
+    background: var(--crimson-soft);
+    color: var(--crimson);
+  }
+
+  .toc-item.active.azure-mode {
+    background: var(--azure-soft);
+    color: var(--azure);
+  }
+
+  .folio-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+
+  /* Article Reader */
+  .article-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    min-height: 580px;
+  }
+
+  .article-animate {
+    animation: cardSlide 0.34s var(--ease) both;
+  }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 18px;
+  }
+
+  .div-tag {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .div-tag.crimson { color: var(--crimson); }
+  .div-tag.azure { color: var(--azure); }
+
+  .page-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--bg-tertiary);
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+  }
+
+  .article-box h3 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .spec-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+  }
+
+  .spec-card span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 4px;
+  }
+
+  .spec-card strong {
+    font-size: 13.5px;
+    color: var(--text-primary);
+  }
+
+  .prose-block {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    line-height: 1.72;
+  }
+
+  .prose-block p + p {
+    margin-top: 14px;
+  }
+
+  .prose-block h4 {
+    color: var(--text-primary);
+    font-size: 16.5px;
+    margin: 22px 0 8px;
+    font-family: var(--font-sans);
+  }
+
+  .prose-block ul {
+    margin: 10px 0 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ritual-callout {
+    margin-top: 22px;
+    background: var(--bg-primary);
+    border-left: 3px solid var(--gold);
+    padding: 18px 22px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+
+  .ritual-callout.crimson { border-left-color: var(--crimson); }
+  .ritual-callout.azure { border-left-color: var(--azure); }
+
+  /* Astrological Timing Engine */
+  .astro-controls {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .astro-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .astro-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .astro-card.crimson-border { border-top: 3px solid var(--crimson); }
+  .astro-card.azure-border { border-top: 3px solid var(--azure); }
+  .astro-card.gold-border { border-top: 3px solid var(--gold); }
+
+  .astro-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .astro-big {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .astro-big.crimson { color: var(--crimson); }
+  .astro-big.azure { color: var(--azure); }
+
+  .astro-meta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+
+  .astro-meta-list li {
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .astro-meta-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .astro-meta-list strong {
+    color: var(--text-primary);
+  }
+
+  .hour-active-row td {
+    background: var(--gold-soft) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600;
+  }
+
+  /* Offline Local PDF & Corpus Loader */
+  .loader-dropzone {
+    border: 2px dashed var(--border-strong);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 36px 24px;
+    text-align: center;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--spring);
+    cursor: pointer;
+    margin-bottom: 24px;
+  }
+
+  .loader-dropzone:hover, .loader-dropzone.dragover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    transform: translateY(-2px);
+  }
+
+  .loader-dropzone h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .loader-dropzone p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 640px;
+    margin: 0 auto 16px;
+  }
+
+  .corpus-shelf {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .book-chip {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s var(--spring);
+  }
+
+  .book-chip.active {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .book-chip:hover {
+    transform: translateY(-2px);
+  }
+
+  .page-viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-tertiary);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+  }
+
+  .folio-text-render {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.78;
+    white-space: pre-wrap;
+    color: var(--text-primary);
+    max-height: 680px;
+    overflow-y: auto;
+  }
+
+  /* Data Tables */
+  .table-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+  }
+
+  table.data-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  table.data-table tbody tr:hover td {
+    background: var(--bg-tertiary);
+  }
+
+  table.data-table td strong {
+    color: var(--text-primary);
+  }
+
+  /* Practitioner Workbench Tools */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 22px;
+    margin-bottom: 32px;
+  }
+
+  .tool-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .tool-box h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .tool-box p.sub {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .odu-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    min-height: 146px;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .odu-stage.flipping {
+    animation: oduFlip 0.45s var(--spring) both;
+  }
+
+  .odu-cols {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .odu-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .stat-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-cell {
+    background: var(--bg-tertiary);
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .stat-cell .num {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-cell .cap {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+
+  /* Ritual Scratchpad / Grimoire Log */
+  .log-textarea {
+    width: 100%;
+    min-height: 150px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    line-height: 1.65;
+    resize: vertical;
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .log-textarea:focus {
+    border-color: var(--gold);
+  }
+
+  /* Global Search Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 2000;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 76px 18px 24px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 780px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: panelIn 0.28s var(--ease) both;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .modal-head input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .scope-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-light);
+    flex-wrap: wrap;
+  }
+
+  .scope-pill {
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .scope-pill.active {
+    background: var(--gold);
+    color: #0b0b0d;
+    border-color: transparent;
+  }
+
+  .hits-container {
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hit-row {
+    background: var(--bg-tertiary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring), border-color 0.2s ease;
+  }
+
+  .hit-row:hover {
+    transform: translateX(4px);
+    border-color: var(--gold);
+  }
+
+  .hit-src {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .hit-row h4 {
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+
+  .hit-row p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  mark.hl {
+    background: var(--gold-soft);
+    color: var(--gold);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  footer {
+    border-top: 1px solid var(--border-light);
+    padding: 36px 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  /* Enhanced Graphic Design, Ornaments & Layout Polish */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 70%),
+      radial-gradient(circle at 12% 85%, rgba(224, 82, 82, 0.05), transparent 45%),
+      radial-gradient(circle at 88% 80%, rgba(77, 163, 255, 0.05), transparent 45%);
+  }
+
+  .hero {
+    padding: 46px 22px 28px;
+    position: relative;
+  }
+
+  .hero h1 {
+    background: linear-gradient(135deg, var(--text-primary) 20%, var(--gold) 65%, var(--text-primary) 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  [data-theme="parchment"] .hero h1 {
+    background: linear-gradient(135deg, #1c1915 15%, #8c6518 60%, #7a1c1c 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 22px;
+    max-width: 420px;
+    opacity: 0.75;
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .prose-block > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-size: 3.1em;
+    line-height: 0.85;
+    padding-right: 10px;
+    padding-top: 4px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .article-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-light);
+    flex-wrap: wrap;
+  }
+
+  .reader-grid.zen-focus {
+    grid-template-columns: 1fr;
+  }
+
+  .reader-grid.zen-focus .toc-box {
+    display: none;
+  }
+
+  /* Astrolabe / Lunar-Solar Dial Card in Tab III */
+  .astrolabe-banner {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (max-width: 780px) {
+    .astrolabe-banner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  .preset-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .preset-bar {
+      justify-content: center;
+    }
+  }
+
+  .hex-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 74px;
+  }
+
+  .hex-yang {
+    height: 7px;
+    background: var(--azure);
+    border-radius: 3px;
+    width: 100%;
+  }
+
+  .hex-yin {
+    height: 7px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .hex-yin span {
+    width: 43%;
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+  }
+
+  /* ===================================================================== */
+  /* ULTRA-HIGH-CRAFT HTML5 GRAPHIC DESIGN, NOISE GRAIN, FOIL & 3D DEPTH   */
+  /* ===================================================================== */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @keyframes foilShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes pulseAura {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(212,175,55,0.22), 0 14px 36px rgba(0,0,0,0.55); }
+    50% { box-shadow: 0 0 22px 1px rgba(212,175,55,0.28), 0 18px 42px rgba(0,0,0,0.65); }
+  }
+
+  .btn.gold {
+    background: linear-gradient(120deg, #c59b27, #f0d068, #d4af37, #b3871c);
+    background-size: 220% 220%;
+    animation: foilShimmer 6s ease infinite;
+    color: #0b0b0d;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+  }
+
+  .main-tab[aria-selected="true"] {
+    background: linear-gradient(145deg, var(--bg-elevated), var(--bg-tertiary));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--gold);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .astro-card, .tool-box, .article-box, .toc-box {
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.32s var(--spring), border-color 0.25s ease, box-shadow 0.32s ease;
+  }
+
+  .astro-card:hover, .tool-box:hover {
+    border-color: rgba(212, 175, 55, 0.32);
+    transform: translateY(-2px);
+  }
+
+  .sigil-wheel {
+    width: 98px;
+    height: 98px;
+    filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.25));
+  }
+
+  /* Tab VIII: 15 Degrees Tracker & Talisman Sigil Composer */
+  .degrees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .degree-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s ease, transform 0.2s var(--spring);
+  }
+
+  .degree-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .degree-card.attained-full {
+    border-color: rgba(212, 175, 55, 0.55);
+    background: linear-gradient(160deg, var(--bg-secondary), rgba(212, 175, 55, 0.07));
+  }
+
+  .degree-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .degree-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--crimson-soft);
+    color: var(--crimson);
+  }
+
+  .degree-card.attained-full .degree-num {
+    background: var(--gold);
+    color: #0b0b0d;
+  }
+
+  .tier-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tier-btn {
+    flex: 1;
+    min-width: 72px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .tier-btn.done {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .composer-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .composer-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sigil-stage {
+    background: radial-gradient(circle at center, #16161d 0%, #09090c 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--bg-tertiary);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    margin: 10px 0 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--emerald));
+    transition: width 0.4s var(--ease);
+  }
+
+  /* Tab VII: Sacred Tides Checklists & Geometry Visualizer */
+  .rites-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 1020px) {
+    .rites-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tide-selector-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .tide-pill {
+    border: 1px solid var(--border-light);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring), background 0.2s ease, color 0.2s ease;
+  }
+
+  .tide-pill:hover {
+    transform: translateY(-2px);
+    color: var(--text-primary);
+  }
+
+  .tide-pill.active {
+    background: var(--crimson);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .checklist-item:hover {
+    border-color: var(--border-strong);
+  }
+
+  .checklist-item input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .checklist-item.done span {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .geom-canvas-wrap {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+</style>
+</head>
+<body>
+
+<canvas id="cosmosCanvas" aria-hidden="true"></canvas>
+
+<!-- Global Unified Search Modal -->
+<div class="modal-backdrop" id="searchBackdrop" role="dialog" aria-modal="true" aria-label="Unified Grimoire Search">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span style="color: var(--gold); font-weight: 700;">⌕</span>
+      <input type="search" id="globalQuery" placeholder="Search Dragon-Book of Essex, Voudon Gnostic Workbook, tables, or imported PDF pages..." autocomplete="off">
+      <button type="button" class="btn" id="closeModalBtn">ESC</button>
+    </div>
+    <div class="scope-bar" id="scopeBar">
+      <button type="button" class="scope-pill active" data-scope="all">All Sources</button>
+      <button type="button" class="scope-pill" data-scope="essex">Dragon-Book of Essex</button>
+      <button type="button" class="scope-pill" data-scope="voudon">Voudon Gnostic Workbook</button>
+      <button type="button" class="scope-pill" data-scope="tables">Tables &amp; Correspondences</button>
+      <button type="button" class="scope-pill" data-scope="imported">Loaded Offline PDFs</button>
+    </div>
+    <div class="hits-container" id="globalHits"></div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-emblem"></span>
+      <span>OSG · OPERATIVE SORCEROUS GRIMOIRE</span>
+    </a>
+    <div class="nav-actions">
+      <button type="button" class="btn" id="openSearchBtn">
+        <span>Unified Search</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button type="button" class="btn gold" id="quickLoadBtn">Load Local PDF / Text</button>
+      <button type="button" class="btn" id="templeDroneBtn" title="Toggle Web Audio 136.1 Hz Om / Draconian Temple Harmonic">Harmonic Tone: Off</button>
+      <button type="button" class="btn" id="themeSwitchBtn">Parchment Mode</button>
+    </div>
+  </div>
+  <div class="scroll-bar" id="scrollBar"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sigil-wheel" aria-hidden="true">
+      <svg class="outer" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="46" stroke="var(--gold)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+        <polygon points="50,4 92,50 50,96 8,50" stroke="var(--crimson)" stroke-width="1" opacity="0.7"/>
+      </svg>
+      <svg class="inner" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="34" stroke="var(--azure)" stroke-width="1" opacity="0.75"/>
+        <polygon points="50,15 80,68 20,68" stroke="var(--gold)" stroke-width="1.2"/>
+        <polygon points="50,85 80,32 20,32" stroke="var(--crimson)" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Standalone Offline Practitioner’s Grimoire · Astrological Engine &amp; Local Corpus Reader</div>
+    <h1>Operative Sorcerous Grimoire (OSG)</h1>
+    <p class="lead">
+      A self-contained single-file HTML5 working grimoire featuring deep operational modules for <em>The Dragon-Book of Essex</em> and <em>The Voudon Gnostic Workbook</em>, a real-time Draconian &amp; Voudon-Gnostic Astrological Timing Calculator, complete reference tables, divinatory/gematria instruments, and an IndexedDB offline PDF/TXT/JSON corpus loader.
+    </p>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+        <polygon points="13,1 25,8 13,15 1,8" stroke="var(--gold)" stroke-width="1.2"/>
+        <circle cx="13" cy="8" r="2.5" fill="var(--crimson)"/>
+      </svg>
+    </div>
+
+    <div class="tab-strip" role="tablist" aria-label="OSG Primary Sections">
+      <button type="button" class="main-tab" id="tab-essex" role="tab" aria-selected="true" aria-controls="panel-essex">I. Dragon-Book of Essex</button>
+      <button type="button" class="main-tab" id="tab-voudon" role="tab" aria-selected="false" aria-controls="panel-voudon">II. Voudon Gnostic Workbook</button>
+      <button type="button" class="main-tab" id="tab-astro" role="tab" aria-selected="false" aria-controls="panel-astro">III. Astrological Ritual Timing</button>
+      <button type="button" class="main-tab" id="tab-loader" role="tab" aria-selected="false" aria-controls="panel-loader">IV. Offline PDF &amp; Corpus Loader</button>
+      <button type="button" class="main-tab" id="tab-tables" role="tab" aria-selected="false" aria-controls="panel-tables">V. Tables &amp; Correspondences</button>
+      <button type="button" class="main-tab" id="tab-tools" role="tab" aria-selected="false" aria-controls="panel-tools">VI. Oracles, Gematria &amp; Temple Log</button>
+      <button type="button" class="main-tab" id="tab-rites" role="tab" aria-selected="false" aria-controls="panel-rites">VII. Sacred Tides &amp; Geometry</button>
+      <button type="button" class="main-tab" id="tab-degrees" role="tab" aria-selected="false" aria-controls="panel-degrees">VIII. 15 Degrees &amp; Sigil Composer</button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB I: THE DRAGON-BOOK OF ESSEX                                     -->
+  <!-- =================================================================== -->
+  <section id="panel-essex" class="view-panel active" role="tabpanel" aria-labelledby="tab-essex">
+    <div class="sec-head">
+      <div>
+        <h2>Grimorium Synomosia Dracotaos · Operative Architecture</h2>
+        <p>Complete structural mapping, working instruments, lunar-stellar transvocation cycles, vessel lifecycle, and ritual mechanics across all 33 chapters and 15 degrees of the Crooked Path.</p>
+      </div>
+    </div>
+
+    <div class="reader-grid">
+      <aside class="toc-box">
+        <input type="search" id="essexTocFilter" class="search-field" placeholder="Filter Essex sections, rites, or tides...">
+        <div id="essexTocContainer"></div>
+      </aside>
+
+      <article class="article-box" id="essexArticle">
+        <div class="article-meta">
+          <span class="div-tag crimson" id="esDiv">PROLEGOMENA &amp; THE SEVEN SEALS</span>
+          <span class="page-pill" id="esPage">Folios 13–69</span>
+        </div>
+        <h3 id="esHeading">The Oracle of Elder Worship, Seven Seals &amp; Requisites of Arte</h3>
+        <div class="spec-grid">
+          <div class="spec-card"><span>Current &amp; Lineage</span><strong id="esCurrent">Cultus Sabbati · Synomosia Dracotaos</strong></div>
+          <div class="spec-card"><span>Operative Mode</span><strong id="esMode">Oath-Bound Sodality &amp; Vehicle Consecration</strong></div>
+          <div class="spec-card"><span>Primary Vessels</span><strong id="esVessels">Marriage, Dragon, Four Servitors &amp; Phoenix</strong></div>
+        </div>
+        <div class="prose-block" id="esProse"></div>
+        <div class="ritual-callout crimson" id="esCallout"></div>
+        <div class="article-nav-bar">
+          <button type="button" class="btn" id="esPrevChapBtn">← Previous Section</button>
+          <button type="button" class="btn" id="esZenBtn">Focus Reading Mode</button>
+          <button type="button" class="btn crimson" id="esNextChapBtn">Next Section →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB II: THE VOUDON GNOSTIC WORKBOOK                                 -->
+  <!-- =================================================================== -->
+  <section id="panel-voudon" class="view-panel" role="tabpanel" aria-labelledby="tab-voudon">
+    <div class="sec-head">
+      <div>
+        <h2>The Voudon Gnostic Workbook · Four-Part Curriculum</h2>
+        <p>Complete 657-folio map covering Part I (Voudoo Energies &amp; Points-Chauds), Part II (Gnostic Energies &amp; Zothyrian Metapsychology), Part III (Elemental Sorcery &amp; Z-Topology), and Part IV (Elemental Theogony &amp; 336 Logoi).</p>
+      </div>
+    </div>
+
+    <div class="reader-grid">
+      <aside class="toc-box">
+        <input type="search" id="voudonTocFilter" class="search-field" placeholder="Filter Voudon papers, Loa, or folios...">
+        <div id="voudonTocContainer"></div>
+      </aside>
+
+      <article class="article-box" id="voudonArticle">
+        <div class="article-meta">
+          <span class="div-tag azure" id="voDiv">PART I · VOUDOO ENERGIES · CHAPTER 1</span>
+          <span class="page-pill" id="voPage">Folios pp. 1–37</span>
+        </div>
+        <h3 id="voHeading">The Power of the Spirits (Lessons 1–10)</h3>
+        <div class="spec-grid">
+          <div class="spec-card"><span>Current &amp; Lineage</span><strong id="voCurrent">Hoodoo Folk Grimoire &amp; LCN Entry</strong></div>
+          <div class="spec-card"><span>Operative Mode</span><strong id="voMode">Auto-Suggestion, Shielding &amp; Spirit Rapport</strong></div>
+          <div class="spec-card"><span>Key Focus</span><strong id="voVessels">Constructive Possession &amp; Contraite Workings</strong></div>
+        </div>
+        <div class="prose-block" id="voProse"></div>
+        <div class="ritual-callout azure" id="voCallout"></div>
+        <div class="article-nav-bar">
+          <button type="button" class="btn" id="voPrevChapBtn">← Previous Division</button>
+          <button type="button" class="btn" id="voZenBtn">Focus Reading Mode</button>
+          <button type="button" class="btn azure" id="voNextChapBtn">Next Division →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB III: ASTROLOGICAL RITUAL TIMING ENGINE                          -->
+  <!-- =================================================================== -->
+  <section id="panel-astro" class="view-panel" role="tabpanel" aria-labelledby="tab-astro">
+    <div class="sec-head">
+      <div>
+        <h2>Astrological &amp; Draconian Ritual Timing Engine</h2>
+        <p>Computes exact astronomical Lunar Phase &amp; Lunar Digit (0–28) for the <em>Count of Two Serpents</em>, active <em>Draconis</em> star-epithet, active Sacred Tide &amp; Vessel status on the <em>Draconian Wheel of Time</em>, Solar/Zodiacal &amp; <em>Grimoire Ghuedhe</em> currents, and true local Sunrise/Sunset Planetary Hours.</p>
+      </div>
+    </div>
+
+    <div class="astro-controls">
+      <div>
+        <label class="field-label" for="astroDateInput">Ritual Date &amp; Local Time</label>
+        <input type="datetime-local" id="astroDateInput" class="search-field" style="margin-bottom:0;">
+      </div>
+      <div>
+        <label class="field-label" for="astroLatInput">Latitude (°N / -°S)</label>
+        <input type="number" id="astroLatInput" step="0.01" value="52.13" class="search-field" style="margin-bottom:0;" placeholder="e.g. 52.13 (Saskatoon)">
+      </div>
+      <div>
+        <label class="field-label" for="astroLonInput">Longitude (°E / -°W)</label>
+        <input type="number" id="astroLonInput" step="0.01" value="-106.67" class="search-field" style="margin-bottom:0;" placeholder="e.g. -106.67 (Saskatoon)">
+      </div>
+
+      <div>
+        <label class="field-label" for="astroGrimoireMode">Grimoire Engine Scope</label>
+        <select id="astroGrimoireMode" class="search-field" style="margin-bottom:0; cursor:pointer;">
+          <option value="both" selected>Both Grimoires (Unified Synthesis)</option>
+          <option value="essex">Dragon-Book of Essex Only</option>
+          <option value="voudon">Voudon Gnostic Workbook Only</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn gold" id="astroNowBtn">Now</button>
+        <button type="button" class="btn" id="astroGeoBtn">Use GPS</button>
+        <button type="button" class="btn" id="astroLogBtn">Log Timing</button>
+      </div>
+    </div>
+
+    <div class="astrolabe-banner">
+      <div style="display:flex; justify-content:center;">
+        <svg id="astrolabeDialSvg" viewBox="0 0 200 200" width="190" height="190" aria-label="Celestial Astrolabe Dial"></svg>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold);">Live Celestial &amp; Liturgical Astrolabe</div>
+        <h3 id="astrolabeHeadline" style="font-size:20px; margin:4px 0 6px;">Synodic Alignment &amp; Sacred Tide Window</h3>
+        <p id="astrolabeSubcopy" style="font-size:13.5px; color:var(--text-secondary);">Real-time angular separation between Solar and Lunar longitudes mapped onto the 28-digit Count of Two Serpents and the 64-Hexagram Zothyrian Mandala.</p>
+        <div class="preset-bar">
+          <button type="button" class="btn" id="jumpDarkMoonBtn">Jump: Next Dark Moon</button>
+          <button type="button" class="btn" id="jumpFullMoonBtn">Jump: Next Full Moon</button>
+          <button type="button" class="btn" id="jumpSolsticeBtn">Jump: Midwinter Black Sun (Dec 21)</button>
+          <button type="button" class="btn" id="jumpThubanBtn">Jump: Thu’ban Rite (Jun 7)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="astro-dashboard" id="astroDashboard">
+      <!-- Card 1: Lunar Phase & Count of Two Serpents -->
+      <div class="astro-card crimson-border" id="astroCardDragon">
+        <h3>
+          <span>Lunar Digit &amp; Draconis Locus</span>
+          <span class="page-pill" id="astroMoonAgeBadge">Digit 0</span>
+        </h3>
+        <div class="astro-big crimson" id="astroStarTitle">Al Shujah (β-Draconis)</div>
+        <div id="astroMoonPhaseSub" style="font-size:13.5px; color:var(--text-secondary);">Waxing Crescent · 14.2% Illumination</div>
+        <ul class="astro-meta-list" id="astroDragonList"></ul>
+      </div>
+
+      <!-- Card 2: Draconian Wheel of Time & Vessel State -->
+      <div class="astro-card gold-border" id="astroCardWheel">
+        <h3>
+          <span>Draconian Wheel &amp; Vessel State</span>
+          <span class="page-pill" id="astroTideBadge">First Tide</span>
+        </h3>
+        <div class="astro-big" id="astroWheelPhase">HU · Votive Rite of Sacrifice</div>
+        <div id="astroWheelDates" style="font-size:13.5px; color:var(--text-secondary);">Seasonal Tide Window &amp; Compass Bough</div>
+        <ul class="astro-meta-list" id="astroWheelList"></ul>
+      </div>
+
+      <!-- Card 3: Voudon-Gnostic & Planetary Hour Alignment -->
+      <div class="astro-card azure-border" id="astroCardVoudon">
+        <h3>
+          <span>Planetary Hour &amp; Voudon-Gnostic Current</span>
+          <span class="page-pill" id="astroHourBadge">Hour of Saturn</span>
+        </h3>
+        <div class="astro-big azure" id="astroPlanetaryTitle">Saturn · Day of Venus</div>
+        <div id="astroSolarSub" style="font-size:13.5px; color:var(--text-secondary);">Sun in Sagittarius · Sunrise / Sunset</div>
+        <ul class="astro-meta-list" id="astroVoudonList"></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px;">24-Hour Planetary Hours Schedule (True Local Sunrise to Sunrise)</h3>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Period</th>
+            <th>Start – End (Local)</th>
+            <th>Planetary Ruler</th>
+            <th>Draconian &amp; Voudon-Gnostic Alignment</th>
+          </tr>
+        </thead>
+        <tbody id="planetaryHoursBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB IV: OFFLINE PDF & CORPUS LOADER (INDEXEDDB PERSISTENT)          -->
+  <!-- =================================================================== -->
+  <section id="panel-loader" class="view-panel" role="tabpanel" aria-labelledby="tab-loader">
+    <div class="sec-head">
+      <div>
+        <h2>Offline PDF, TXT &amp; JSON Corpus Loader</h2>
+        <p>Import your personal PDF files (such as <em>The Dragon-Book of Essex</em> or <em>The Voudon Gnostic Workbook</em>) or plain-text/JSON files directly in your browser. Extracted pages are indexed for full-text search and saved locally in your browser’s IndexedDB so they remain available completely offline.</p>
+      </div>
+    </div>
+
+    <div class="loader-dropzone" id="dropZone">
+      <h3>Drop Local PDF, TXT, or JSON Files Here (or Click to Browse)</h3>
+      <p>100% client-side extraction. Nothing is uploaded to any external server. Once extracted, your books stay cached in browser storage for instant offline reading and full-text search.</p>
+      <input type="file" id="fileInput" accept=".pdf,.txt,.md,.json" multiple style="display:none;">
+      <button type="button" class="btn gold" id="browseFilesBtn">Select Files from Device</button>
+      <div id="loaderStatus" style="margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--gold);"></div>
+    </div>
+
+    <div class="corpus-shelf" id="corpusShelf"></div>
+
+    <div id="loadedBookViewer" style="display:none;">
+      <div class="page-viewer-controls">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="prevPageBtn">← Prev Page</button>
+          <span style="font-family: var(--font-mono); font-size: 13px;">
+            Page <input type="number" id="pageJumpInput" min="1" value="1" style="width:68px; padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-secondary); color:var(--text-primary); font-family:inherit;"> of <strong id="totalPagesLbl">1</strong>
+          </span>
+          <button type="button" class="btn" id="nextPageBtn">Next Page →</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input type="search" id="inBookSearch" class="search-field" style="width:240px; margin-bottom:0;" placeholder="Search inside this loaded book...">
+          <button type="button" class="btn" id="exportJsonBtn">Export Indexed JSON</button>
+          <button type="button" class="btn crimson" id="deleteBookBtn">Remove from Cache</button>
+        </div>
+      </div>
+
+      <div id="inBookHits" style="margin-bottom:14px; display:none;"></div>
+      <div class="folio-text-render" id="folioTextRender"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB V: TABLES & CORRESPONDENCES                                     -->
+  <!-- =================================================================== -->
+  <section id="panel-tables" class="view-panel" role="tabpanel" aria-labelledby="tab-tables">
+    <div class="sec-head">
+      <div>
+        <h2>Operative Tables, Lunar Digits &amp; Cross-System Correspondences</h2>
+        <p>Reference tables extracted from the ritual calendars, Stellar Transvocation matrix, Compass boughs, and Voudon-Gnostic hierarchies.</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px; max-width:520px;">
+      <input type="search" id="tablesFilterInput" class="search-field" style="margin-bottom:0;" placeholder="Filter all correspondence tables (e.g., Thu’ban, Rowan, Baron Samedi, Legbha, Spine)...">
+    </div>
+
+    <h3 style="margin-bottom:12px;">1. The Count of Two Serpents — 28 Lunar Digits &amp; 14 Dragon-Stars (Draconis)</h3>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Lunar Digit (Waxing / Waning)</th>
+            <th>Dragon-Point</th>
+            <th>Star-Epithet &amp; Draconis Locus</th>
+            <th>Somatic / Subtle Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>0 / 28–29 (Dark Moon)</strong></td><td>Full Assumption</td><td><strong>Azhdeha</strong> · All Stars of Draco</td><td>Complete Body &amp; Deific Vehicle</td></tr>
+          <tr><td><strong>1 / 28</strong></td><td>Tongue</td><td><strong>Al Shujah</strong> (β-Draconis)</td><td>Mouth, Tongue &amp; Utterance of Spells</td></tr>
+          <tr><td><strong>2 / 27</strong></td><td>Left Eye</td><td><strong>Al Tannin</strong> (γ-Draconis)</td><td>Left Eye · Inner &amp; Astral Perception</td></tr>
+          <tr><td><strong>3 / 26</strong></td><td>Right Eye</td><td><strong>Al Darakshan</strong> (ν-Draconis)</td><td>Right Eye · Outer &amp; Solar Perception</td></tr>
+          <tr><td><strong>4 / 25</strong></td><td>Head</td><td><strong>Al Halka</strong> (ξ-Draconis)</td><td>Skull, Crown &amp; Noetic Seat</td></tr>
+          <tr><td><strong>5 / 24</strong></td><td>Left Horn</td><td><strong>Al Tais</strong> (σ-Draconis)</td><td>Left Temple / Lunar Horn</td></tr>
+          <tr><td><strong>6 / 23</strong></td><td>Right Horn</td><td><strong>Al Sa’eqah</strong> (ε-Draconis)</td><td>Right Temple / Solar Horn</td></tr>
+          <tr><td><strong>7 / 22</strong></td><td>Spine</td><td><strong>Al La’ta’ifa</strong> (φ-ψ-χ Draconis)</td><td>Flesh, Spine, Skin &amp; Subtle Channels</td></tr>
+          <tr><td><strong>8 / 21</strong></td><td>Left Claw</td><td><strong>Al Dhi’ban</strong> (ζ-Draconis)</td><td>Left Hand &amp; Arm (Receptive / Binding)</td></tr>
+          <tr><td><strong>9 / 20</strong></td><td>Right Claw</td><td><strong>Al Auhakan</strong> (η-Draconis)</td><td>Right Hand &amp; Arm (Active / Wielding)</td></tr>
+          <tr><td><strong>10 / 19</strong></td><td>Left Wing</td><td><strong>Al Boracan</strong> (θ-Draconis)</td><td>Left Shoulder &amp; Shadow-Pinion</td></tr>
+          <tr><td><strong>11 / 18</strong></td><td>Right Wing</td><td><strong>Al Dhih</strong> (ι-Draconis)</td><td>Right Shoulder &amp; Light-Pinion</td></tr>
+          <tr><td><strong>12 / 17</strong></td><td>Left Leg</td><td><strong>Al Thu’ban</strong> (α-Draconis)</td><td>Left Leg &amp; Foot · Pole-Star Axis</td></tr>
+          <tr><td><strong>13 / 16</strong></td><td>Right Leg</td><td><strong>Al Qadam</strong> (κ-Draconis)</td><td>Right Leg &amp; Foot · Terrestrial Anchor</td></tr>
+          <tr><td><strong>14 / 15 (Full Moon)</strong></td><td>Tail</td><td><strong>Al Ghauzar</strong> (λ-Draconis)</td><td>Coccyx &amp; Basal Serpent-Root</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">2. The On-Lay of the Eight Compass Boughs &amp; Sacred Tides (Dragon-Book of Essex)</h3>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Compass Station</th>
+            <th>Sacred Bough</th>
+            <th>Sacred Tide &amp; Seasonal Rite</th>
+            <th>Vessel &amp; Liturgical Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>North</strong></td><td>Blackthorn</td><td><strong>Zeroth / Eighth Tide (Midwinter · Dec 21)</strong></td><td>Rite of the Black Sun; sacrifice of old Dragon-vessel to fire &amp; resurrection of the new.</td></tr>
+          <tr><td><strong>North-East</strong></td><td>Whitethorn</td><td><strong>First Tide: HU (Candlemas · Feb)</strong></td><td>Votive Rite of Sacrifice &amp; Fourteen Arcana of Hu; compass begins and ends at NE.</td></tr>
+          <tr><td><strong>East</strong></td><td>Rowan</td><td><strong>Second Tide: SA (Spring Equinox · Mar)</strong></td><td>Mystery of the Turnskin; atavistic shape-shifting &amp; Fourteen Arcana of Sa.</td></tr>
+          <tr><td><strong>South-East</strong></td><td>Willow</td><td><strong>Third Tide: BHA (May Eve · Apr 30)</strong></td><td>Rite of the Horns (Red &amp; Black Serpent) &amp; Sixteen Conjurations of the Bha Retinue.</td></tr>
+          <tr><td><strong>South</strong></td><td>Yew</td><td><strong>Hidden Tide: IA (Thu’ban Rite · Jun 7)</strong></td><td>Grand Stellar Convocation; consecration of the Phoenix-vessel within the Dragon-vessel.</td></tr>
+          <tr><td><strong>South-West</strong></td><td>Hazel</td><td><strong>Fourth Tide: KHU (Midsummer · Jun 21)</strong></td><td>Mystery of the Seven Stars; Phoenix-vessel offered to the Midsummer Pyre.</td></tr>
+          <tr><td><strong>West</strong></td><td>Apple</td><td><strong>Fifth Tide: LA (Lammas · Aug 1)</strong></td><td>Embracing in the Dragon’s Coils — Agapae / Love-Feast of the Crooked Path.</td></tr>
+          <tr><td><strong>North-West</strong></td><td>Ivy</td><td><strong>Sixth &amp; Seventh Tides: TAN &amp; HUA (Autumn / All Hallows)</strong></td><td>Rite of the Peacock-Angel (Dracotaos) &amp; Rite of the Returning Dead (Ancestral Rite).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">3. Voudon-Gnostic &amp; Ifa Operational Matrix (Bertiaux)</h3>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Current / Intelligence</th>
+            <th>Workbook Locus</th>
+            <th>Subtle Mechanism</th>
+            <th>Operative Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Legbha / Osiris-Legbha</strong></td><td>Part I, Ch. 2 &amp; Ch. 6</td><td><em>Points-Chauds</em> Crossroads Gate</td><td>Opening interdimensional thresholds between physical altar and astral houmfort.</td></tr>
+          <tr><td><strong>Baron Samedi &amp; Les Guedhe</strong></td><td>Part I, Ch. 2b (pp. 54–74)</td><td>Saturn &amp; Sun in Scorpio · Zom-OVIZ</td><td>Chthonic transmutation, necromantic authority, and occult power-center awakening.</td></tr>
+          <tr><td><strong>La Couleuvre Noire (Damballah)</strong></td><td>Part I, Ch. 2a &amp; Ch. 4</td><td>Ophidian Kundalini &amp; <em>Ojas-Rays</em></td><td>Projection of sublimated vital force in Heavy Hoodoo Spells (HHS).</td></tr>
+          <tr><td><strong>Orunmila / Genius of IFA</strong></td><td>Part I, Ch. 6 (pp. 134–226)</td><td>16 Meji Odus · Vudotronics</td><td>Binary divination and alignment with the White City of the Central Sun.</td></tr>
+          <tr><td><strong>Aiwaz &amp; Zothyrian Meon</strong></td><td>Part I Ch. 3 &amp; Part II Ch. 1</td><td>Angelic Gematria &amp; Lattice Psychology</td><td>Praeterhuman transmission and creative non-being (<em>Meon</em>) emanations.</td></tr>
+          <tr><td><strong>Varuna &amp; 336 Logoi</strong></td><td>Part II Ch. 4 &amp; Part IV Ch. 2</td><td>Yemeth Circuitry &amp; Theurotopology</td><td>Talismanic capacitors and angelic-devic hierarchies of cosmic order.</td></tr>
+          <tr><td><strong>Kami, Kammamori &amp; Aquarius</strong></td><td>Preface &amp; Part IV Ch. 3</td><td>Esoteric Prayer &amp; Atomic Light</td><td>Shinto sanctuary devotion synthesized with Aquarian Gnostic liturgy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB VI: ORACLES, GEMATRIA & PERSISTENT TEMPLE LOG                   -->
+  <!-- =================================================================== -->
+  <section id="panel-tools" class="view-panel" role="tabpanel" aria-labelledby="tab-tools">
+    <div class="sec-head">
+      <div>
+        <h2>Practitioner’s Instruments &amp; Offline Temple Log</h2>
+        <p>Operational calculators and a local-storage ritual journal for recording workings, Odu casts, I-Ching diaries, and lunar transvocations.</p>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-box">
+        <h3>Ifa Oracle Binary Caster (House of Medji)</h3>
+        <p class="sub">Casts an 8-mark binary Odu figure (<code>I</code> = open/odd; <code>II</code> = closed/even) across the 16 Principal Meji Odus.</p>
+        <div class="odu-stage" id="oduStage">
+          <div class="odu-cols" id="oduCols">
+            <div class="odu-col"><span>I</span><span>I</span><span>I</span><span>I</span></div>
+            <div class="odu-col"><span>I</span><span>I</span><span>I</span><span>I</span></div>
+          </div>
+          <div style="max-width:240px;">
+            <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--gold); text-transform:uppercase;">Cast Result</div>
+            <div id="oduTitle" style="font-size:19px; font-weight:700; margin:3px 0;">Eji Ogbe</div>
+            <div id="oduDesc" style="font-size:13px; color:var(--text-secondary);">Pure Solar Light · Alignment with the White City of the Central Sun.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn gold" id="castOduBtn">Cast Sacred Odu</button>
+          <button type="button" class="btn" id="logOduBtn">Append Cast to Temple Log</button>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3>Angelic Gematria &amp; 336-Logoi Cipher</h3>
+        <p class="sub">Computes Latin/English Ordinal Sum, Digital Root (1–9), Modulo-336 Logoi index, and Hendecarch (Mod-11) cipher.</p>
+        <input type="text" id="gemInput" class="search-field" value="AZHDEHA-LEGBHA" placeholder="Enter spirit name, formula, or star-epithet...">
+        <div class="stat-trio">
+          <div class="stat-cell"><div class="num" id="gemOrd">117</div><div class="cap">Ordinal Sum</div></div>
+          <div class="stat-cell"><div class="num" id="gemRoot">9</div><div class="cap">Digital Root</div></div>
+          <div class="stat-cell"><div class="num" id="gemLogoi">117 / 7</div><div class="cap">336-Logoi / Mod-11</div></div>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3>Lunar Digit &amp; Dragon-Star Locator</h3>
+        <p class="sub">Select the current lunar day (0–28) to identify the active Dragon-Point, Star of Draconis, and somatic focus.</p>
+        <select id="lunarSelect" class="search-field" style="cursor:pointer;"></select>
+        <div id="lunarReadout" style="background:var(--bg-tertiary); padding:14px; border-radius:var(--radius-md); font-size:13.5px; color:var(--text-secondary);"></div>
+      </div>
+
+      <div class="tool-box">
+        <h3>I-Ching &amp; Zothyrian Mandala Caster</h3>
+        <p class="sub">Generates a 6-line hexagram (Ch. 3 <em>I-Ching Diary &amp; Chinese-Gnostic Magickal Algebra</em>) mapped to the 8-sector Zothyrian Transcendental-Id Mandala.</p>
+        <div class="odu-stage" id="ichingStage">
+          <div class="hex-lines" id="hexLinesBox"></div>
+          <div style="max-width:235px;">
+            <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--azure); text-transform:uppercase;" id="hexMetaTag">Hexagram #1 · Octant 1/8</div>
+            <div id="hexTitle" style="font-size:18px; font-weight:700; margin:3px 0;">Ch’ien · The Creative</div>
+            <div id="hexDesc" style="font-size:13px; color:var(--text-secondary);">Pure Solar-Aeonic Will · White City &amp; Transcendental-Id Polarity.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn azure" id="castHexBtn">Cast I-Ching Hexagram</button>
+          <button type="button" class="btn" id="logHexBtn">Append Hexagram to Log</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-box">
+      <h3>Offline Temple Journal &amp; I-Ching / Sabbat Working Log</h3>
+      <p class="sub">Saved automatically in your browser’s <code>localStorage</code>. Export as a timestamped <code>.txt</code> file anytime.</p>
+      <textarea id="templeLogArea" class="log-textarea" placeholder="Record ritual intent, lunar phase, Odu cast, dream-gnosis, or working notes..."></textarea>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn gold" id="stampTimeBtn">Insert Timestamp</button>
+        <button type="button" class="btn" id="downloadLogBtn">Download Log (.txt)</button>
+        <button type="button" class="btn azure" id="exportBackupBtn">Export Full Backup (.json)</button>
+        <button type="button" class="btn" id="importBackupBtn">Restore Backup (.json)</button>
+        <input type="file" id="importBackupInput" accept=".json" style="display:none;">
+        <span id="logSaveStatus" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-tertiary);"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB VII: SEVEN SACRED TIDES CHECKLISTS & GEOMETRY VISUALIZER        -->
+  <!-- =================================================================== -->
+  <section id="panel-rites" class="view-panel" role="tabpanel" aria-labelledby="tab-rites">
+    <div class="sec-head">
+      <div>
+        <h2>Seven Sacred Tides Checklists &amp; Ritual Geometry Visualizer</h2>
+        <p>Step-by-step liturgical checklists for the Tides of <em>The Dragon-Book of Essex</em> (with persistent checkmarks) paired with an interactive ritual geometry visualizer for the Eight Compass Boughs, Double-Ouroboros &amp; Triple Axis, Draconian Star-Points, and Voudon-Gnostic <em>Points-Chauds</em>.</p>
+      </div>
+    </div>
+
+    <div class="rites-layout">
+      <!-- Left: Liturgical Step-by-Step Checklists -->
+      <div class="tool-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin-bottom:0;">Liturgical Tide Checklist</h3>
+          <button type="button" class="btn" id="resetChecklistBtn">Reset Tide Checks</button>
+        </div>
+
+        <div class="tide-selector-row" id="tideSelectorRow">
+          <button type="button" class="tide-pill active" data-tide="hu">I · HU (Candlemas)</button>
+          <button type="button" class="tide-pill" data-tide="sa">II · SA (Equinox)</button>
+          <button type="button" class="tide-pill" data-tide="bha">III · BHA (May Eve)</button>
+          <button type="button" class="tide-pill" data-tide="ia">Hidden · IA (Jun 7)</button>
+          <button type="button" class="tide-pill" data-tide="khu">IV · KHU (Solstice)</button>
+          <button type="button" class="tide-pill" data-tide="la">V · LA (Lammas)</button>
+          <button type="button" class="tide-pill" data-tide="tan_hua">VI–VII · TAN &amp; HUA</button>
+        </div>
+
+        <div id="tideChecklistHeader" style="margin-bottom:14px;"></div>
+        <div id="tideChecklistItems"></div>
+      </div>
+
+      <!-- Right: Interactive Geometry Visualizer -->
+      <div class="tool-box">
+        <h3>Ritual Geometry &amp; Threshold Visualizer</h3>
+        <p class="sub">Switch geometries and click nodes to inspect compass boughs, dragon-stars, or Voudon-Gnostic crossroads points.</p>
+
+        <div class="tide-selector-row" id="geomModeRow">
+          <button type="button" class="tide-pill active" data-geom="boughs">8 Compass Boughs</button>
+          <button type="button" class="tide-pill" data-geom="ouroboros">Double-Ouroboros</button>
+          <button type="button" class="tide-pill" data-geom="veve">Points-Chauds Cross</button>
+        </div>
+
+        <div class="geom-canvas-wrap">
+          <svg id="ritualGeomSvg" viewBox="0 0 360 360" width="340" height="340" style="max-width:100%; height:auto;"></svg>
+          <div id="geomNodeReadout" style="width:100%; background:var(--bg-tertiary); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:12px 14px; font-size:13px; color:var(--text-secondary);">
+            Click any point or node on the diagram to view its operative correspondence.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB VIII: 15 DEGREES OF THE CROOKED PATH & TALISMAN SIGIL COMPOSER  -->
+  <!-- =================================================================== -->
+  <section id="panel-degrees" class="view-panel" role="tabpanel" aria-labelledby="tab-degrees">
+    <div class="sec-head">
+      <div>
+        <h2>Fifteen Degrees of the Crooked Path &amp; Talismanic Sigil Composer</h2>
+        <p>Track your Outer, Inner, and Secret attainments across the 15 Degrees of <em>The Dragon-Book of Essex</em> (Ch. 33, pp. 823–828), and compose custom high-resolution vector talismans uniting Draconian and Voudon-Gnostic geometries.</p>
+      </div>
+      <div style="min-width:240px;">
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px;">
+          <span>Initiatory Attainment</span>
+          <strong id="degreeProgressText" style="color:var(--gold);">0 / 45 Attainments (0%)</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="degreeProgressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="degrees-grid" id="degreesGrid"></div>
+
+    <div class="sec-head" style="margin-top:34px;">
+      <div>
+        <h2>Custom Talisman &amp; Sigil-Wheel Vector Composer</h2>
+        <p>Layer Compass Boughs, Double-Ouroboros, Draconis Star-Glyphs, Voudon <em>Points-Chauds</em>, and circumambient Latin/Barbarous invocations, then export directly as a crisp <code>.svg</code> or 1200×1200 <code>.png</code> altar plate.</p>
+      </div>
+    </div>
+
+    <div class="composer-layout">
+      <div class="tool-box">
+        <h3>Geometry Layers &amp; Inscription</h3>
+        <div style="display:flex; flex-direction:column; gap:11px; margin-top:12px;">
+          <label class="checklist-item" style="margin-bottom:0;">
+            <input type="checkbox" id="sigLayerBoughs" checked>
+            <span><strong>Layer 1:</strong> Eight-Fold Compass Boughs &amp; Outer Degree Ring</span>
+          </label>
+          <label class="checklist-item" style="margin-bottom:0;">
+            <input type="checkbox" id="sigLayerOuroboros" checked>
+            <span><strong>Layer 2:</strong> Double-Ouroboros &amp; Triple Axis of Kahu</span>
+          </label>
+          <label class="checklist-item" style="margin-bottom:0;">
+            <input type="checkbox" id="sigLayerDraco" checked>
+            <span><strong>Layer 3:</strong> Circumpolar Draco Constellation &amp; 14 Star-Nodes</span>
+          </label>
+          <label class="checklist-item" style="margin-bottom:0;">
+            <input type="checkbox" id="sigLayerVeve" checked>
+            <span><strong>Layer 4:</strong> Voudon-Gnostic <em>Points-Chauds</em> Crossroads &amp; Central Sun</span>
+          </label>
+
+          <div style="margin-top:4px;">
+            <label class="field-label" for="sigInscriptionInput">Circumambient Formula / Spirit-Epithet</label>
+            <input type="text" id="sigInscriptionInput" class="search-field" style="margin-bottom:0;" value="AZHDEHA · BILO BILO HU · OSIRIS-LEGBHA ·" maxlength="54">
+          </div>
+
+          <div>
+            <label class="field-label" for="sigPaletteSelect">Alchemical Metallic Palette</label>
+            <select id="sigPaletteSelect" class="search-field" style="margin-bottom:0; cursor:pointer;">
+              <option value="gold_crimson">Obsidian, Sovereign Gold &amp; Dragon-Crimson</option>
+              <option value="astral_azure">Midnight Void, Astral Azure &amp; Silver-Gold</option>
+              <option value="emerald_copper">Chthonic Shadow, Verdigris Emerald &amp; Copper</option>
+            </select>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn gold" id="exportSigilSvgBtn">Download Vector (.svg)</button>
+            <button type="button" class="btn azure" id="exportSigilPngBtn">Download Altar Plate (.png)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sigil-stage">
+        <svg id="customSigilSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="440" height="440" style="max-width:100%; height:auto;"></svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  OSG · Operative Sorcerous Grimoire, Astrological Timing Engine &amp; Offline Corpus Reader · Single-File Portable HTML5
+</footer>
+
+<!-- PDF.js CDN for client-side offline-capable PDF text extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  // =========================================================================
+  // 1. AMBIENT COSMOS CANVAS
+  // =========================================================================
+  const canvas = document.getElementById('cosmosCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }, { passive: true });
+
+  const motes = Array.from({ length: 44 }, (_, i) => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 1 + Math.random() * 2,
+    vx: (Math.random() - 0.5) * 0.32,
+    vy: (Math.random() - 0.5) * 0.32,
+    c: i % 3 === 0 ? '212,175,55' : (i % 3 === 1 ? '224,82,82' : '77,163,255')
+  }));
+
+  function animateCosmos() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      m.x = (m.x + m.vx + W) % W;
+      m.y = (m.y + m.vy + H) % H;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${m.c}, 0.32)`;
+      ctx.fill();
+      for (let j = i + 1; j < motes.length; j++) {
+        const m2 = motes[j];
+        const d = Math.hypot(m.x - m2.x, m.y - m2.y);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m2.x, m2.y);
+          ctx.strokeStyle = `rgba(212,175,55,${(1 - d / 130) * 0.11})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animateCosmos);
+  }
+  requestAnimationFrame(animateCosmos);
+
+  // =========================================================================
+  // 2. THEME & SCROLL BAR
+  // =========================================================================
+  const themeSwitchBtn = document.getElementById('themeSwitchBtn');
+  themeSwitchBtn.addEventListener('click', () => {
+    const isParchment = document.documentElement.getAttribute('data-theme') === 'parchment';
+    if (isParchment) {
+      document.documentElement.removeAttribute('data-theme');
+      themeSwitchBtn.textContent = 'Parchment Mode';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'parchment');
+      themeSwitchBtn.textContent = 'Obsidian Mode';
+    }
+  });
+
+  const scrollBar = document.getElementById('scrollBar');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. WORKING TAB CONTROLLER
+  // =========================================================================
+  const mainTabs = Array.from(document.querySelectorAll('.main-tab'));
+  const viewPanels = Array.from(document.querySelectorAll('.view-panel'));
+
+  function switchMainTab(tabId) {
+    mainTabs.forEach(t => {
+      const active = t.id === tabId;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    viewPanels.forEach(p => {
+      const active = p.getAttribute('aria-labelledby') === tabId;
+      p.classList.remove('active');
+      if (active) {
+        void p.offsetWidth;
+        p.classList.add('active');
+      }
+    });
+  }
+
+  mainTabs.forEach(tab => {
+    tab.addEventListener('click', () => switchMainTab(tab.id));
+  });
+
+  document.getElementById('quickLoadBtn').addEventListener('click', () => {
+    switchMainTab('tab-loader');
+    document.getElementById('dropZone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // =========================================================================
+  // 4. EXPANDED OPERATIVE CORPUS DATA — DRAGON-BOOK OF ESSEX (33 CHAPTERS)
+  // =========================================================================
+  const essexCorpus = [
+    {
+      group: 'Prolegomena & Exordia',
+      id: 'es_seals',
+      div: 'PROLEGOMENA · THE SEVEN SEALS',
+      pages: 'Folios 13–19',
+      title: 'The Oracle of Elder Worship & The Seven Seals',
+      current: 'Cultus Sabbati · Synomosia Dracotaos',
+      mode: 'Oath-Bound Covenant & Threshold Consecration',
+      vessels: 'The Book, Blood-Oath & Dragon-Brood',
+      paragraphs: [
+        'The opening threshold of Grimorium Synomosia Dracotaos establishes the transmission of the Crooked Path through the Circle of Four Watchers, Seen and Unseen, mediated unto the Children of Cain. The Seven Seals—(i) The Ward of the Book, (ii) The Threshold, (iii) The Lore of the Beginning, (iv) The Two-Fold Gate, (v) The Path, (vi) The Promise, and (vii) The Sign—function as sequential ritual wards and oaths of entry.',
+        'In the Lore of the Beginning, the Great Wild Beast is named Azhdeha—the Ancient Dragon, the Formless Form forged from the Void beyond to the Void within, uniting chthonic telluric fire with the circumpolar stars of Draco.',
+        'The Fifth Seal enumerates the fourteen sequential tasks of the Crooked Path, bound as knots upon the sacred cord: (1) Preparation of the Corpse, (2) Sacred Marriage, (3) Consummation, (4) Birth of the Dragon-vessel, (5) Pact of Blood and Starlight, (6) Path of the Fourteen Celestial Palaces, (7) Sabbat of the Lightless Moon, (8) Mystery of Hu, (9) Mystery of the Turnskin, (10) Mystery of the Red and Black Serpent, (11) Mystery of the Phoenix and Seven Stars, (12) Embracing in the Dragon’s Coils, (13) Mystery of the Five Watchers, and (14) Mystery of the Returning Dead.'
+      ],
+      callout: '<strong>Operative Protocol — The Seven Seals:</strong><br>Before any working of the Dragon-Book, the operator stands unshod before the altar, lays the right hand upon the Ward-Sigil, and binds intent through the threefold formula of Word, Deed, and Design.'
+    },
+    {
+      group: 'Prolegomena & Exordia',
+      id: 'es_requisites',
+      div: 'THE EXORDIA · REQUISITES OF ARTE',
+      pages: 'Folios 20–53',
+      title: 'The Twelve Requisites of Arte & Quadripartite Vessels',
+      current: 'Arte Magical · Material & Spirit Alchemy',
+      mode: 'Ensoulment & Consecration of Ritual Instruments',
+      vessels: 'Marriage, Dragon, Four Servitors & Phoenix Vessels',
+      paragraphs: [
+        'The Exordia details the material furnishings required for both solitary and Quadrigan Covine operation. Foremost among these is the Sacred Vessel system, subdivided into four distinct fetishes: (i.i) The Marriage-Vessel (Fetish-Urn of the Hieros-Gamos), (i.ii) The Dragon-Vessel (the Sovereign Vehicula housing the living spirit-indwelling of Azhdeha), (i.iii) The Four Servitor-Vessels (the Naked Children of the Dragon stationed at the quarters), and (i.iv) The Phoenix-Vessel (consecrated at the Hidden Tide of Ia and consumed in the Midsummer pyre).',
+        'Alongside the Vessels stand eleven additional instruments: (ii) The Book, (iii) The Threefold Cord, (iv) The Sceptres of Arte (Trident, Stang, and Double-wand), (v) The Cup (Graal of the High Sabbat), (vi) The Arthana (Sword, Dagger, and Nowl), (vii) The Disk (Talismanic Representations of the Dragon), (viii) The Instruments of Musick (Bone Trumpet, Bell, and Drum), (ix) The Fetishes (Rosaries, Bone Staves, Rattles), (x) The Bowl of Offering, (xi) The Robe, and (xii) The Skull.'
+      ],
+      callout: '<strong>Consecration Sequence:</strong><br>Each instrument undergoes exorcism by salt and earth, ablution by spring water, suffumigation in frankincense, myrrh, and dragon’s blood, and quickening via breath, Sabbat oil, and secret spirit-name.'
+    },
+    {
+      group: 'Prolegomena & Exordia',
+      id: 'es_temenos',
+      div: 'THE EXORDIA · WHEEL & TEMENOS',
+      pages: 'Folios 54–70',
+      title: 'The Quadrigan Covine, Draconian Wheel & Three Domains of Temenos',
+      current: 'East Anglian Landscape & Sabbatarian Cosmology',
+      mode: 'Compass Casting, On-Lay of Boughs & Double-Ouroboros',
+      vessels: 'Shrine, Blood-Acre & Double-Ouroboros',
+      paragraphs: [
+        'Ritual space is organized across three concentric or progressive domains of Temenos: the indoor Shrine, the outdoor Blood-Acre (chosen in secluded woodland, barrow, cave, or forgotten churchyard), and the Double-Ouroboros (uniting the Blood-Acre in the South with the Plot of the Never-Setting Stars in the North via the Upright Pillar / Axis Mundi of Kahu).',
+        'When laying out the Blood-Acre, the circle is trodden deosil beginning and ending in the North-East, and eight forearm-length boughs are planted around the perimeter: Blackthorn (North), Whitethorn (North-East), Rowan (East), Willow (South-East), Yew (South), Hazel (South-West), Apple (West), and Ivy (North-West). During the Oracle Rite, these eight boughs are gathered and fed into the central fire.'
+      ],
+      callout: '<strong>Eight-Fold Bough Perimeter:</strong><br>N: Blackthorn · NE: Whitethorn · E: Rowan · SE: Willow · S: Yew · SW: Hazel · W: Apple · NW: Ivy.'
+    },
+    {
+      group: 'Core Rites & Oracle',
+      id: 'es_ka',
+      div: 'CHAPTER 4 · KA: THE HIEROS-GAMOS',
+      pages: 'Folios 71–78',
+      title: 'Ka: The Hieros-Gamos (The Sacred Marriage-Rite)',
+      current: 'Alchemical & Eroto-Magical Mysticism',
+      mode: 'Polarity Congress & Sacrificial Elixir',
+      vessels: 'Marriage-Vessel & Skull-Graal',
+      paragraphs: [
+        'Ka constitutes the foundational rite of mystical marriage between the practitioner and the Dragon-Spirit (or between Priest and Priestess acting as living vehicles of the Red and Black Serpents). Performed across the last lunar month prior to Midwinter from Dark Moon to Dark Moon, it engenders the illuminated subtle double (the Ka).',
+        'Commentaries specify the timing of first working, annual reaffirmation, and the preparation of the sacrificial arcana mingled within the Graal of the High Sabbat.'
+      ],
+      callout: '<strong>Annual Cycle of Ka:</strong><br>Worked across the final dark-to-dark lunation before December 21st; sealed during the interstitial days; consummated in the Midwinter Fire when the old Dragon-vessel is sacrificed and the new vessel rises from its ashes.'
+    },
+    {
+      group: 'Core Rites & Oracle',
+      id: 'es_oracle',
+      div: 'CHAPTERS 5 & 6 · ORACLE & HENDECARCH',
+      pages: 'Folios 79–144',
+      title: 'The Rite of the Draconian Oracle & Teachings of the Hendecarch',
+      current: 'Eleven-Fold Cipher & Oracular Possession',
+      mode: 'Action, Form & Force Interpretations',
+      vessels: 'Obsidian Mirror, Stang & Eleven-Knotted Rosary',
+      paragraphs: [
+        'The Rite of the Draconian Oracle serves as the liturgical template for the Midwinter Rite of the Black Sun, the Dark Lunar Sabbat, and the Rite of the First Circle. Chapter 6 reveals the Teachings of the Hendecarch—the eleven-fold numeric cipher governing the Arte Magical.',
+        'Chumbley defines three tiers of comprehension for every rite: (1) Basic / Action Interpretation (outward gestures, steps, stances, and bodily entrancement), (2) Intermediate / Form Interpretation (attribution to Moon-horned Goddess and Sun-crowned God), and (3) Advanced / Force Interpretation (pure energetic conformation of intent beyond dualistic form—the Way of the Elder Gods).'
+      ],
+      callout: '<strong>The Eleven-Fold Cipher:</strong><br>The ninth, tenth, and eleventh principles lie concealed within the Charge to the Shadow, unlocked when the Spirit of the First-Born enters the flesh of the operator.'
+    },
+    {
+      group: 'Core Rites & Oracle',
+      id: 'es_stellar',
+      div: 'CHAPTERS 7–9 · STELLAR TRANSVOCATION',
+      pages: 'Folios 145–194',
+      title: 'Stellar Transvocation, Dragon-Vessel Hypostasis & 99 Empowerments',
+      current: 'Draconian Synastry & Circumpolar Star-Lore',
+      mode: 'Count of Two Serpents (28 Lunar Digits)',
+      vessels: 'Dragon-Vessel & Fourteen Stellar Foci',
+      paragraphs: [
+        'The Formulae of the Stellar Transvocation align the 14 days of the waxing moon and 14 days of the waning moon with 14 anatomical Dragon-Points and 14 stars of the constellation Draco—from Al Shujah (β-Draconis, Tongue) down the spine (Al La’ta’ifa) and wings to Al Ghauzar (λ-Draconis, Tail), culminating in Full Assumption of Azhdeha on the Dark and Full Moons.',
+        'Chapters 8 and 9 establish the Hypostasis of the Dragon-Vessel ("Bilo Bilo Hu! Hail to Thee, O Mighty Ku! Who art the Fulcrum of Our Will...") and Azha-Hu: The Ninety-Nine Empowerments for Breathing Life into the Path.'
+      ],
+      callout: '<strong>Working Procedure:</strong><br>Daily during the lunation, the operator vibrates the corresponding Star-Epithet into the somatic locus while tracing the Dragon-Star glyph upon the Dragon-Vessel.'
+    },
+    {
+      group: 'The Seven Sacred Tides',
+      id: 'es_tides_1_3',
+      div: 'CHAPTERS 10–16 · FIRST, SECOND & THIRD TIDES',
+      pages: 'Folios 195–426',
+      title: 'HU (Votive Sacrifice), SA (Turnskin) & BHA (Rite of the Horns)',
+      current: 'Seasonal Tides · Candlemas, Vernal Equinox & Beltane',
+      mode: 'Atavistic Shape-Shifting & Red/Black Serpent Polarity',
+      vessels: 'Arthana, Four Servitor-Vessels & Horned Stang',
+      paragraphs: [
+        'Chapter 10 presents HU: The Rite of the First Sacred Tide (Votive Rite of Sacrifice) with the Fourteen Arcana of Hu, followed by Hu-Sa (Counsel beyond the Crimson Interstice) and Shua (Opening the Mouth of Enchantment).',
+        'Chapter 13 sets forth SA: The Rite of the Second Sacred Tide (Mystery of the Turnskin) with the Fourteen Arcana of Sa for atavistic theriomorphic congress, bridged via Perceiving the Mountain of Al Qaf Saba (Ch. 14) to BHA: The Rite of the Third Sacred Tide (May Eve / April 30th)—the Mystery of the Red and the Black Serpent, containing the Sixteen Conjurations of the Bha Retinue and Bha-Ia (Dancing Without Motion upon the Capstone of the Mountain).'
+      ],
+      callout: '<strong>Liturgical Triad:</strong><br>HU kindles the votive blood-flame · SA clothes the soul in beast-hide atavisms · BHA unites the Red and Black Serpents upon the Mountain of Qaf.'
+    },
+    {
+      group: 'The Seven Sacred Tides',
+      id: 'es_tides_4_7',
+      div: 'CHAPTERS 17–28 · HIDDEN, FOURTH, FIFTH, SIXTH & SEVENTH TIDES',
+      pages: 'Folios 427–798',
+      title: 'IA (Thu’ban), KHU (Seven Stars), LA (Agapae), TAN (Peacock-Angel) & HUA (Returning Dead)',
+      current: 'Summer Solstice, Lammas, Autumn & All Hallows',
+      mode: 'Phoenix Consecration, Shadow-Body Transference & Necromancy',
+      vessels: 'Phoenix-Vessel, Seven Celestial Scrolls & Skull-Graal',
+      paragraphs: [
+        'IA (The Thu’ban Rite, Hidden Tide of June 7) convenes the Dragon’s Brood and consecrates the Phoenix-Vessel alongside the Five Charms and Fourteen Contemplative Formulae. RA (Ch. 18), IA-RA-KHU (Ch. 19), and The Circle of Behenu (Ch. 20) lead into KHU: The Fourth Sacred Tide (Midsummer, June 21), where the Phoenix-Vessel is committed to the pyre and its ashes later interred in the Dragon-vessel.',
+        'Following Ku-La (Catching the Silence Between Heartbeats, Ch. 23), LA (Fifth Tide, August 1, Ch. 24) celebrates the Agapae or Love-Feast in the Dragon’s Coils. TAN (Sixth Tide, September 21, Ch. 26) invokes Dracotaos as the Peacock-Angel (Lumiel-Azh’ra-il), leading to Tan-Azh-Hua (Transference of Consciousness to the Body of Shadow, Ch. 27) and HUA: The Seventh Sacred Tide (The Ancestral Rite of the Returning Dead, Ch. 28).'
+      ],
+      callout: '<strong>Necromantic & Shadow Arcana:</strong><br>Chapter 28 includes both the communal Ancestral Rite of the Mighty Dead and a specialized liturgy for individual spirits of the deceased.'
+    },
+    {
+      group: 'Closing Arcana & Grades',
+      id: 'es_closing',
+      div: 'CHAPTERS 29–33 · QAYIN AZHAKA, AZHRA’KALA & 15 GRADES',
+      pages: 'Folios 799–834',
+      title: 'Hallowing the Kingdom of Qayin Azhaka, Empty Hourglass & 15 Grades of the Crooked Path',
+      current: 'Cunning-Blood Lineage & Fifteen Initiatory Degrees',
+      mode: 'Basic, Intermediate & Advanced Circle Casting',
+      vessels: 'Bone-Garlands of Azh’run & Empty Hourglass',
+      paragraphs: [
+        'The concluding chapters synthesize the entire praxis: Note on the Hieros Di-gamos (Ch. 29), Hallowing the Kingdom of Qayin Azhaka (Ch. 30, detailing Basic, Intermediate, and Advanced forms of Casting the Circle), Azhra’kala: The Perpetual Turning of the Empty Hourglass (Ch. 31), and The Bone-Garlands of Azh’run (Ch. 32).',
+        'Chapter 33 defines the Fifteen Initiatory Degrees of the Crooked Path (1°–14° plus 0° Mastery: Outer via Thu’ban Rite, Inner, and Secret Attainments)—beginning with 1° The Preparation of the Corpse (mental study, physical stamina/postural equipoise, and prayerful spirit discipline)—followed by the comprehensive Glossary (pp. 829–832) and Ritual Illustrations (pp. 833–834).'
+      ],
+      callout: '<strong>The First Seven Foundation Degrees:</strong><br>Maintained continuously throughout each ritual year as the living temple upon which the higher degrees of attainment (8°–14° and 0° Perfect Mastery) are erected.'
+    }
+  ];
+
+  // =========================================================================
+  // 5. EXPANDED OPERATIVE CORPUS DATA — VOUDON GNOSTIC WORKBOOK (4 PARTS)
+  // =========================================================================
+  const voudonCorpus = [
+    {
+      group: 'Part I · Voudoo Energies',
+      id: 'vo_p1c1',
+      div: 'PART I · VOUDOO ENERGIES · CHAPTER 1',
+      pages: 'Folios pp. 1–37',
+      title: 'The Power of the Spirits (Ten Foundational Hoodoo Lessons)',
+      current: 'North American Hoodoo & La Couleuvre Noire Entry',
+      mode: 'Auto-Suggestion, Psychic Shielding & Spirit Rapport',
+      vessels: 'Altar Lamps, Petitions & Divinatory Cards/Numbers',
+      paragraphs: [
+        'Opens the 657-page Workbook with ten pragmatic correspondence papers designed to build psychic stamina, financial magnetism, and spirit discernment before formal Haitian Point-Chaud initiation.',
+        'Lesson 6 ("Good Possession for Success Versus Bad Possession for Failure") establishes the foundational diagnostic criterion of Bertiaux’s system: distinguishing empowering alliance with elevated spirits from parasitic larval obsession. Lesson 5 details "Contraite" workings for reversing misfortune and attracting material abundance.'
+      ],
+      callout: '<strong>Complete 10-Lesson Sequence (pp. 1–37):</strong><br>1. Who Can Be a Big Lucky Hoodoo? (p. 1) · 2. How the Hoodoo Spirits Help You Get Exactly What You Want (p. 4) · 3. Hoodoo Methods for Mind-Power Development (p. 8) · 4. How to Control the Minds of Other People (p. 12) · 5. Hoodoo "Contraite" Ways of Attracting Big Money (p. 15) · 6. Good Possession vs. Bad Possession (p. 19) · 7. Lucky Numbers That Win (p. 23) · 8. Success in Love and Sex (p. 27) · 9. Keeping Nature High (p. 31) · 10. Lifelong Success as Reader &amp; Advisor (p. 35).'
+    },
+    {
+      group: 'Part I · Voudoo Energies',
+      id: 'vo_p1c2',
+      div: 'PART I · VOUDOO ENERGIES · CHAPTER 2',
+      pages: 'Folios pp. 38–74',
+      title: 'Points-Chauds, La Couleuvre Noire & Grimoire Ghuedhe (Zom-OVIZ)',
+      current: 'Haitian Esoteric Voudon & Baron Samedi / Scorpio Mysteries',
+      mode: 'Subtle Vortex Activation & Chthonic Transmutation',
+      vessels: 'Veve Points, Cemetery Cross & Occult Power Centers',
+      paragraphs: [
+        'Series 1 (pp. 38–53) introduces the French-Haitian initiatory papers of La Couleuvre Noire ("The Black Snake"). Points-Chauds ("Hot Points") are defined as subtle hyper-dimensional apertures linking physical temple geometry to the astral sanctuaries of the Loa, covering Le Temple-Des-Houdeaux (p. 38), Les Lingiesoux (p. 43), Les Cadavres Piquants (p. 48), and Les Faiseurs-Des-Zombis (p. 52).',
+        'Series 2 (pp. 54–74) transmits Grimoire Ghuedhe—the death-and-rebirth current of Baron Samedi—correlating Saturn in Scorpio and Sun in Scorpio (p. 62) with Occult Centers of Power (p. 66) and the Psychological Exercises of Zom-OVIZ (p. 71).'
+      ],
+      callout: '<strong>Operative Key — Points-Chauds:</strong><br>Every point drawn in chalk or cornmeal upon the temple floor acts as an energetic transponder; when charged by rhythm, breath, and invocation, it opens a localized wormhole to the astral plane of the invoked Loa.'
+    },
+    {
+      group: 'Part I · Voudoo Energies',
+      id: 'vo_p1c3',
+      div: 'PART I · VOUDOO ENERGIES · CHAPTER 3',
+      pages: 'Folios pp. 75–98',
+      title: 'Angelic Gematria, Aiwaz-Physics & Chinese-Gnostic I-Ching Algebra',
+      current: 'O.T.O.A. · Thelemic-Gnostic & Daoist Combinatorics',
+      mode: 'Praeterhuman Force-Fields & Hexagram Calculus',
+      vessels: 'I-Ching Diary & Zothyrian Transcendental-Id Mandala',
+      paragraphs: [
+        'Part I of Chapter 3 (pp. 75–90) distinguishes constructive praeterhuman contact ("Good-UGO") from chaotic astral intrusion ("Bad-UFO", p. 75), then formalizes Angelic Gematria (p. 82) and two treatises on Aiwaz-Physics (pp. 86–88), treating the Aeonic current as a quantifiable field phenomenon.',
+        'Part II (pp. 91–98) introduces The I-Ching Diary and Chinese-Gnostic Magickal Algebra (p. 91) and maps the 64 hexagrams onto the Mandala of the Zothyrian Transcendental-Id (p. 96).'
+      ],
+      callout: '<strong>Daily Discipline:</strong><br>Maintain an empirical I-Ching Diary recording hexagram casts alongside dream-symbols and synchronicities to calibrate personal resonance within the Transcendental-Id Mandala.'
+    },
+    {
+      group: 'Part I · Voudoo Energies',
+      id: 'vo_p1c4_5',
+      div: 'PART I · VOUDOO ENERGIES · CHAPTERS 4 & 5',
+      pages: 'Folios pp. 99–133',
+      title: 'Heavy Hoodoo Spells (HHS), Ojas-Rays & Guzotte Outlines (Les Pheonismes)',
+      current: 'Tantric-Voudon Physiology & Luc Guzotte Oneiric Lineage',
+      mode: 'Ojas Projection, Cosmic Agreements & Dream Creation',
+      vessels: 'Upadhis, Spell of Fa & Biquintile Pheonismes',
+      paragraphs: [
+        'Chapter 4 (pp. 99–112) synthesizes South Asian Tantric subtle physiology (Ojas—transmuted vital essence) with high-voltage Hoodoo spellcraft across five lessons: Projection of Ojas-Rays and Powers of Kabonists (p. 99), Cosmic Agreements and Magickal Acts (p. 101), Links With Ojas (p. 103), Source of Cosmic Energy (p. 106), and The Spell of Fa (p. 109).',
+        'Chapter 5 (pp. 113–133) presents Upadhi 1 & 2 followed by seven papers of the Guzotte Outlines (Luc Guzotte’s Les Vudu: La Creation Mystique Des Songes), detailing dream-creation, time-stations, and Les Pheonismes as subtle vehicles of Ojas.'
+      ],
+      callout: '<strong>Ojas Transmission Formula:</strong><br>Sublimate vital heat through breath retention and focused visualization, then project the condensed Ojas-ray through the hands or gaze along established Cosmic Agreements.'
+    },
+    {
+      group: 'Part I · Voudoo Energies',
+      id: 'vo_p1c6',
+      div: 'PART I · VOUDOO ENERGIES · CHAPTER 6',
+      pages: 'Folios pp. 134–226',
+      title: 'The Genius of IFA, House of Medji & Vudotronics Engineering',
+      current: 'West African Ifa Oracle & Solar-Gnostic Mysteries',
+      mode: 'Binary Odu Matrices & Initiatic Circuitry',
+      vessels: '16 Principal Meji Odus & White City Sanctuary',
+      paragraphs: [
+        'Spanning over ninety pages, Chapter 6 explores the Esoteric Temple of IFA (p. 137), The White City of the Central Sun (p. 139), Deep Origins of Ojas-IFA (p. 144), Le Traitement d’IFA (p. 149), and Application of Vudotronics Engineering to the Initiatic Rates of the House of Medji (p. 152).',
+        'Synthesizes Yoruba Ifa binary divination with Haitian Osiris-Legbha mysteries and ritual electronics.'
+      ],
+      callout: '<strong>Vudotronics Principle:</strong><br>Treats sacred geometry, binary Odu marks, and consecrated talismans as spiritual capacitors and logic gates regulating subtle energy flow.'
+    },
+    {
+      group: 'Part II · Gnostic Energies',
+      id: 'vo_p2',
+      div: 'PART II · GNOSTIC ENERGIES · CHAPTERS 1–4',
+      pages: 'Folios pp. 227–342',
+      title: 'Zothyrian Metapsychology, Nemirion Physics, Transyuggothian Gnosis & Varuna',
+      current: 'Monastery of the Seven Rays · Cosmic & Tantric Gnosis',
+      mode: 'Meonic Lattice Consciousness, 96-Layer Vijnana & Yemeth Circuitry',
+      vessels: 'Conceptual Computing Grids & Tattwa Matrices',
+      paragraphs: [
+        'Chapter 1 (pp. 227–264) comprises ten papers on Zothyrian Metapsychology, grounding consciousness in the Greek Meon (creative non-being) and multi-dimensional lattice structures. Chapter 2 (pp. 265–294) develops Gnostic & Nemirion Physics, conceptual computing grids, and Atlantean ultra-unconscious currents.',
+        'Chapter 3 (pp. 295–319) bridges outer-sphere Transyuggothian currents with Indo-Tibetan 96-layered vijnana maps and Tantric tattwas. Chapter 4 (pp. 320–342) formalizes The Varuna Gnosis Papers and Yemeth Engineering.'
+      ],
+      callout: '<strong>Meonic Practice:</strong><br>Dissolve rigid egoic boundaries into the creative void of the Meon before projecting structured lattice-forms.'
+    },
+    {
+      group: 'Part III · Elemental Sorcery',
+      id: 'vo_p3',
+      div: 'PART III · ELEMENTAL SORCERY · CHAPTERS 1–3',
+      pages: 'Folios pp. 343–519',
+      title: 'Zothyrian Topology (Z-True), School of Mediumship & Ritual Point-Work',
+      current: 'Ordre Martiniste · Kardecian Spiritualism & Non-Euclidean Geometry',
+      mode: 'Null-Space Thresholds, Mediumistic Receptivity & Point Anchoring',
+      vessels: 'Temple Coordinates & Martinist Gospel Oratories',
+      paragraphs: [
+        'Chapter 1 (pp. 343–409) presents four foundational papers on Z-Topology (Zothyrian Topologies, Lesson 1: The Z-True), demonstrating how ritual geometry folds non-Euclidean dimensions into physical temple boundaries.',
+        'Chapter 2 (pp. 410–474) outlines The School of Mediumship and Classical Martinist Gospels, establishing disciplined protocols for mediumistic reception and spirit verification, followed by Chapter 3 (pp. 475–519) on applied Ritual Point-Work and Elemental Anchoring.'
+      ],
+      callout: '<strong>Mediumistic Safeguard:</strong><br>Pair every mediumistic session with interior Martinist stillness and explicit boundary sealing of temple coordinates.'
+    },
+    {
+      group: 'Part IV · Elemental Theogony',
+      id: 'vo_p4',
+      div: 'PART IV · ELEMENTAL THEOGONY · CHAPTERS 1–3',
+      pages: 'Folios pp. 520–657',
+      title: 'Mystical Theogony, The 336 Logoi & Sanctuary of Master Michael Aquarius',
+      current: 'High Gnostic Pneumatology & Esoteric Shinto (Kami)',
+      mode: 'Occult Imagination, Theurotopology & Atomic Light Mysticism',
+      vessels: 'Shinto-Gnostic Shrine & 336-Logoi Taxonomy',
+      paragraphs: [
+        'Chapter 1 (pp. 520–574) explores Mystical Theogony and the Occult Imagination as the noetic organ of divine communion. Chapter 2 (pp. 575–614) develops Metamathematical Pneumatology, Theurotopology, the metalogical Guru-Idea, and the complete hierarchy of the 336 Logoi.',
+        'Chapter 3 (pp. 615–657) culminates the Workbook with The Sanctuary Teachings of Master Michael Aquarius, uniting Japanese Kami and Doctor Kammamori sanctuary devotion with Aquarian atomic light liturgy.'
+      ],
+      callout: '<strong>Culminating Synthesis:</strong><br>Esoteric prayer unites African-Haitian Loa, Vedic Agni/Varuna, Shinto Kami, and Gnostic Logoi into a single contemplative lifestream.'
+    }
+  ];
+
+  // =========================================================================
+  // 6. RENDER TOCS & ARTICLES
+  // =========================================================================
+  function renderToc(corpus, containerId, modeClass, onSelect) {
+    const container = document.getElementById(containerId);
+    const groups = {};
+    corpus.forEach(item => {
+      if (!groups[item.group]) groups[item.group] = [];
+      groups[item.group].push(item);
+    });
+
+    container.innerHTML = Object.entries(groups).map(([gName, items]) => `
+      <div class="toc-group">
+        <div class="toc-group-title"><span>${gName}</span><span>${items.length}</span></div>
+        <ul class="toc-list">
+          ${items.map(it => `
+            <li class="toc-item" data-id="${it.id}">
+              <span>${it.title}</span>
+              <span class="folio-badge">${it.pages.replace('Folios ', '')}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.toc-item').forEach(li => {
+      li.addEventListener('click', () => onSelect(li.dataset.id));
+    });
+  }
+
+  function showEssex(id) {
+    const item = essexCorpus.find(x => x.id === id) || essexCorpus[0];
+    document.querySelectorAll('#essexTocContainer .toc-item').forEach(el => {
+      const match = el.dataset.id === item.id;
+      el.classList.toggle('active', match);
+      el.classList.toggle('crimson-mode', match);
+    });
+    const box = document.getElementById('essexArticle');
+    box.classList.remove('article-animate');
+    void box.offsetWidth;
+    box.classList.add('article-animate');
+
+    document.getElementById('esDiv').textContent = item.div;
+    document.getElementById('esPage').textContent = item.pages;
+    document.getElementById('esHeading').textContent = item.title;
+    document.getElementById('esCurrent').textContent = item.current;
+    document.getElementById('esMode').textContent = item.mode;
+    document.getElementById('esVessels').textContent = item.vessels;
+    document.getElementById('esProse').innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+    document.getElementById('esCallout').innerHTML = item.callout;
+  }
+
+  function showVoudon(id) {
+    const item = voudonCorpus.find(x => x.id === id) || voudonCorpus[0];
+    document.querySelectorAll('#voudonTocContainer .toc-item').forEach(el => {
+      const match = el.dataset.id === item.id;
+      el.classList.toggle('active', match);
+      el.classList.toggle('azure-mode', match);
+    });
+    const box = document.getElementById('voudonArticle');
+    box.classList.remove('article-animate');
+    void box.offsetWidth;
+    box.classList.add('article-animate');
+
+    document.getElementById('voDiv').textContent = item.div;
+    document.getElementById('voPage').textContent = item.pages;
+    document.getElementById('voHeading').textContent = item.title;
+    document.getElementById('voCurrent').textContent = item.current;
+    document.getElementById('voMode').textContent = item.mode;
+    document.getElementById('voVessels').textContent = item.vessels;
+    document.getElementById('voProse').innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+    document.getElementById('voCallout').innerHTML = item.callout;
+  }
+
+  renderToc(essexCorpus, 'essexTocContainer', 'crimson-mode', showEssex);
+  renderToc(voudonCorpus, 'voudonTocContainer', 'azure-mode', showVoudon);
+  showEssex(essexCorpus[0].id);
+  showVoudon(voudonCorpus[0].id);
+
+  document.getElementById('essexTocFilter').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#essexTocContainer .toc-item').forEach(li => {
+      const it = essexCorpus.find(x => x.id === li.dataset.id);
+      const hay = (it.title + ' ' + it.paragraphs.join(' ') + ' ' + it.callout).toLowerCase();
+      li.style.display = hay.includes(q) ? 'flex' : 'none';
+    });
+  });
+
+  document.getElementById('voudonTocFilter').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#voudonTocContainer .toc-item').forEach(li => {
+      const it = voudonCorpus.find(x => x.id === li.dataset.id);
+      const hay = (it.title + ' ' + it.paragraphs.join(' ') + ' ' + it.callout).toLowerCase();
+      li.style.display = hay.includes(q) ? 'flex' : 'none';
+    });
+  });
+
+  // =========================================================================
+  // 7. ASTROLOGICAL & DRACONIAN RITUAL TIMING CALCULATOR
+  // =========================================================================
+  const lunarDigits = [
+    { d: 'Digit 0 / 28–29 (Dark Moon)', pt: 'Full Assumption', star: 'Azhdeha (All Stars of Draco)', body: 'Complete Body & Deific Vehicle' },
+    { d: 'Digit 1 (Waxing) / 28 (Waning)', pt: 'Tongue', star: 'Al Shujah (β-Draconis)', body: 'Mouth, Tongue & Spells' },
+    { d: 'Digit 2 (Waxing) / 27 (Waning)', pt: 'Left Eye', star: 'Al Tannin (γ-Draconis)', body: 'Left Eye · Inner Perception' },
+    { d: 'Digit 3 (Waxing) / 26 (Waning)', pt: 'Right Eye', star: 'Al Darakshan (ν-Draconis)', body: 'Right Eye · Outer Perception' },
+    { d: 'Digit 4 (Waxing) / 25 (Waning)', pt: 'Head', star: 'Al Halka (ξ-Draconis)', body: 'Skull & Brain' },
+    { d: 'Digit 5 (Waxing) / 24 (Waning)', pt: 'Left Horn', star: 'Al Tais (σ-Draconis)', body: 'Left Side of Head' },
+    { d: 'Digit 6 (Waxing) / 23 (Waning)', pt: 'Right Horn', star: 'Al Sa’eqah (ε-Draconis)', body: 'Right Side of Head' },
+    { d: 'Digit 7 (Waxing) / 22 (Waning)', pt: 'Spine', star: 'Al La’ta’ifa (φ-ψ-χ Draconis)', body: 'Flesh, Spine & Skin' },
+    { d: 'Digit 8 (Waxing) / 21 (Waning)', pt: 'Left Claw', star: 'Al Dhi’ban (ζ-Draconis)', body: 'Left Hand & Arm' },
+    { d: 'Digit 9 (Waxing) / 20 (Waning)', pt: 'Right Claw', star: 'Al Auhakan (η-Draconis)', body: 'Right Hand & Arm' },
+    { d: 'Digit 10 (Waxing) / 19 (Waning)', pt: 'Left Wing', star: 'Al Boracan (θ-Draconis)', body: 'Left Shoulder' },
+    { d: 'Digit 11 (Waxing) / 18 (Waning)', pt: 'Right Wing', star: 'Al Dhih (ι-Draconis)', body: 'Right Shoulder' },
+    { d: 'Digit 12 (Waxing) / 17 (Waning)', pt: 'Left Leg', star: 'Al Thu’ban (α-Draconis)', body: 'Left Leg & Foot' },
+    { d: 'Digit 13 (Waxing) / 16 (Waning)', pt: 'Right Leg', star: 'Al Qadam (κ-Draconis)', body: 'Right Leg & Foot' },
+    { d: 'Digit 14 / 15 (Full Moon)', pt: 'Tail', star: 'Al Ghauzar (λ-Draconis)', body: 'Coccyx & Full Assumption' }
+  ];
+
+  const astroDateInput = document.getElementById('astroDateInput');
+  const astroLatInput = document.getElementById('astroLatInput');
+  const astroLonInput = document.getElementById('astroLonInput');
+
+  function setAstroInputNow() {
+    const now = new Date();
+    const tzOff = now.getTimezoneOffset() * 60000;
+    const localISO = new Date(now - tzOff).toISOString().slice(0, 16);
+    astroDateInput.value = localISO;
+  }
+  setAstroInputNow();
+
+  // Astronomical solar longitude & Zodiac sign
+  function getSunSign(date) {
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const n = jd - 2451545.0;
+    const L = (280.460 + 0.9856474 * n) % 360;
+    const g = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180;
+    let lon = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360;
+    if (lon < 0) lon += 360;
+    const signs = [
+      'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
+      'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'
+    ];
+    const idx = Math.floor(lon / 30);
+    const deg = (lon % 30).toFixed(1);
+    return { sign: signs[idx], deg, lon };
+  }
+
+  // Astronomical Lunar Phase & Synodic Day (0 to 29.53058867)
+  function getLunarMetrics(date) {
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const synodic = 29.53058867;
+    // Known New Moon epoch: JD 2451550.1 (2000-01-06 18:14 UTC)
+    let age = (jd - 2451550.1) % synodic;
+    if (age < 0) age += synodic;
+    const phaseAngle = (age / synodic) * 2 * Math.PI;
+    const illum = Math.round(((1 - Math.cos(phaseAngle)) / 2) * 100);
+    const digit = Math.floor(age); // 0..29
+    let phaseName = 'Waxing Crescent';
+    if (age < 1.2 || age > 28.3) phaseName = 'Dark / New Moon (Lightless Moon)';
+    else if (age < 6.4) phaseName = 'Waxing Crescent';
+    else if (age < 8.4) phaseName = 'First Quarter';
+    else if (age < 13.8) phaseName = 'Waxing Gibbous';
+    else if (age < 15.8) phaseName = 'Full Moon';
+    else if (age < 21.1) phaseName = 'Waning Gibbous';
+    else if (age < 23.1) phaseName = 'Last Quarter';
+    else phaseName = 'Waning Crescent';
+
+    // Map 0..29 to lunarDigits index 0..14
+    let dragonIdx = 0;
+    if (digit === 0 || digit >= 29) dragonIdx = 0;
+    else if (digit <= 14) dragonIdx = digit;
+    else dragonIdx = 29 - digit; // 15->14, 16->13, ..., 28->1
+
+    return { age: age.toFixed(1), illum, digit, phaseName, dragon: lunarDigits[dragonIdx] };
+  }
+
+  // Draconian Wheel of Time (Essex pp. 56-59)
+  function getDraconianWheelPhase(date) {
+    const m = date.getMonth() + 1; // 1..12
+    const d = date.getDate();
+    const md = m * 100 + d;
+
+    if (md === 1221) {
+      return {
+        tide: 'Zeroth / Eighth Tide · Midwinter (Dec 21)',
+        rite: 'The Rite of the Black Sun (End of Year I / Start of Year II)',
+        bough: 'North · Blackthorn',
+        vessel: 'Sacrifice of Old Dragon-vessel to Midwinter Fire; Resurrection of New Vessel from its ashes.',
+        voudon: 'Osiris-Legbha Central Sun Threshold & Baron Samedi Winter Solstitial Transmutation'
+      };
+    }
+    if (md >= 1222 || md <= 201) {
+      return {
+        tide: 'Interstitial & Early First Circle',
+        rite: 'Hallowing the Kingdom of Qayin Azhaka & First Dark Moon Oracle',
+        bough: 'North → North-East · Blackthorn to Whitethorn',
+        vessel: 'New-born Dragon-vessel sealed until First Dark Moon; Pact of Blood & Starlight recited.',
+        voudon: 'Master Michael Aquarius Sanctuary Devotion & Zothyrian Meon Stillness'
+      };
+    }
+    if (md >= 202 && md <= 319) {
+      return {
+        tide: 'First Sacred Tide · Candlemas Window',
+        rite: 'HU: The Votive Rite of Sacrifice & Fourteen Arcana of Hu',
+        bough: 'North-East · Whitethorn',
+        vessel: 'Sealed Dragon-vessel anchors votive fire; Hu-Sa counsel & Shua (Opening the Mouth).',
+        voudon: 'Heavy Hoodoo Spells (HHS), Ojas-Ray Sublimation & Spell of Fa'
+      };
+    }
+    if (md >= 320 && md <= 429) {
+      return {
+        tide: 'Second Sacred Tide · Vernal Equinox Window',
+        rite: 'SA: The Mystery of the Turnskin & Fourteen Arcana of Sa',
+        bough: 'East · Rowan',
+        vessel: 'Atavistic beast-hide assumption; bridged by Perceiving the Mountain of Al Qaf Saba.',
+        voudon: 'La Couleuvre Noire (The Black Snake) & Ophidian Kundalini Awakening'
+      };
+    }
+    if (md === 430) {
+      return {
+        tide: 'Third Sacred Tide · May Eve (Apr 30)',
+        rite: 'BHA: The Rite of the Horns (Red & Black Serpent)',
+        bough: 'South-East · Willow',
+        vessel: 'Sixteen Conjurations of the Bha Retinue & Polarity Union of Red and Black Serpents.',
+        voudon: 'Points-Chauds Crossroads Ignition & Damballah-Ayida Wedo Polarity'
+      };
+    }
+    if (md >= 501 && md <= 606) {
+      return {
+        tide: 'Bha-Ia Interstice (May 1 – Jun 6)',
+        rite: 'Bha-Ia: Dancing Without Motion upon the Capstone of Al Qaf Saba',
+        bough: 'South-East → South · Willow to Yew',
+        vessel: 'Preparation of the Phoenix-vessel prior to the Hidden Tide.',
+        voudon: 'Zothyrian Topologies (Z-True) & Non-Euclidean Temple Folding'
+      };
+    }
+    if (md >= 607 && md <= 620) {
+      return {
+        tide: 'Hidden Tide & Phoenix Transmission (Jun 7 – Jun 20)',
+        rite: 'IA (Thu’ban Rite, Jun 7) & RA: Seven Empowerments of the Phoenix',
+        bough: 'South · Yew',
+        vessel: 'Phoenix-vessel consecrated within Dragon-vessel (Jun 7) & worked daily as its child/mask.',
+        voudon: 'Genius of IFA, House of Medji & White City of the Central Sun'
+      };
+    }
+    if (md === 621) {
+      return {
+        tide: 'Fourth Sacred Tide · Midsummer Solstice (Jun 21)',
+        rite: 'KHU: The Mystery of the Seven Stars',
+        bough: 'South-West · Hazel',
+        vessel: 'Phoenix-vessel offered to the Midsummer Pyre; its ashes interred in Dragon-vessel at Dark Moon.',
+        voudon: 'Solar-Gnostic Ojas-IFA & 336 Logoi Illumination'
+      };
+    }
+    if (md >= 622 && md <= 731) {
+      return {
+        tide: 'Ku-La Interstice (Jun 22 – Jul 31)',
+        rite: 'Ku-La: Catching the Silence Between Heartbeats',
+        bough: 'South-West → West · Hazel to Apple',
+        vessel: 'Sealed Dragon-vessel holds Phoenix ashes as hermetic focus of intent.',
+        voudon: 'Guzotte Outlines (Les Pheonismes) & Mystical Creation of Dreams'
+      };
+    }
+    if (md >= 801 && md <= 920) {
+      return {
+        tide: 'Fifth Sacred Tide · Lammas Window (Aug 1 – Sep 20)',
+        rite: 'LA: Embracing in the Dragon’s Coils (Agapae / Love-Feast)',
+        bough: 'West · Apple',
+        vessel: 'Eroto-magical communion followed by La-Tannat-al (Wreath of Seven Laughing Skulls).',
+        voudon: 'Tantric-Voudon Aidoinais & Cosmic Agreements'
+      };
+    }
+    if (md >= 921 && md <= 1030) {
+      return {
+        tide: 'Sixth Sacred Tide · Autumn Equinox Window (Sep 21 – Oct 30)',
+        rite: 'TAN: The Rite of Dracotaos (The Peacock-Angel) & Tan-Azh-Hua',
+        bough: 'North-West · Ivy',
+        vessel: 'Invocation of Lumiel-Azh’ra-il & Transference of Consciousness to the Body of Shadow.',
+        voudon: 'School of Mediumship, Angelic Gematria & Nemirion Shadow-Physics'
+      };
+    }
+    if (md >= 1031 && md <= 1120) {
+      return {
+        tide: 'Seventh Sacred Tide · All Hallows Window (Oct 31 – Nov 20)',
+        rite: 'HUA: The Ancestral Rite of the Returning Dead',
+        bough: 'North-West → North · Ivy to Blackthorn',
+        vessel: 'Communion with the Mighty Dead & Bone-Garlands of Azh’run.',
+        voudon: 'Grimoire Ghuedhe, Baron Samedi & Les Cadavres Piquants'
+      };
+    }
+    return {
+      tide: 'Hieros Di-gamos & Sealing Window (Nov 21 – Dec 20)',
+      rite: 'KA: The Second Marriage-Rite (Dark Moon to Dark Moon) & Sealing',
+      bough: 'North · Blackthorn',
+      vessel: 'Dragon-vessel opened daily during Ka; sealed after final Dark Moon; New Vessel sought.',
+      voudon: 'Varuna Gnosis, Yemeth Circuitry & Pre-Solstitial Purification'
+    };
+  }
+
+  // Approximate NOAA Sunrise / Sunset for a given Date, Lat, Lon
+  function computeSunTimes(date, lat, lon) {
+    const startOfYear = new Date(date.getFullYear(), 0, 1);
+    const doy = Math.floor((date - startOfYear) / 86400000) + 1;
+    const rad = Math.PI / 180;
+    const deg = 180 / Math.PI;
+
+    function calcEvent(isSunrise) {
+      const lngHour = lon / 15;
+      const t = doy + ((isSunrise ? 6 : 18) - lngHour) / 24;
+      const M = (0.9856 * t) - 3.289;
+      let L = M + (1.916 * Math.sin(M * rad)) + (0.020 * Math.sin(2 * M * rad)) + 282.634;
+      L = (L + 360) % 360;
+      let RA = deg * Math.atan(0.91764 * Math.tan(L * rad));
+      RA = (RA + 360) % 360;
+      const Lquad = Math.floor(L / 90) * 90;
+      const RAquad = Math.floor(RA / 90) * 90;
+      RA = (RA + (Lquad - RAquad)) / 15;
+
+      const sinDec = 0.39782 * Math.sin(L * rad);
+      const cosDec = Math.cos(Math.asin(sinDec));
+      const cosH = (Math.cos(90.833 * rad) - (sinDec * Math.sin(lat * rad))) / (cosDec * Math.cos(lat * rad));
+      if (cosH > 1 || cosH < -1) {
+        // Fallback for extreme polar latitudes
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate(), isSunrise ? 6 : 18, 0, 0);
+      }
+      let H = isSunrise ? 360 - deg * Math.acos(cosH) : deg * Math.acos(cosH);
+      H = H / 15;
+      const T = H + RA - (0.06571 * t) - 6.622;
+      let UT = (T - lngHour) % 24;
+      if (UT < 0) UT += 24;
+      const utcMidnight = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
+      return new Date(utcMidnight + UT * 3600000);
+    }
+
+    return { sunrise: calcEvent(true), sunset: calcEvent(false) };
+  }
+
+  const chaldeanOrder = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
+  const dayRulers = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  const planetNotes = {
+    Saturn: 'Grimoire Ghuedhe, Baron Samedi, HUA Ancestral Rite, Binding & Blackthorn Wards',
+    Jupiter: 'Law of the Hendecarch, Orunmila / IFA Prosperity, Contraite Expansion & Sovereignty',
+    Mars: 'Arthana Consecration, Ogoun Iron Blade, Turnskin (SA) Atavisms & Martial Exorcism',
+    Sun: 'Rite of the Black Sun, White City of the Central Sun, Ojas-Ray Projection & Ka Union',
+    Venus: 'LA Agapae Love-Feast, Hieros-Gamos Polarity, Erzulie & Harmonious Attraction',
+    Mercury: 'Angelic Gematria, Osiris-Legbha Crossroads, Divination & Seven Celestial Scrolls',
+    Moon: 'Draconian Oracle, Count of Two Serpents, Mediumship & Astral Shadow-Body (Tan-Azh-Hua)'
+  };
+
+  let lastAstroSummary = '';
+
+  const voudonSignLoa = {
+    Aries: 'Ogoun Feraille · Mars-Fire Initiation, Blade Consecration & Breakthrough',
+    Taurus: 'Erzulie Freda / Damballah Wedo · Ojas Abundance, Earthly Grounding & Allure',
+    Gemini: 'Legbha / Crossroads Mercurial Current · Divination, Angelic Gematria & Dualities',
+    Cancer: 'Maitresse Lasiren & La Baleine · Tidal Emotion, Astral Waters & Dream-Creation',
+    Leo: 'White City of the Central Sun (Orunmila / Ojas-IFA) · Solar Sovereignty & Illumination',
+    Virgo: 'Zothyrian Precision & Yemeth Circuitry · Analytical Purification & Talismanic Craft',
+    Libra: 'Aido Hwedo & Polarity Equilibrium · Cosmic Agreements & Harmonic Balance',
+    Scorpio: 'Baron Samedi & Les Guedhe (Grimoire Ghuedhe) · Death-Rebirth, Zom-OVIZ & Chthonic Power',
+    Sagittarius: 'Agwe Tawoyo & Transyuggothian Horizon · Far-Voyaging Gnosis & Prophecy',
+    Capricorn: 'Papa Legba / Saturnian Threshold · Elder Ancestral Law, Boundaries & Stamina',
+    Aquarius: 'Master Michael Aquarius & 336 Logoi · Atomic Light, Z-Topology & Collective Gnosis',
+    Pisces: 'Damballah La Couleuvre Noire & Meon · Ophidian Currents, Mediumship & Creative Void'
+  };
+
+  function getVoudonHexagram(digit, sunLon) {
+    const hexNum = ((digit * 2 + Math.floor(sunLon / 5.625)) % 64) + 1;
+    const mandalaSector = ((hexNum - 1) % 8) + 1;
+    return { hexNum, mandalaSector };
+  }
+
+  function updateAstroTiming() {
+    const dt = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const lat = parseFloat(astroLatInput.value) || 52.13;
+    const lon = parseFloat(astroLonInput.value) || -106.67;
+    const modeEl = document.getElementById('astroGrimoireMode');
+    const mode = modeEl ? modeEl.value : 'both';
+
+    const lunar = getLunarMetrics(dt);
+    const wheel = getDraconianWheelPhase(dt);
+    const sun = getSunSign(dt);
+    const voudonHex = getVoudonHexagram(lunar.digit, sun.lon);
+
+    const { sunrise, sunset } = computeSunTimes(dt, lat, lon);
+    const nextDay = new Date(dt.getTime() + 86400000);
+    const nextSunrise = computeSunTimes(nextDay, lat, lon).sunrise;
+    const prevDay = new Date(dt.getTime() - 86400000);
+    const prevSun = computeSunTimes(prevDay, lat, lon);
+
+    let effDayDate = dt;
+    let periodStart = sunrise;
+    let periodEnd = sunset;
+    let dayHourMs = (sunset - sunrise) / 12;
+    let nightHourMs = (nextSunrise - sunset) / 12;
+
+    if (dt < sunrise) {
+      effDayDate = prevDay;
+      periodStart = prevSun.sunrise;
+      periodEnd = prevSun.sunset;
+      dayHourMs = (prevSun.sunset - prevSun.sunrise) / 12;
+      nightHourMs = (sunrise - prevSun.sunset) / 12;
+    }
+
+    const dayRuler = dayRulers[effDayDate.getDay()];
+    const startIdx = chaldeanOrder.indexOf(dayRuler);
+
+    const hours = [];
+    for (let h = 0; h < 24; h++) {
+      const ruler = chaldeanOrder[(startIdx + h) % 7];
+      const hStart = h < 12
+        ? new Date(periodStart.getTime() + h * dayHourMs)
+        : new Date(periodEnd.getTime() + (h - 12) * nightHourMs);
+      const hEnd = h < 12
+        ? new Date(periodStart.getTime() + (h + 1) * dayHourMs)
+        : new Date(periodEnd.getTime() + (h - 11) * nightHourMs);
+      const active = dt >= hStart && dt < hEnd;
+      hours.push({ num: h + 1, isDayHour: h < 12, hStart, hEnd, ruler, active });
+    }
+
+    const activeHour = hours.find(h => h.active) || hours[0];
+
+    const cardDragon = document.getElementById('astroCardDragon');
+    const cardWheel = document.getElementById('astroCardWheel');
+    const cardVoudon = document.getElementById('astroCardVoudon');
+
+    if (mode === 'essex') {
+      cardDragon.style.display = 'block';
+      cardWheel.style.display = 'block';
+      cardVoudon.style.display = 'none';
+    } else if (mode === 'voudon') {
+      cardDragon.style.display = 'none';
+      cardWheel.style.display = 'none';
+      cardVoudon.style.display = 'block';
+    } else {
+      cardDragon.style.display = 'block';
+      cardWheel.style.display = 'block';
+      cardVoudon.style.display = 'block';
+    }
+
+    // Card 1 (Essex: Lunar Digit & Draconis Star)
+    document.getElementById('astroMoonAgeBadge').textContent = `Digit ${lunar.digit} · Age ${lunar.age}d`;
+    document.getElementById('astroStarTitle').textContent = lunar.dragon.star;
+    document.getElementById('astroMoonPhaseSub').textContent = `${lunar.phaseName} · ${lunar.illum}% Illumination`;
+    document.getElementById('astroDragonList').innerHTML = `
+      <li><strong>Count of Two Serpents:</strong> ${lunar.dragon.d}</li>
+      <li><strong>Dragon-Point:</strong> ${lunar.dragon.pt}</li>
+      <li><strong>Somatic / Subtle Focus:</strong> ${lunar.dragon.body}</li>
+    `;
+
+    // Card 2 (Essex: Draconian Wheel & Vessel State)
+    document.getElementById('astroTideBadge').textContent = wheel.tide.split('·')[0].trim();
+    document.getElementById('astroWheelPhase').textContent = wheel.rite;
+    document.getElementById('astroWheelDates').textContent = wheel.tide;
+    document.getElementById('astroWheelList').innerHTML = `
+      <li><strong>Compass Bough Station:</strong> ${wheel.bough}</li>
+      <li><strong>Vessel Status:</strong> ${wheel.vessel}</li>
+    `;
+
+    // Card 3 (Voudon-Gnostic & Planetary Hour)
+    document.getElementById('astroHourBadge').textContent = `Hour #${activeHour.num} · ${activeHour.ruler}`;
+    document.getElementById('astroPlanetaryTitle').textContent = `Hour of ${activeHour.ruler} · Sun in ${sun.sign} (${sun.deg}°)`;
+    document.getElementById('astroSolarSub').textContent = `Day of ${dayRuler} · Sunrise ${sunrise.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})} / Sunset ${sunset.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
+    document.getElementById('astroVoudonList').innerHTML = `
+      <li><strong>Zodiacal Loa &amp; Current:</strong> ${voudonSignLoa[sun.sign]}</li>
+      <li><strong>Zothyrian Id &amp; I-Ching Index:</strong> Hexagram #${voudonHex.hexNum} · Mandala Octant ${voudonHex.mandalaSector}/8</li>
+      <li><strong>Planetary / Point-Chaud Focus:</strong> ${planetNotes[activeHour.ruler]} · ${wheel.voudon}</li>
+    `;
+
+    const fmt = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('planetaryHoursBody').innerHTML = hours.map(h => {
+      let alignText = '';
+      if (mode === 'essex') {
+        alignText = `[Essex · ${lunar.dragon.star}] ${planetNotes[h.ruler]}`;
+      } else if (mode === 'voudon') {
+        alignText = `[Voudon · ${sun.sign} / Hex #${voudonHex.hexNum}] ${voudonSignLoa[sun.sign]}`;
+      } else {
+        alignText = `${planetNotes[h.ruler]} | Voudon: ${voudonSignLoa[sun.sign].split('·')[0].trim()}`;
+      }
+      return `
+        <tr class="${h.active ? 'hour-active-row' : ''}">
+          <td><strong>${h.num}</strong>${h.active ? ' ◀' : ''}</td>
+          <td>${h.isDayHour ? 'Day (Solar)' : 'Night (Nocturnal)'}</td>
+          <td>${fmt(h.hStart)} – ${fmt(h.hEnd)}</td>
+          <td><strong>${h.ruler}</strong></td>
+          <td>${alignText}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const modeTag = mode === 'both' ? 'BOTH GRIMOIRES' : (mode === 'essex' ? 'ESSEX ONLY' : 'VOUDON ONLY');
+    lastAstroSummary = `[${dt.toLocaleString()}] [${modeTag}] Lunar Digit ${lunar.digit} (${lunar.dragon.star} / ${lunar.dragon.pt}) | ${wheel.rite} | Sun in ${sun.sign} ${sun.deg}° (Hex #${voudonHex.hexNum}) | Hour of ${activeHour.ruler} (Day of ${dayRuler})`;
+  }
+
+  const astroModeSelect = document.getElementById('astroGrimoireMode');
+  if (astroModeSelect) astroModeSelect.addEventListener('change', updateAstroTiming);
+
+  astroDateInput.addEventListener('change', updateAstroTiming);
+  astroLatInput.addEventListener('change', updateAstroTiming);
+  astroLonInput.addEventListener('change', updateAstroTiming);
+  document.getElementById('astroNowBtn').addEventListener('click', () => {
+    setAstroInputNow();
+    updateAstroTiming();
+  });
+  document.getElementById('astroGeoBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition((pos) => {
+      astroLatInput.value = pos.coords.latitude.toFixed(2);
+      astroLonInput.value = pos.coords.longitude.toFixed(2);
+      updateAstroTiming();
+    });
+  });
+
+  updateAstroTiming();
+
+  // =========================================================================
+  // 8. OFFLINE PDF / TXT / JSON LOADER + INDEXEDDB PERSISTENCE
+  // =========================================================================
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  const DB_NAME = 'OSG_Offline_Corpus_DB';
+  const STORE_NAME = 'books';
+  let loadedBooks = [];
+  let activeBookId = null;
+  let activePageNum = 1;
+
+  function openCorpusDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveBookToDB(book) {
+    const db = await openCorpusDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(book);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function loadAllBooksFromDB() {
+    try {
+      const db = await openCorpusDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (err) {
+      return [];
+    }
+  }
+
+  async function deleteBookFromDB(id) {
+    const db = await openCorpusDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  const loaderStatus = document.getElementById('loaderStatus');
+  const corpusShelf = document.getElementById('corpusShelf');
+  const loadedBookViewer = document.getElementById('loadedBookViewer');
+  const pageJumpInput = document.getElementById('pageJumpInput');
+  const totalPagesLbl = document.getElementById('totalPagesLbl');
+  const folioTextRender = document.getElementById('folioTextRender');
+
+  function renderCorpusShelf() {
+    if (loadedBooks.length === 0) {
+      corpusShelf.innerHTML = '<div style="font-size:13px; color:var(--text-tertiary);">No offline PDFs or text files cached yet. Drop a file above to index and store it locally.</div>';
+      loadedBookViewer.style.display = 'none';
+      return;
+    }
+    corpusShelf.innerHTML = loadedBooks.map(b => `
+      <div class="book-chip ${b.id === activeBookId ? 'active' : ''}" data-book-id="${b.id}">
+        <span style="color:var(--gold); font-weight:700;">◈</span>
+        <div>
+          <div style="font-size:13px; font-weight:700;">${b.name}</div>
+          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-tertiary);">${b.pages.length} pages cached</div>
+        </div>
+      </div>
+    `).join('');
+
+    corpusShelf.querySelectorAll('.book-chip').forEach(chip => {
+      chip.addEventListener('click', () => selectLoadedBook(chip.dataset.bookId, 1));
+    });
+  }
+
+  function selectLoadedBook(bookId, pageNum = 1) {
+    const book = loadedBooks.find(b => b.id === bookId);
+    if (!book) return;
+    activeBookId = book.id;
+    activePageNum = Math.max(1, Math.min(pageNum, book.pages.length));
+    renderCorpusShelf();
+    loadedBookViewer.style.display = 'block';
+    pageJumpInput.max = book.pages.length;
+    pageJumpInput.value = activePageNum;
+    totalPagesLbl.textContent = book.pages.length;
+    const pObj = book.pages[activePageNum - 1];
+    folioTextRender.textContent = pObj && pObj.text ? pObj.text : '[Blank or scanned image-only page — no embedded text layer]';
+  }
+
+  async function extractPdfFile(file) {
+    if (!window.pdfjsLib) {
+      throw new Error('PDF.js worker unavailable offline. Convert PDF to .txt or .json first, or load once while online so browser caches it.');
+    }
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const total = pdf.numPages;
+    const pages = [];
+    for (let p = 1; p <= total; p++) {
+      if (p % 15 === 0 || p === 1 || p === total) {
+        loaderStatus.textContent = `Extracting "${file.name}" — page ${p} of ${total}...`;
+      }
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      let lastY = null;
+      let lines = [];
+      let currentLine = '';
+      for (const item of content.items) {
+        const y = item.transform ? Math.round(item.transform[5]) : null;
+        if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+          lines.push(currentLine.trim());
+          currentLine = item.str;
+        } else {
+          currentLine += (currentLine && !currentLine.endsWith(' ') ? ' ' : '') + item.str;
+        }
+        lastY = y;
+      }
+      if (currentLine.trim()) lines.push(currentLine.trim());
+      pages.push({ page: p, text: lines.join('\n') });
+    }
+    return pages;
+  }
+
+  async function handleFiles(fileList) {
+    for (const file of fileList) {
+      try {
+        loaderStatus.textContent = `Reading "${file.name}"...`;
+        let pages = [];
+        const lower = file.name.toLowerCase();
+        if (lower.endsWith('.pdf')) {
+          pages = await extractPdfFile(file);
+        } else if (lower.endsWith('.json')) {
+          const raw = JSON.parse(await file.text());
+          if (Array.isArray(raw)) {
+            pages = raw.map((r, i) => ({ page: r.page || i + 1, text: String(r.text || '') }));
+          } else if (raw.pages && Array.isArray(raw.pages)) {
+            pages = raw.pages;
+          }
+        } else {
+          const txt = await file.text();
+          const chunkSize = 3200;
+          for (let i = 0; i < txt.length; i += chunkSize) {
+            pages.push({ page: Math.floor(i / chunkSize) + 1, text: txt.slice(i, i + chunkSize) });
+          }
+          if (pages.length === 0) pages.push({ page: 1, text: '' });
+        }
+
+        const book = {
+          id: 'book_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name: file.name,
+          pages,
+          addedAt: new Date().toISOString()
+        };
+        await saveBookToDB(book);
+        loadedBooks.push(book);
+        selectLoadedBook(book.id, 1);
+        loaderStatus.textContent = `Cached "${file.name}" (${pages.length} pages) in offline browser storage.`;
+      } catch (err) {
+        loaderStatus.textContent = `Error loading "${file.name}": ${err.message}`;
+      }
+    }
+  }
+
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  document.getElementById('browseFilesBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFiles(e.target.files);
+  });
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+
+  document.getElementById('prevPageBtn').addEventListener('click', () => {
+    if (activeBookId && activePageNum > 1) selectLoadedBook(activeBookId, activePageNum - 1);
+  });
+  document.getElementById('nextPageBtn').addEventListener('click', () => {
+    const b = loadedBooks.find(x => x.id === activeBookId);
+    if (b && activePageNum < b.pages.length) selectLoadedBook(activeBookId, activePageNum + 1);
+  });
+  pageJumpInput.addEventListener('change', () => {
+    if (activeBookId) selectLoadedBook(activeBookId, Number(pageJumpInput.value) || 1);
+  });
+
+  document.getElementById('inBookSearch').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const hitsBox = document.getElementById('inBookHits');
+    const b = loadedBooks.find(x => x.id === activeBookId);
+    if (!q || !b) {
+      hitsBox.style.display = 'none';
+      return;
+    }
+    const matches = [];
+    for (const p of b.pages) {
+      const idx = p.text.toLowerCase().indexOf(q);
+      if (idx !== -1) {
+        const start = Math.max(0, idx - 60);
+        const end = Math.min(p.text.length, idx + 120);
+        matches.push({ page: p.page, snip: p.text.slice(start, end).replace(/\s+/g, ' ') });
+        if (matches.length >= 25) break;
+      }
+    }
+    hitsBox.style.display = 'block';
+    if (matches.length === 0) {
+      hitsBox.innerHTML = `<div style="font-size:13px; color:var(--text-tertiary);">No matches in "${b.name}".</div>`;
+      return;
+    }
+    hitsBox.innerHTML = `<div style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;">` +
+      matches.map(m => `
+        <div class="hit-row" data-jump-pg="${m.page}" style="padding:9px 12px;">
+          <div class="hit-src">Page ${m.page}</div>
+          <p>…${m.snip}…</p>
+        </div>
+      `).join('') + `</div>`;
+
+    hitsBox.querySelectorAll('[data-jump-pg]').forEach(row => {
+      row.addEventListener('click', () => {
+        selectLoadedBook(activeBookId, Number(row.dataset.jumpPg));
+      });
+    });
+  });
+
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const b = loadedBooks.find(x => x.id === activeBookId);
+    if (!b) return;
+    const blob = new Blob([JSON.stringify(b, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = b.name.replace(/\.[^.]+$/, '') + '-indexed.json';
+    a.click();
+  });
+
+  document.getElementById('deleteBookBtn').addEventListener('click', async () => {
+    if (!activeBookId) return;
+    await deleteBookFromDB(activeBookId);
+    loadedBooks = loadedBooks.filter(x => x.id !== activeBookId);
+    activeBookId = loadedBooks.length ? loadedBooks[0].id : null;
+    renderCorpusShelf();
+    if (activeBookId) selectLoadedBook(activeBookId, 1);
+  });
+
+  loadAllBooksFromDB().then(books => {
+    loadedBooks = books;
+    renderCorpusShelf();
+    if (loadedBooks.length > 0) selectLoadedBook(loadedBooks[0].id, 1);
+  });
+
+  // =========================================================================
+  // 9. PRACTITIONER INSTRUMENTS (IFA ODU, GEMATRIA, LUNAR DIGIT, TEMPLE LOG)
+  // =========================================================================
+  const mejiOdus = [
+    { name: 'Eji Ogbe', bits: [1,1,1,1], desc: 'Pure Solar Light · Alignment with the White City of the Central Sun.' },
+    { name: 'Oyeku Meji', bits: [2,2,2,2], desc: 'Primordial Meon & Ancestral Guedhe Depth · Creative Non-Being.' },
+    { name: 'Iwori Meji', bits: [2,1,1,2], desc: 'Interior Vision & Zothyrian Lattice Introspection.' },
+    { name: 'Odi Meji', bits: [1,2,2,1], desc: 'Sacred Enclosure & Point-Chaud Threshold Sealing.' },
+    { name: 'Irosun Meji', bits: [1,1,2,2], desc: 'Ancestral Lineage & Ojas-Ray Transmission.' },
+    { name: 'Owonrin Meji', bits: [2,2,1,1], desc: 'Sudden Aeonic Shift & Crossroads Inversion (Osiris-Legbha).' },
+    { name: 'Obara Meji', bits: [1,2,2,2], desc: 'Expansive Gnosis & Solar-Heart Radiance.' },
+    { name: 'Okanran Meji', bits: [2,2,2,1], desc: 'Lightning Catalyst & Breaking of Stagnant Shells.' },
+    { name: 'Ogunda Meji', bits: [1,1,1,2], desc: 'Ogoun’s Iron Blade · Clearing Obstacles on the Initiatory Path.' },
+    { name: 'Osa Meji', bits: [2,1,1,1], desc: 'Lunar Currents, Mediumistic Receptivity & Astral Flight.' },
+    { name: 'Ika Meji', bits: [2,1,2,2], desc: 'Serpentine Wisdom of La Couleuvre Noire.' },
+    { name: 'Oturupon Meji', bits: [2,2,1,2], desc: 'Chthonic Grounding & Elemental Earth Alchemy.' },
+    { name: 'Otura Meji', bits: [1,2,1,1], desc: 'Mystic Prayer, Contemplative Stillness & Peace of the Kami.' },
+    { name: 'Irete Meji', bits: [1,1,2,1], desc: 'Initiatory Imprint & Firm Establishment in the Gnosis.' },
+    { name: 'Ose Meji', bits: [1,2,1,2], desc: 'Flowing Ojas Abundance, Art & Devotional Beauty.' },
+    { name: 'Ofun Meji', bits: [2,1,2,1], desc: 'The 336 Logoi & White-Light Pneumatological Benediction.' }
+  ];
+
+  let lastCastOdu = mejiOdus[0];
+  document.getElementById('castOduBtn').addEventListener('click', () => {
+    lastCastOdu = mejiOdus[Math.floor(Math.random() * mejiOdus.length)];
+    const col = lastCastOdu.bits.map(b => `<span>${b === 1 ? 'I' : 'II'}</span>`).join('');
+    const stage = document.getElementById('oduStage');
+    stage.classList.remove('flipping');
+    void stage.offsetWidth;
+    stage.classList.add('flipping');
+    document.getElementById('oduCols').innerHTML = `<div class="odu-col">${col}</div><div class="odu-col">${col}</div>`;
+    document.getElementById('oduTitle').textContent = lastCastOdu.name;
+    document.getElementById('oduDesc').textContent = lastCastOdu.desc;
+  });
+
+  const gemInput = document.getElementById('gemInput');
+  function updateGematria() {
+    const clean = gemInput.value.toUpperCase().replace(/[^A-Z]/g, '');
+    let sum = 0;
+    for (let i = 0; i < clean.length; i++) sum += clean.charCodeAt(i) - 64;
+    let root = sum;
+    while (root > 9) root = String(root).split('').reduce((a, b) => a + Number(b), 0);
+    const logoi = sum === 0 ? 0 : ((sum - 1) % 336) + 1;
+    const mod11 = sum === 0 ? 0 : ((sum - 1) % 11) + 1;
+    document.getElementById('gemOrd').textContent = sum;
+    document.getElementById('gemRoot').textContent = root;
+    document.getElementById('gemLogoi').textContent = `${logoi} / ${mod11}`;
+  }
+  gemInput.addEventListener('input', updateGematria);
+  updateGematria();
+
+  const lunarSelect = document.getElementById('lunarSelect');
+  const lunarReadout = document.getElementById('lunarReadout');
+  lunarSelect.innerHTML = lunarDigits.map((x, idx) => `<option value="${idx}">${x.d} — ${x.star}</option>`).join('');
+  function updateLunar() {
+    const item = lunarDigits[Number(lunarSelect.value)];
+    lunarReadout.innerHTML = `<strong>Dragon-Point:</strong> ${item.pt}<br><strong>Star of Draconis:</strong> ${item.star}<br><strong>Somatic Locus:</strong> ${item.body}`;
+  }
+  lunarSelect.addEventListener('change', updateLunar);
+  updateLunar();
+
+  // Temple Journal (localStorage)
+  const LOG_KEY = 'OSG_Temple_Log_v1';
+  const templeLogArea = document.getElementById('templeLogArea');
+  const logSaveStatus = document.getElementById('logSaveStatus');
+  templeLogArea.value = localStorage.getItem(LOG_KEY) || '';
+
+  templeLogArea.addEventListener('input', () => {
+    localStorage.setItem(LOG_KEY, templeLogArea.value);
+    logSaveStatus.textContent = 'Saved locally · ' + new Date().toLocaleTimeString();
+  });
+
+  document.getElementById('stampTimeBtn').addEventListener('click', () => {
+    const stamp = `\n[${new Date().toLocaleString()}] `;
+    templeLogArea.value += stamp;
+    localStorage.setItem(LOG_KEY, templeLogArea.value);
+    templeLogArea.focus();
+  });
+
+  document.getElementById('logOduBtn').addEventListener('click', () => {
+    templeLogArea.value += `\n[${new Date().toLocaleString()}] IFA ODU CAST: ${lastCastOdu.name} — ${lastCastOdu.desc}\n`;
+    localStorage.setItem(LOG_KEY, templeLogArea.value);
+    logSaveStatus.textContent = 'Odu appended to Temple Log';
+  });
+
+  document.getElementById('astroLogBtn').addEventListener('click', () => {
+    templeLogArea.value += `\n${lastAstroSummary}\n`;
+    localStorage.setItem(LOG_KEY, templeLogArea.value);
+    switchMainTab('tab-tools');
+    templeLogArea.focus();
+    logSaveStatus.textContent = 'Astrological timing appended to Temple Log';
+  });
+
+  document.getElementById('downloadLogBtn').addEventListener('click', () => {
+    const blob = new Blob([templeLogArea.value], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `OSG-Temple-Log-${new Date().toISOString().slice(0,10)}.txt`;
+    a.click();
+  });
+
+  // =========================================================================
+  // 10. UNIFIED CROSS-CORPUS SEARCH MODAL (CMD+K / CTRL+K)
+  // =========================================================================
+  const searchBackdrop = document.getElementById('searchBackdrop');
+  const globalQuery = document.getElementById('globalQuery');
+  const globalHits = document.getElementById('globalHits');
+  let activeScope = 'all';
+
+  function escapeRx(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function hi(txt, q) {
+    if (!q) return txt;
+    return txt.replace(new RegExp(`(${escapeRx(q)})`, 'gi'), '<mark class="hl">$1</mark>');
+  }
+
+  function buildSearchPool() {
+    const pool = [];
+    essexCorpus.forEach(it => {
+      pool.push({
+        scope: 'essex',
+        src: 'Dragon-Book of Essex · ' + it.div,
+        title: it.title,
+        text: it.paragraphs.join(' ') + ' ' + it.callout.replace(/<[^>]+>/g, ' '),
+        go: () => { switchMainTab('tab-essex'); showEssex(it.id); }
+      });
+    });
+    voudonCorpus.forEach(it => {
+      pool.push({
+        scope: 'voudon',
+        src: 'Voudon Gnostic Workbook · ' + it.div,
+        title: it.title,
+        text: it.paragraphs.join(' ') + ' ' + it.callout.replace(/<[^>]+>/g, ' '),
+        go: () => { switchMainTab('tab-voudon'); showVoudon(it.id); }
+      });
+    });
+    document.querySelectorAll('#panel-tables table.data-table tbody tr').forEach(tr => {
+      const cells = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+      pool.push({
+        scope: 'tables',
+        src: 'Operative Tables & Correspondences',
+        title: cells[0] + ' — ' + (cells[1] || ''),
+        text: cells.join(' · '),
+        go: () => { switchMainTab('tab-tables'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+    });
+    loadedBooks.forEach(b => {
+      b.pages.forEach(p => {
+        if (p.text && p.text.trim()) {
+          pool.push({
+            scope: 'imported',
+            src: `Loaded Offline PDF · ${b.name} · Page ${p.page}`,
+            title: `${b.name} — Folio / Page ${p.page}`,
+            text: p.text,
+            go: () => { switchMainTab('tab-loader'); selectLoadedBook(b.id, p.page); }
+          });
+        }
+      });
+    });
+    return pool;
+  }
+
+  function runGlobalSearch() {
+    const q = globalQuery.value.trim();
+    const ql = q.toLowerCase();
+    const pool = buildSearchPool();
+
+    const hits = pool.filter(item => {
+      if (activeScope !== 'all' && item.scope !== activeScope) return false;
+      if (!ql) return item.scope !== 'imported';
+      return item.title.toLowerCase().includes(ql) || item.text.toLowerCase().includes(ql) || item.src.toLowerCase().includes(ql);
+    }).slice(0, 24);
+
+    if (hits.length === 0) {
+      globalHits.innerHTML = `<div style="padding:26px; text-align:center; color:var(--text-tertiary);">No matching entries found for “${q}”.</div>`;
+      return;
+    }
+
+    globalHits.innerHTML = hits.map((h, idx) => {
+      let snip = h.text;
+      if (ql) {
+        const pos = snip.toLowerCase().indexOf(ql);
+        if (pos > 60) snip = '…' + snip.slice(pos - 50);
+      }
+      snip = snip.slice(0, 185) + (snip.length > 185 ? '…' : '');
+      return `
+        <div class="hit-row" data-hit="${idx}">
+          <div class="hit-src">${h.src}</div>
+          <h4>${hi(h.title, q)}</h4>
+          <p>${hi(snip, q)}</p>
+        </div>
+      `;
+    }).join('');
+
+    globalHits.querySelectorAll('.hit-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const h = hits[Number(row.dataset.hit)];
+        searchBackdrop.classList.remove('open');
+        h.go();
+      });
+    });
+  }
+
+  document.getElementById('openSearchBtn').addEventListener('click', () => {
+    searchBackdrop.classList.add('open');
+    runGlobalSearch();
+    setTimeout(() => globalQuery.focus(), 30);
+  });
+  document.getElementById('closeModalBtn').addEventListener('click', () => searchBackdrop.classList.remove('open'));
+  searchBackdrop.addEventListener('click', (e) => {
+    if (e.target === searchBackdrop) searchBackdrop.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchBackdrop.classList.contains('open')) {
+        searchBackdrop.classList.remove('open');
+      } else {
+        searchBackdrop.classList.add('open');
+        runGlobalSearch();
+        setTimeout(() => globalQuery.focus(), 30);
+      }
+    } else if (e.key === 'Escape') {
+      searchBackdrop.classList.remove('open');
+    }
+  });
+
+  globalQuery.addEventListener('input', runGlobalSearch);
+  document.querySelectorAll('#scopeBar .scope-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      activeScope = pill.dataset.scope;
+      document.querySelectorAll('#scopeBar .scope-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      runGlobalSearch();
+    });
+  });
+
+  // =========================================================================
+  // 11. SACRED TIDES CHECKLISTS & RITUAL GEOMETRY VISUALIZER
+  // =========================================================================
+  const sacredTidesData = {
+    hu: {
+      title: 'First Sacred Tide: HU (Votive Rite of Sacrifice)',
+      timing: 'Candlemas / Early Spring · North-East (Whitethorn) · Sealed Dragon-Vessel',
+      steps: [
+        'Cleanse and hallow the Shrine or Blood-Acre via Hallowing the Kingdom of Qayin Azhaka (Basic, Intermediate, or Advanced).',
+        'Verify the sealed Dragon-vessel stands as the central focus upon the altar cloth or animal pelt.',
+        'Consecrate and suffumigate the Arthana (knife/dagger), offering bowl, and libation cup.',
+        'Recite the opening invocation of the First Tide and trace the threshold ward.',
+        'Perform the Votive Rite of Sacrifice and vibrate through the Fourteen Arcana of Hu.',
+        'Consult Hu-Sa (Counsel beyond the Crimson Interstice) and enact Shua (Opening the Mouth of Enchantment).',
+        'Seal the working, record dream-omens in the Temple Log, and extinguish the central flame.'
+      ]
+    },
+    sa: {
+      title: 'Second Sacred Tide: SA (Mystery of the Turnskin)',
+      timing: 'Vernal Equinox Window · East (Rowan) · Atavistic Shape-Shifting',
+      steps: [
+        'Establish the ritual circle trodden deosil from and to the North-East, planting the Rowan bough in the East.',
+        'Prepare animal-hide / pelt seating and resonant rhythmic accompaniment (drum or rattle).',
+        'Invoke the atavistic current of the Turnskin and work through the Fourteen Arcana of Sa.',
+        'Undertake Perceiving the Mountain of Al Qaf Saba to align inner sight with the threshold.',
+        'Assume theriomorphic posture and breath-rhythm without losing sovereign witness awareness.',
+        'Close the gate of the Turnskin, ground physical sensations, and log visionary impressions.'
+      ]
+    },
+    bha: {
+      title: 'Third Sacred Tide: BHA (Rite of the Horns — Red & Black Serpent)',
+      timing: 'May Eve (April 30th) · South-East (Willow) · Polarity Union',
+      steps: [
+        'Set the South-East Willow bough and prepare the Horned Stang and polarity vessels.',
+        'Invoke the dual current of the Red and Black Serpent across the threshold of May Eve.',
+        'Deliver the Sixteen Conjurations of the Bha Retinue with deliberate cadence and gesture.',
+        'Practice Bha-Ia: Dancing Without Motion upon the Capstone of the Mountain of Al Qaf Saba.',
+        'Anchor the equilibrated serpentine force within the body and shrine, then release the circle.'
+      ]
+    },
+    ia: {
+      title: 'Hidden Tide: IA (The Thu’ban Rite & Consecration of Phoenix-Vessel)',
+      timing: 'June 7th · South (Yew) · Grand Stellar Convocation & Fifth/Sixth Degree Unity',
+      steps: [
+        'Unify the Fifth Degree (Pact of Blood and Starlight) and Sixth Degree (Path of the Fourteen Celestial Palaces).',
+        'Bring forth the sealed Dragon-vessel and the un-consecrated servitor-vessel in the South (Yew) domain.',
+        'Recite the complete corpus of the Stellar Transvocation and its fourteen stellar spells.',
+        'Consecrate and name the servitor-vessel as "The Phoenix-vessel" during the Hidden Tide of Ia.',
+        'Begin daily Ra practice (June 7–21), using the Phoenix-vessel as mask/child of the Dragon-vessel.'
+      ]
+    },
+    khu: {
+      title: 'Fourth Sacred Tide: KHU (Mystery of the Seven Stars)',
+      timing: 'Midsummer Solstice (June 21st) · South-West (Hazel) · Midsummer Pyre',
+      steps: [
+        'Mark the South-West Hazel station and kindle the Midsummer working fire.',
+        'Enact the Mystery of the Seven Stars and complete the Ra empowerments.',
+        'Offer the Phoenix-vessel to the Midsummer Pyre according to the prescribed rite.',
+        'Preserve and guard the resulting ashes until the next Dark Moon, when they are interred in the Dragon-vessel.'
+      ]
+    },
+    la: {
+      title: 'Fifth Sacred Tide: LA (Embracing in the Dragon’s Coils — Agapae)',
+      timing: 'Lammas / August 1st · West (Apple) · Love-Feast of the Crooked Path',
+      steps: [
+        'Prepare the West (Apple) station, the Graal/Cup, and festive/sacramental offerings for the Agapae.',
+        'Hold the sealed Dragon-vessel containing the Phoenix ashes as the focus of intent.',
+        'Enact Embracing in the Dragon’s Coils and share the Love-Feast in solemn fellowship or solitary union.',
+        'Carry forward into Ku-La and La-Tannat-al (The Wreath of Seven Laughing Skulls).'
+      ]
+    },
+    tan_hua: {
+      title: 'Sixth & Seventh Tides: TAN (Peacock-Angel) & HUA (Returning Dead)',
+      timing: 'Autumn Equinox (Sep 21) & All Hallows · North-West (Ivy) · Shadow & Ancestors',
+      steps: [
+        'At the Sixth Tide (TAN), invoke Dracotaos as the Peacock-Angel (Lumiel-Azh’ra-il) in the North-West (Ivy).',
+        'Practice Tan-Azh-Hua: Transference of Consciousness to the Body of the Shadow.',
+        'At the Seventh Tide (HUA), prepare the ancestral offering table, Bone-Garlands of Azh’run, and incense.',
+        'Perform the Ancestral Rite of the Returning Dead for the Mighty Dead and individual departed.',
+        'Transition into the Ordeal of Preparation and the Dark-to-Dark lunation of Ka prior to Midwinter.'
+      ]
+    }
+  };
+
+  const CHECK_KEY = 'OSG_Tide_Checklist_v1';
+  let checkedMap = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+  let currentTideKey = 'hu';
+
+  function renderTideChecklist(tideKey) {
+    currentTideKey = tideKey;
+    const data = sacredTidesData[tideKey];
+    document.querySelectorAll('#tideSelectorRow .tide-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tide === tideKey);
+    });
+    document.getElementById('tideChecklistHeader').innerHTML = `
+      <div style="font-size:16px; font-weight:700; color:var(--text-primary);">${data.title}</div>
+      <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--gold); margin-top:3px;">${data.timing}</div>
+    `;
+    const listEl = document.getElementById('tideChecklistItems');
+    listEl.innerHTML = data.steps.map((step, idx) => {
+      const id = `${tideKey}_${idx}`;
+      const done = Boolean(checkedMap[id]);
+      return `
+        <label class="checklist-item ${done ? 'done' : ''}" data-chk-id="${id}">
+          <input type="checkbox" ${done ? 'checked' : ''}>
+          <span style="font-size:13.5px; color:var(--text-secondary);"><strong>${idx + 1}.</strong> ${step}</span>
+        </label>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.checklist-item').forEach(lbl => {
+      const cb = lbl.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', () => {
+        checkedMap[lbl.dataset.chkId] = cb.checked;
+        lbl.classList.toggle('done', cb.checked);
+        localStorage.setItem(CHECK_KEY, JSON.stringify(checkedMap));
+      });
+    });
+  }
+
+  document.querySelectorAll('#tideSelectorRow .tide-pill').forEach(btn => {
+    btn.addEventListener('click', () => renderTideChecklist(btn.dataset.tide));
+  });
+  document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+    const data = sacredTidesData[currentTideKey];
+    data.steps.forEach((_, idx) => { delete checkedMap[`${currentTideKey}_${idx}`]; });
+    localStorage.setItem(CHECK_KEY, JSON.stringify(checkedMap));
+    renderTideChecklist(currentTideKey);
+  });
+  renderTideChecklist('hu');
+
+  // Interactive SVG Geometry Visualizer
+  const geomSvg = document.getElementById('ritualGeomSvg');
+  const geomReadout = document.getElementById('geomNodeReadout');
+  let currentGeomMode = 'boughs';
+
+  const boughNodes = [
+    { angle: -90, label: 'N · Blackthorn', info: 'Zeroth / Eighth Tide (Midwinter Dec 21) · Rite of the Black Sun & Vessel Sacrifice.' },
+    { angle: -45, label: 'NE · Whitethorn', info: 'First Tide: HU · Circle trodden deosil beginning & ending at North-East.' },
+    { angle: 0, label: 'E · Rowan', info: 'Second Tide: SA · Mystery of the Turnskin & Fourteen Arcana of Sa.' },
+    { angle: 45, label: 'SE · Willow', info: 'Third Tide: BHA (Apr 30) · Rite of the Horns & Sixteen Conjurations.' },
+    { angle: 90, label: 'S · Yew', info: 'Hidden Tide: IA (Jun 7) · Thu’ban Rite & Consecration of the Phoenix-Vessel.' },
+    { angle: 135, label: 'SW · Hazel', info: 'Fourth Tide: KHU (Jun 21) · Mystery of the Seven Stars & Midsummer Pyre.' },
+    { angle: 180, label: 'W · Apple', info: 'Fifth Tide: LA (Aug 1) · Embracing in the Dragon’s Coils (Agapae / Love-Feast).' },
+    { angle: 225, label: 'NW · Ivy', info: 'Sixth & Seventh Tides: TAN (Peacock-Angel) & HUA (Returning Dead).' }
+  ];
+
+  function renderGeometry(mode) {
+    currentGeomMode = mode;
+    document.querySelectorAll('#geomModeRow .tide-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.geom === mode);
+    });
+
+    if (mode === 'boughs') {
+      const cx = 180, cy = 180, r = 122;
+      let svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="72" fill="none" stroke="var(--crimson)" stroke-width="1" opacity="0.65"/>`;
+      svg += `<line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="var(--border-strong)" stroke-width="1"/>`;
+      svg += `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="var(--border-strong)" stroke-width="1"/>`;
+      svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--gold)" font-size="11" font-family="monospace">ALTAR / FIRE</text>`;
+
+      boughNodes.forEach((n, idx) => {
+        const rad = n.angle * Math.PI / 180;
+        const x = cx + r * Math.cos(rad);
+        const y = cy + r * Math.sin(rad);
+        const lx = cx + (r + 24) * Math.cos(rad);
+        const ly = cy + (r + 24) * Math.sin(rad);
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="var(--crimson)" stroke="var(--gold)" stroke-width="1.5" style="cursor:pointer;" data-gidx="${idx}"/>`;
+        svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-family="sans-serif">${n.label.split(' · ')[0]}</text>`;
+      });
+      geomSvg.innerHTML = svg;
+      geomSvg.querySelectorAll('[data-gidx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const n = boughNodes[Number(el.dataset.gidx)];
+          geomReadout.innerHTML = `<strong style="color:var(--crimson);">${n.label}:</strong> ${n.info}`;
+        });
+      });
+    } else if (mode === 'ouroboros') {
+      const pts = [
+        { x: 180, y: 58, t: 'North · Plot of Never-Setting Stars', d: 'Circumpolar pole-star axis (Al Thu’ban) & upper extremity of the Triple Axis.' },
+        { x: 180, y: 180, t: 'Centre · Upright Pillar / Axis Mundi of Kahu', d: 'Perpendicular bridge uniting Heights, Centre & Depths; Master’s stang threshold.' },
+        { x: 180, y: 302, t: 'South · Blood-Acre & Double-Ouroboros', d: 'Terrestrial domain of sacrifice, servitor vessels & chthonic renewal.' },
+        { x: 75, y: 180, t: 'West Coil · Lunar / Shadow Arc', d: 'Receptive polarity, dark lunar nodes & La / Tan-Azh-Hua currents.' },
+        { x: 285, y: 180, t: 'East Coil · Solar / Dawn Arc', d: 'Active projective polarity, Sa turnskin & solar-stellar transvocation.' }
+      ];
+      let svg = `
+        <circle cx="180" cy="118" r="64" fill="none" stroke="var(--azure)" stroke-width="1.6"/>
+        <circle cx="180" cy="242" r="64" fill="none" stroke="var(--crimson)" stroke-width="1.6"/>
+        <line x1="180" y1="42" x2="180" y2="318" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <line x1="65" y1="180" x2="295" y2="180" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+      `;
+      pts.forEach((p, i) => {
+        svg += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="var(--gold)" stroke="var(--bg-primary)" stroke-width="2" style="cursor:pointer;" data-oidx="${i}"/>`;
+      });
+      geomSvg.innerHTML = svg;
+      geomSvg.querySelectorAll('[data-oidx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const p = pts[Number(el.dataset.oidx)];
+          geomReadout.innerHTML = `<strong style="color:var(--gold);">${p.t}:</strong> ${p.d}`;
+        });
+      });
+    } else {
+      const vNodes = [
+        { x: 180, y: 180, t: 'Central Point-Chaud · Legbha / Crossroads Gate', d: 'Primary hyper-dimensional aperture linking temple geometry to astral sanctuary.' },
+        { x: 180, y: 65, t: 'North Pole · White City / Solar Zenith', d: 'Orunmila & solar-gnostic illumination (Eji Ogbe / Ojas-IFA).' },
+        { x: 180, y: 295, t: 'South Pole · Grimoire Ghuedhe / Baron Samedi', d: 'Chthonic transmutation, Scorpio-Saturn current & Zom-OVIZ.' },
+        { x: 65, y: 180, t: 'West Pole · La Couleuvre Noire / Damballah', d: 'Serpentine vital current & Ojas-ray projection.' },
+        { x: 295, y: 180, t: 'East Pole · 336 Logoi & Zothyrian Lattice', d: 'Pneumatological hierarchies & non-Euclidean Z-Topology.' }
+      ];
+      let svg = `
+        <circle cx="180" cy="180" r="115" fill="none" stroke="var(--azure)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <line x1="180" y1="50" x2="180" y2="310" stroke="var(--azure)" stroke-width="1.8"/>
+        <line x1="50" y1="180" x2="310" y2="180" stroke="var(--gold)" stroke-width="1.8"/>
+        <circle cx="180" cy="180" r="24" fill="none" stroke="var(--crimson)" stroke-width="1.4"/>
+      `;
+      vNodes.forEach((n, i) => {
+        svg += `<circle cx="${n.x}" cy="${n.y}" r="8.5" fill="var(--azure)" stroke="var(--gold)" stroke-width="1.5" style="cursor:pointer;" data-vidx="${i}"/>`;
+      });
+      geomSvg.innerHTML = svg;
+      geomSvg.querySelectorAll('[data-vidx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const n = vNodes[Number(el.dataset.vidx)];
+          geomReadout.innerHTML = `<strong style="color:var(--azure);">${n.t}:</strong> ${n.d}`;
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('#geomModeRow .tide-pill').forEach(btn => {
+    btn.addEventListener('click', () => renderGeometry(btn.dataset.geom));
+  });
+  renderGeometry('boughs');
+
+  // =========================================================================
+  // 12. CHAPTER PREV/NEXT, ZEN FOCUS, ASTROLABE DIAL, TABLE FILTER & I-CHING
+  // =========================================================================
+  let currentEssexId = essexCorpus[0].id;
+  let currentVoudonId = voudonCorpus[0].id;
+
+  const origShowEssex = showEssex;
+  showEssex = function(id) {
+    currentEssexId = id;
+    origShowEssex(id);
+  };
+  const origShowVoudon = showVoudon;
+  showVoudon = function(id) {
+    currentVoudonId = id;
+    origShowVoudon(id);
+  };
+
+  document.getElementById('esPrevChapBtn').addEventListener('click', () => {
+    const idx = essexCorpus.findIndex(x => x.id === currentEssexId);
+    const prev = essexCorpus[(idx - 1 + essexCorpus.length) % essexCorpus.length];
+    showEssex(prev.id);
+    document.getElementById('essexArticle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('esNextChapBtn').addEventListener('click', () => {
+    const idx = essexCorpus.findIndex(x => x.id === currentEssexId);
+    const next = essexCorpus[(idx + 1) % essexCorpus.length];
+    showEssex(next.id);
+    document.getElementById('essexArticle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('esZenBtn').addEventListener('click', (e) => {
+    const grid = document.querySelector('#panel-essex .reader-grid');
+    const zen = grid.classList.toggle('zen-focus');
+    e.target.textContent = zen ? 'Show Index Sidebar' : 'Focus Reading Mode';
+  });
+
+  document.getElementById('voPrevChapBtn').addEventListener('click', () => {
+    const idx = voudonCorpus.findIndex(x => x.id === currentVoudonId);
+    const prev = voudonCorpus[(idx - 1 + voudonCorpus.length) % voudonCorpus.length];
+    showVoudon(prev.id);
+    document.getElementById('voudonArticle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('voNextChapBtn').addEventListener('click', () => {
+    const idx = voudonCorpus.findIndex(x => x.id === currentVoudonId);
+    const next = voudonCorpus[(idx + 1) % voudonCorpus.length];
+    showVoudon(next.id);
+    document.getElementById('voudonArticle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('voZenBtn').addEventListener('click', (e) => {
+    const grid = document.querySelector('#panel-voudon .reader-grid');
+    const zen = grid.classList.toggle('zen-focus');
+    e.target.textContent = zen ? 'Show Index Sidebar' : 'Focus Reading Mode';
+  });
+
+  // Render live SVG Astrolabe Dial whenever updateAstroTiming runs
+  function renderAstrolabeDial() {
+    const svg = document.getElementById('astrolabeDialSvg');
+    if (!svg) return;
+    const dt = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const lunar = getLunarMetrics(dt);
+    const sun = getSunSign(dt);
+    const phaseFrac = parseFloat(lunar.age) / 29.53058867;
+    const sunRad = (sun.lon - 90) * Math.PI / 180;
+    const moonLon = (sun.lon + phaseFrac * 360) % 360;
+    const moonRad = (moonLon - 90) * Math.PI / 180;
+
+    const cx = 100, cy = 100, rOuter = 86, rMid = 62, rInner = 34;
+    const sx = cx + rOuter * Math.cos(sunRad);
+    const sy = cy + rOuter * Math.sin(sunRad);
+    const mx = cx + rMid * Math.cos(moonRad);
+    const my = cy + rMid * Math.sin(moonRad);
+
+    let ticks = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 30 - 90) * Math.PI / 180;
+      const x1 = cx + (rOuter - 6) * Math.cos(a);
+      const y1 = cy + (rOuter - 6) * Math.sin(a);
+      const x2 = cx + rOuter * Math.cos(a);
+      const y2 = cy + rOuter * Math.sin(a);
+      ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--gold)" stroke-width="1.2" opacity="0.65"/>`;
+    }
+
+    svg.innerHTML = `
+      <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="var(--gold)" stroke-width="1.4" opacity="0.75"/>
+      <circle cx="${cx}" cy="${cy}" r="${rMid}" fill="none" stroke="var(--azure)" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+      <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="var(--crimson)" stroke-width="1.1" opacity="0.7"/>
+      ${ticks}
+      <line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="var(--gold)" stroke-width="1.2" opacity="0.7"/>
+      <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--azure)" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="var(--gold)" stroke="var(--bg-primary)" stroke-width="1.5"/>
+      <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6" fill="var(--azure)" stroke="var(--bg-primary)" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="var(--crimson)"/>
+      <text x="${cx}" y="${cy + 21}" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5" font-family="monospace">D${lunar.digit} · ${sun.sign.slice(0,3).toUpperCase()}</text>
+    `;
+
+    const hl = document.getElementById('astrolabeHeadline');
+    if (hl) {
+      hl.textContent = `Sun in ${sun.sign} (${sun.deg}°) · Lunar Digit ${lunar.digit} (${lunar.dragon.star})`;
+    }
+  }
+
+  const origUpdateAstro = updateAstroTiming;
+  updateAstroTiming = function() {
+    origUpdateAstro();
+    renderAstrolabeDial();
+  };
+  renderAstrolabeDial();
+
+  function setAstroDateObj(d) {
+    const tzOff = d.getTimezoneOffset() * 60000;
+    astroDateInput.value = new Date(d - tzOff).toISOString().slice(0, 16);
+    updateAstroTiming();
+  }
+
+  document.getElementById('jumpDarkMoonBtn').addEventListener('click', () => {
+    const cur = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const age = parseFloat(getLunarMetrics(cur).age);
+    const daysToDark = 29.53058867 - age;
+    setAstroDateObj(new Date(cur.getTime() + daysToDark * 86400000));
+  });
+  document.getElementById('jumpFullMoonBtn').addEventListener('click', () => {
+    const cur = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const age = parseFloat(getLunarMetrics(cur).age);
+    let daysToFull = 14.765 - age;
+    if (daysToFull <= 0.5) daysToFull += 29.53058867;
+    setAstroDateObj(new Date(cur.getTime() + daysToFull * 86400000));
+  });
+  document.getElementById('jumpSolsticeBtn').addEventListener('click', () => {
+    const cur = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const yr = (cur.getMonth() === 11 && cur.getDate() > 21) ? cur.getFullYear() + 1 : cur.getFullYear();
+    setAstroDateObj(new Date(yr, 11, 21, 21, 0));
+  });
+  document.getElementById('jumpThubanBtn').addEventListener('click', () => {
+    const cur = astroDateInput.value ? new Date(astroDateInput.value) : new Date();
+    const yr = (cur.getMonth() > 5 || (cur.getMonth() === 5 && cur.getDate() > 7)) ? cur.getFullYear() + 1 : cur.getFullYear();
+    setAstroDateObj(new Date(yr, 5, 7, 22, 0));
+  });
+
+  // Live Correspondence Tables Filter
+  const tablesFilterInput = document.getElementById('tablesFilterInput');
+  if (tablesFilterInput) {
+    tablesFilterInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#panel-tables table.data-table tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  }
+
+  // I-Ching 64-Hexagram & Zothyrian Mandala Caster
+  const hexArchetypes = [
+    { num: 1, name: 'Ch’ien · The Creative', lines: [1,1,1,1,1,1], desc: 'Pure Solar-Aeonic Will · White City of the Central Sun.' },
+    { num: 2, name: 'K’un · The Receptive', lines: [0,0,0,0,0,0], desc: 'Primordial Meon & Earth-Matrix · Creative Non-Being.' },
+    { num: 11, name: 'T’ai · Peace & Heaven-Earth Union', lines: [1,1,1,0,0,0], desc: 'Harmonic Equilibrium between Zothyrian Heights and Depths.' },
+    { num: 12, name: 'P’i · Stagnation / Threshold Seal', lines: [0,0,0,1,1,1], desc: 'Suspension of outer flux; interior Hermetic consolidation.' },
+    { num: 24, name: 'Fu · Return (The Turning Point)', lines: [1,0,0,0,0,0], desc: 'Midwinter Solstice spark returning within the dark womb.' },
+    { num: 29, name: 'K’an · The Abysmal Water', lines: [0,1,0,0,1,0], desc: 'Deep astral currents, Lasiren & chthonic initiation.' },
+    { num: 30, name: 'Li · The Clinging Flame', lines: [1,0,1,1,0,1], desc: 'Ojas-Ray illumination, Agni & lucidity of the Third Eye.' },
+    { num: 49, name: 'Ko · Revolution / Molting', lines: [1,0,1,1,1,0], desc: 'Turnskin transmutation & shedding of obsolete shells.' },
+    { num: 51, name: 'Chen · The Arousing Thunder', lines: [1,0,0,1,0,0], desc: 'Sudden Point-Chaud ignition & Legbha crossroads shock.' },
+    { num: 63, name: 'Chi Chi · After Completion', lines: [1,0,1,0,1,0], desc: 'Equilibrated circuitry across all six subtle stations.' },
+    { num: 64, name: 'Wei Chi · Before Completion', lines: [0,1,0,1,0,1], desc: 'Perpetual crossing of the threshold · Turning of the Empty Hourglass.' }
+  ];
+
+  let lastCastHex = { num: 1, octant: 1, name: 'Ch’ien · The Creative', desc: 'Pure Solar-Aeonic Will · White City of the Central Sun.' };
+
+  function renderHexLines(lines) {
+    const box = document.getElementById('hexLinesBox');
+    if (!box) return;
+    box.innerHTML = [...lines].reverse().map(bit =>
+      bit === 1
+        ? '<div class="hex-yang"></div>'
+        : '<div class="hex-yin"><span></span><span></span></div>'
+    ).join('');
+  }
+  renderHexLines([1,1,1,1,1,1]);
+
+  document.getElementById('castHexBtn').addEventListener('click', () => {
+    const lines = Array.from({ length: 6 }, () => Math.random() < 0.5 ? 1 : 0);
+    const num = lines.reduce((acc, b, i) => acc + (b << i), 0) + 1;
+    const octant = ((num - 1) % 8) + 1;
+    const found = hexArchetypes.find(h => h.num === num);
+    const name = found ? found.name : `Hexagram #${num} · Zothyrian Configuration`;
+    const desc = found ? found.desc : `Binary Lattice [${lines.join('')}] mapped to Mandala Sector ${octant}/8 in the I-Ching Diary.`;
+
+    lastCastHex = { num, octant, name, desc };
+    const stage = document.getElementById('ichingStage');
+    stage.classList.remove('flipping');
+    void stage.offsetWidth;
+    stage.classList.add('flipping');
+
+    renderHexLines(lines);
+    document.getElementById('hexMetaTag').textContent = `Hexagram #${num} · Octant ${octant}/8`;
+    document.getElementById('hexTitle').textContent = name;
+    document.getElementById('hexDesc').textContent = desc;
+  });
+
+  document.getElementById('logHexBtn').addEventListener('click', () => {
+    templeLogArea.value += `
+[${new Date().toLocaleString()}] I-CHING CAST: ${lastCastHex.name} (Hex #${lastCastHex.num}, Mandala Octant ${lastCastHex.octant}/8) — ${lastCastHex.desc}
+`;
+    localStorage.setItem(LOG_KEY, templeLogArea.value);
+    logSaveStatus.textContent = 'I-Ching Hexagram appended to Temple Log';
+  });
+
+  // =========================================================================
+  // 13. WEB AUDIO API 136.1 HZ / 272.2 HZ HARMONIC TEMPLE RESONATOR
+  // =========================================================================
+  let audioCtx = null;
+  let droneNodes = null;
+  const templeDroneBtn = document.getElementById('templeDroneBtn');
+
+  templeDroneBtn.addEventListener('click', () => {
+    if (!droneNodes) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.5);
+      master.connect(audioCtx.destination);
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.value = 136.1; // Cosmic Earth-Year / Om Fundamental
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.value = 204.15; // Perfect Fifth Harmonic (3:2)
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(master);
+      osc1.start();
+      osc2.start();
+
+      droneNodes = { osc1, osc2, master };
+      templeDroneBtn.textContent = 'Harmonic Tone: 136.1 Hz';
+      templeDroneBtn.classList.add('gold');
+    } else {
+      const { osc1, osc2, master } = droneNodes;
+      master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+      setTimeout(() => {
+        try { osc1.stop(); osc2.stop(); } catch (e) {}
+      }, 650);
+      droneNodes = null;
+      templeDroneBtn.textContent = 'Harmonic Tone: Off';
+      templeDroneBtn.classList.remove('gold');
+    }
+  });
+
+  // =========================================================================
+  // 14. 15 DEGREES OF THE CROOKED PATH TRACKER (CH. 33)
+  // =========================================================================
+  const fifteenDegrees = [
+    { deg: '1°', name: 'The Preparation of the Corpse', focus: 'Foundation · Mental study, physical stamina/postural equipoise & prayerful spirit discipline.' },
+    { deg: '2°', name: 'The Sacred Marriage (Ka)', focus: 'Foundation · Hieros-Gamos union & consecration of the Marriage-Vessel.' },
+    { deg: '3°', name: 'The Consummation', focus: 'Foundation · Integration of solar-lunar polarities within the Graal of the High Sabbat.' },
+    { deg: '4°', name: 'The Birth of the Dragon-Vessel', focus: 'Foundation · Quickening of the Sovereign Vehicula in the Midwinter Fire.' },
+    { deg: '5°', name: 'The Pact of Blood and Starlight', focus: 'Foundation · Oath-bound alignment with the circumpolar stars of Draco.' },
+    { deg: '6°', name: 'The Path of the Fourteen Celestial Palaces', focus: 'Foundation · Complete lunation circuit through the Count of Two Serpents.' },
+    { deg: '7°', name: 'The Sabbat of the Lightless Moon', focus: 'Foundation · Dark Moon assumption of Azhdeha & Draconian Oracle mastery.' },
+    { deg: '8°', name: 'The Mystery of Hu (First Tide)', focus: 'Higher Tide · Votive Rite of Sacrifice, Fourteen Arcana of Hu & Shua.' },
+    { deg: '9°', name: 'The Mystery of the Turnskin (Sa)', focus: 'Higher Tide · Atavistic theriomorphic assumption & Perceiving Al Qaf Saba.' },
+    { deg: '10°', name: 'The Mystery of the Red & Black Serpent (Bha)', focus: 'Higher Tide · Rite of the Horns, Sixteen Conjurations & Dancing Without Motion.' },
+    { deg: '11°', name: 'The Mystery of the Phoenix & Seven Stars (Ia / Khu)', focus: 'Higher Tide · Thu’ban Rite (Jun 7) & Midsummer Pyre transmutation.' },
+    { deg: '12°', name: 'Embracing in the Dragon’s Coils (La)', focus: 'Higher Tide · Agapae Love-Feast & Wreath of Seven Laughing Skulls.' },
+    { deg: '13°', name: 'The Mystery of the Five Watchers (Tan)', focus: 'Higher Tide · Peacock-Angel invocation & Shadow-Body transference (Tan-Azh-Hua).' },
+    { deg: '14°', name: 'The Mystery of the Returning Dead (Hua)', focus: 'Higher Tide · Ancestral Rite of the Mighty Dead & Bone-Garlands of Azh’run.' },
+    { deg: '0°', name: 'The Point of Perfect Mastery (Azhra’kala)', focus: 'Apex · Perpetual Turning of the Empty Hourglass & Kingdom of Qayin Azhaka.' }
+  ];
+
+  const DEG_KEY = 'OSG_15_Degrees_v1';
+  let degreeState = JSON.parse(localStorage.getItem(DEG_KEY) || '{}');
+
+  function renderDegreesGrid() {
+    const grid = document.getElementById('degreesGrid');
+    if (!grid) return;
+    let totalDone = 0;
+
+    grid.innerHTML = fifteenDegrees.map((d, idx) => {
+      const o = Boolean(degreeState[`${idx}_outer`]);
+      const i = Boolean(degreeState[`${idx}_inner`]);
+      const s = Boolean(degreeState[`${idx}_secret`]);
+      if (o) totalDone++;
+      if (i) totalDone++;
+      if (s) totalDone++;
+      const allThree = o && i && s;
+      return `
+        <div class="degree-card ${allThree ? 'attained-full' : ''}">
+          <div class="degree-header">
+            <span class="degree-num">${d.deg}</span>
+            <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-tertiary);">${allThree ? 'ATTAINED ★' : `${[o,i,s].filter(Boolean).length}/3 Tiers`}</span>
+          </div>
+          <div style="font-size:15px; font-weight:700; color:var(--text-primary);">${d.name}</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); flex:1;">${d.focus}</div>
+          <div class="tier-pills">
+            <button type="button" class="tier-btn ${o ? 'done' : ''}" data-deg-toggle="${idx}_outer">${o ? '✓ ' : ''}Outer</button>
+            <button type="button" class="tier-btn ${i ? 'done' : ''}" data-deg-toggle="${idx}_inner">${i ? '✓ ' : ''}Inner</button>
+            <button type="button" class="tier-btn ${s ? 'done' : ''}" data-deg-toggle="${idx}_secret">${s ? '✓ ' : ''}Secret</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const pct = Math.round((totalDone / 45) * 100);
+    document.getElementById('degreeProgressText').textContent = `${totalDone} / 45 Attainments (${pct}%)`;
+    document.getElementById('degreeProgressFill').style.width = `${pct}%`;
+
+    grid.querySelectorAll('[data-deg-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.degToggle;
+        degreeState[k] = !degreeState[k];
+        localStorage.setItem(DEG_KEY, JSON.stringify(degreeState));
+        renderDegreesGrid();
+      });
+    });
+  }
+  renderDegreesGrid();
+
+  // =========================================================================
+  // 15. CUSTOM TALISMAN & SIGIL-WHEEL VECTOR COMPOSER (SVG + PNG EXPORT)
+  // =========================================================================
+  const sigilPalettes = {
+    gold_crimson: { bg: '#0b0b0f', primary: '#d4af37', secondary: '#e05252', accent: '#f4e3a1' },
+    astral_azure: { bg: '#080c14', primary: '#4da3ff', secondary: '#d4af37', accent: '#bae0ff' },
+    emerald_copper: { bg: '#09110e', primary: '#34d399', secondary: '#d97742', accent: '#a7f3d0' }
+  };
+
+  function renderCustomSigil() {
+    const svg = document.getElementById('customSigilSvg');
+    if (!svg) return;
+    const showBoughs = document.getElementById('sigLayerBoughs').checked;
+    const showOuro = document.getElementById('sigLayerOuroboros').checked;
+    const showDraco = document.getElementById('sigLayerDraco').checked;
+    const showVeve = document.getElementById('sigLayerVeve').checked;
+    const text = (document.getElementById('sigInscriptionInput').value || 'AZHDEHA · OSIRIS-LEGBHA').toUpperCase();
+    const pal = sigilPalettes[document.getElementById('sigPaletteSelect').value] || sigilPalettes.gold_crimson;
+
+    const cx = 250, cy = 250;
+    let markup = `
+      <defs>
+        <radialGradient id="sigGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.22"/>
+          <stop offset="70%" stop-color="${pal.secondary}" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="${pal.bg}" stop-opacity="1"/>
+        </radialGradient>
+        <path id="sigTextCircle" d="M 250,250 m -208,0 a 208,208 0 1,1 416,0 a 208,208 0 1,1 -416,0"/>
+      </defs>
+      <rect width="500" height="500" rx="24" fill="${pal.bg}"/>
+      <circle cx="${cx}" cy="${cy}" r="236" fill="url(#sigGlow)" stroke="${pal.primary}" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cy}" r="192" fill="none" stroke="${pal.primary}" stroke-width="1" stroke-dasharray="3 3"/>
+      <text fill="${pal.accent}" font-family="Georgia, serif" font-size="13.5" letter-spacing="4.2" font-weight="bold">
+        <textPath href="#sigTextCircle" startOffset="2%">${text} ✦ ${text}</textPath>
+      </text>
+    `;
+
+    if (showBoughs) {
+      for (let i = 0; i < 8; i++) {
+        const a = (i * 45 - 90) * Math.PI / 180;
+        const x1 = cx + 90 * Math.cos(a);
+        const y1 = cy + 90 * Math.sin(a);
+        const x2 = cx + 188 * Math.cos(a);
+        const y2 = cy + 188 * Math.sin(a);
+        markup += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.primary}" stroke-width="1.3"/>`;
+        markup += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.5" fill="${pal.secondary}" stroke="${pal.primary}" stroke-width="1.2"/>`;
+      }
+    }
+
+    if (showOuro) {
+      markup += `
+        <circle cx="${cx}" cy="${cy - 48}" r="76" fill="none" stroke="${pal.secondary}" stroke-width="1.6"/>
+        <circle cx="${cx}" cy="${cy + 48}" r="76" fill="none" stroke="${pal.primary}" stroke-width="1.6"/>
+        <line x1="${cx}" y1="${cy - 155}" x2="${cx}" y2="${cy + 155}" stroke="${pal.accent}" stroke-width="1.4" stroke-dasharray="5 3"/>
+      `;
+    }
+
+    if (showDraco) {
+      // 14-point Draconis spiral / constellation weave
+      const pts = [];
+      for (let k = 0; k < 14; k++) {
+        const ang = (k * (360 / 14) - 90) * Math.PI / 180;
+        const rad = 112 + (k % 2 === 0 ? 18 : -14);
+        pts.push([cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)]);
+      }
+      const poly = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      markup += `<polygon points="${poly}" fill="none" stroke="${pal.accent}" stroke-width="0.9" opacity="0.7"/>`;
+      pts.forEach(p => {
+        markup += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="${pal.accent}"/>`;
+      });
+    }
+
+    if (showVeve) {
+      markup += `
+        <line x1="${cx - 125}" y1="${cy}" x2="${cx + 125}" y2="${cy}" stroke="${pal.secondary}" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy - 125}" x2="${cx}" y2="${cy + 125}" stroke="${pal.secondary}" stroke-width="2"/>
+        <polygon points="${cx},${cy - 46} ${cx + 46},${cy} ${cx},${cy + 46} ${cx - 46},${cy}" fill="none" stroke="${pal.primary}" stroke-width="1.8"/>
+        <circle cx="${cx}" cy="${cy}" r="14" fill="${pal.bg}" stroke="${pal.primary}" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="5" fill="${pal.secondary}"/>
+      `;
+    }
+
+    svg.innerHTML = markup;
+  }
+
+  ['sigLayerBoughs', 'sigLayerOuroboros', 'sigLayerDraco', 'sigLayerVeve', 'sigInscriptionInput', 'sigPaletteSelect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(el.type === 'text' ? 'input' : 'change', renderCustomSigil);
+  });
+  renderCustomSigil();
+
+  document.getElementById('exportSigilSvgBtn').addEventListener('click', () => {
+    const svg = document.getElementById('customSigilSvg');
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `OSG-Talisman-Sigil-${new Date().toISOString().slice(0,10)}.svg`;
+    a.click();
+  });
+
+  document.getElementById('exportSigilPngBtn').addEventListener('click', () => {
+    const svg = document.getElementById('customSigilSvg');
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const img = new Image();
+    const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 1200;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, 1200, 1200);
+      URL.revokeObjectURL(url);
+      c.toBlob((pngBlob) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(pngBlob);
+        a.download = `OSG-Altar-Plate-${new Date().toISOString().slice(0,10)}.png`;
+        a.click();
+      }, 'image/png');
+    };
+    img.src = url;
+  });
+
+  // =========================================================================
+  // 16. FULL WORKSPACE JSON BACKUP & RESTORE
+  // =========================================================================
+  document.getElementById('exportBackupBtn').addEventListener('click', () => {
+    const bundle = {
+      app: 'OSG_Operative_Sorcerous_Grimoire',
+      exportedAt: new Date().toISOString(),
+      templeLog: templeLogArea.value,
+      tideChecklists: checkedMap,
+      fifteenDegrees: degreeState,
+      sigilConfig: {
+        boughs: document.getElementById('sigLayerBoughs').checked,
+        ouroboros: document.getElementById('sigLayerOuroboros').checked,
+        draco: document.getElementById('sigLayerDraco').checked,
+        veve: document.getElementById('sigLayerVeve').checked,
+        inscription: document.getElementById('sigInscriptionInput').value,
+        palette: document.getElementById('sigPaletteSelect').value
+      }
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `OSG-Full-Workspace-Backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    logSaveStatus.textContent = 'Full workspace JSON backup exported';
+  });
+
+  const importBackupInput = document.getElementById('importBackupInput');
+  document.getElementById('importBackupBtn').addEventListener('click', () => importBackupInput.click());
+  importBackupInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (typeof data.templeLog === 'string') {
+        templeLogArea.value = data.templeLog;
+        localStorage.setItem(LOG_KEY, data.templeLog);
+      }
+      if (data.tideChecklists && typeof data.tideChecklists === 'object') {
+        checkedMap = data.tideChecklists;
+        localStorage.setItem(CHECK_KEY, JSON.stringify(checkedMap));
+        renderTideChecklist(currentTideKey);
+      }
+      if (data.fifteenDegrees && typeof data.fifteenDegrees === 'object') {
+        degreeState = data.fifteenDegrees;
+        localStorage.setItem(DEG_KEY, JSON.stringify(degreeState));
+        renderDegreesGrid();
+      }
+      if (data.sigilConfig) {
+        document.getElementById('sigLayerBoughs').checked = Boolean(data.sigilConfig.boughs);
+        document.getElementById('sigLayerOuroboros').checked = Boolean(data.sigilConfig.ouroboros);
+        document.getElementById('sigLayerDraco').checked = Boolean(data.sigilConfig.draco);
+        document.getElementById('sigLayerVeve').checked = Boolean(data.sigilConfig.veve);
+        if (data.sigilConfig.inscription) document.getElementById('sigInscriptionInput').value = data.sigilConfig.inscription;
+        if (data.sigilConfig.palette) document.getElementById('sigPaletteSelect').value = data.sigilConfig.palette;
+        renderCustomSigil();
+      }
+      logSaveStatus.textContent = 'Workspace backup restored successfully';
+    } catch (err) {
+      logSaveStatus.textContent = 'Invalid backup JSON file';
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
