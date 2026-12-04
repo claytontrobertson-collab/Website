@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER-BOARD · Hyper-Tactile HTML5 Spirit-Board &amp; Psychograph</title>
+<style>
+  :root {
+    --void: #060608;
+    --obsidian: #0d0d12;
+    --ebony: #15151e;
+    --glass: rgba(16, 16, 24, 0.78);
+    --gold: #d9b44a;
+    --gold-bright: #f7dc79;
+    --gold-dim: rgba(217, 180, 74, 0.22);
+    --crimson: #e04856;
+    --crimson-glow: rgba(224, 72, 86, 0.35);
+    --cyan: #48d1cc;
+    --cyan-glow: rgba(72, 209, 204, 0.28);
+    --ivory: #f4efe6;
+    --ash: #9a96a6;
+    --border: rgba(217, 180, 74, 0.24);
+    --font-display: "Cinzel", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  [data-palette="ivory"] {
+    --void: #ece4d5;
+    --obsidian: #f7f2e7;
+    --ebony: #e4dac6;
+    --glass: rgba(247, 242, 231, 0.86);
+    --gold: #8c5e14;
+    --gold-bright: #b87b14;
+    --gold-dim: rgba(140, 94, 20, 0.16);
+    --crimson: #9e1c28;
+    --crimson-glow: rgba(158, 28, 40, 0.25);
+    --cyan: #0f766e;
+    --cyan-glow: rgba(15, 118, 110, 0.22);
+    --ivory: #1b1712;
+    --ash: #5c5346;
+    --border: rgba(140, 94, 20, 0.28);
+  }
+
+  [data-palette="astral"] {
+    --void: #040711;
+    --obsidian: #091022;
+    --ebony: #101b38;
+    --glass: rgba(9, 16, 34, 0.82);
+    --gold: #64b5f6;
+    --gold-bright: #bbdefb;
+    --gold-dim: rgba(100, 181, 246, 0.22);
+    --crimson: #f472b6;
+    --crimson-glow: rgba(244, 114, 182, 0.32);
+    --cyan: #34d399;
+    --cyan-glow: rgba(52, 211, 153, 0.28);
+    --ivory: #eef6ff;
+    --ash: #8ea4c8;
+    --border: rgba(100, 181, 246, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body {
+    background: var(--void);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 42%, var(--gold-dim), transparent 62%),
+      radial-gradient(circle at 14% 18%, var(--crimson-glow), transparent 42%),
+      radial-gradient(circle at 86% 82%, var(--cyan-glow), transparent 45%);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes pulseRing {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+
+  /* Top Command Deck */
+  .hud-top {
+    position: relative;
+    z-index: 20;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-sigil {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-sigil svg {
+    width: 36px;
+    height: 36px;
+    animation: rotateSlow 36s linear infinite;
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ash);
+    text-transform: uppercase;
+  }
+
+  .control-pill-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    background: var(--ebony);
+    color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .pill-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-bright);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .pill-btn.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #09090c;
+    border-color: transparent;
+    font-weight: 800;
+    box-shadow: 0 0 20px var(--gold-dim);
+  }
+
+  .pill-btn.sync-on {
+    background: var(--cyan);
+    color: #051114;
+    border-color: transparent;
+    font-weight: 800;
+    box-shadow: 0 0 18px var(--cyan-glow);
+  }
+
+  /* Main Stage Layout */
+  .stage-shell {
+    position: relative;
+    z-index: 10;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 22px 48px;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1140px) {
+    .stage-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Live Spell & Gematria Ribbon */
+  .spell-ribbon {
+    grid-column: 1 / -1;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+  }
+
+  .spell-output-wrap {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .live-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--gold-dim);
+    color: var(--gold-bright);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .gematria-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--void);
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .spell-text {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.7vw, 29px);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--gold-bright);
+    min-height: 36px;
+    word-break: break-all;
+    text-shadow: 0 0 18px var(--gold-dim);
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 2px;
+    height: 24px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-left: 4px;
+    animation: pulseRing 1.1s infinite;
+  }
+
+  /* 3D Perspective Spirit-Board Plane */
+  .board-viewport {
+    perspective: 1400px;
+    width: 100%;
+  }
+
+  .board-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10.6;
+    min-height: 520px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 72%),
+      linear-gradient(160deg, var(--obsidian) 0%, var(--ebony) 50%, var(--obsidian) 100%);
+    border: 2px solid var(--border);
+    border-radius: 28px;
+    box-shadow:
+      0 34px 80px rgba(0, 0, 0, 0.78),
+      inset 0 0 60px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  #trailCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  #boardSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .glyph-node {
+    transition: fill 0.2s ease, transform 0.25s ease;
+    font-family: var(--font-display);
+    font-weight: 700;
+    fill: var(--ivory);
+  }
+
+  .glyph-node.lit {
+    fill: var(--gold-bright);
+    filter: drop-shadow(0 0 12px var(--gold-bright));
+  }
+
+  .glyph-node.locked {
+    fill: var(--crimson);
+    filter: drop-shadow(0 0 16px var(--crimson));
+  }
+
+  /* The Planchette */
+  .planchette {
+    position: absolute;
+    width: 136px;
+    height: 164px;
+    left: 0;
+    top: 0;
+    margin-left: -68px;
+    margin-top: -64px;
+    z-index: 15;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.82));
+  }
+
+  .planchette svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .aperture-ring {
+    transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .planchette.charging .aperture-ring {
+    stroke: var(--crimson);
+    stroke-width: 3.5;
+  }
+
+  /* Sidebar Deck */
+  .side-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .deck-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .deck-card h3 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .slider-row {
+    margin-bottom: 10px;
+  }
+
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ash);
+    margin-bottom: 4px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .oracle-input, .custom-lex-area, .transcript-log, .sigil-code-box {
+    width: 100%;
+    background: var(--void);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .oracle-input {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    margin-bottom: 9px;
+  }
+
+  .oracle-input:focus, .custom-lex-area:focus, .transcript-log:focus, .sigil-code-box:focus {
+    border-color: var(--gold-bright);
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .tele-box {
+    background: var(--void);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .tele-val {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .tele-lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .lexicon-meta {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--void);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ash);
+  }
+
+  .lexicon-meta strong {
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+  }
+
+  .sigil-preview-canvas {
+    width: 100%;
+    height: 150px;
+    background: var(--void);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .sync-status {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--cyan);
+    margin-top: 6px;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+
+<header class="hud-top">
+  <div class="brand-cluster">
+    <div class="brand-sigil" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="var(--gold)" stroke-width="1" stroke-dasharray="2 2"/>
+        <polygon points="20,3 35,28 5,28" stroke="var(--crimson)" stroke-width="1.2"/>
+        <polygon points="20,37 35,12 5,12" stroke="var(--gold-bright)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">AETHER-BOARD · PSYCHOGRAPH</div>
+      <div class="brand-sub">Crooked Path · Voudon Gnosis · 19th-Century Spiritualism</div>
+    </div>
+  </div>
+
+  <div class="control-pill-group">
+    <button type="button" class="pill-btn active" id="modeIdeomotorBtn">Mode I: Ideomotor</button>
+    <button type="button" class="pill-btn" id="modeRandomBtn">Mode II: Pseudorandom</button>
+    <button type="button" class="pill-btn" id="modeGyroBtn">Mode III: Gyro Tilt</button>
+    <button type="button" class="pill-btn" id="boardLayoutBtn">Ring: Classic Arc</button>
+    <button type="button" class="pill-btn" id="audioToggleBtn">Audio: Off</button>
+    <button type="button" class="pill-btn" id="paletteBtn">Theme: Obsidian</button>
+  </div>
+</header>
+
+<main class="stage-shell">
+  <!-- Live Captured Spell & Gematria Bar -->
+  <section class="spell-ribbon" aria-label="Captured Message Strip">
+    <div class="spell-output-wrap">
+      <span class="live-badge" id="statusBadge">IDEOMOTOR READY</span>
+      <span class="gematria-pill" id="gematriaReadout">ORD: 0 · RED: 0</span>
+      <div class="spell-text"><span id="spellBuffer"></span><span class="cursor-blink"></span></div>
+    </div>
+    <div class="control-pill-group">
+      <button type="button" class="pill-btn" id="spaceBtn">Space</button>
+      <button type="button" class="pill-btn" id="bkspBtn">⌫ Delete</button>
+      <button type="button" class="pill-btn" id="commitLineBtn">Commit to Log ↓</button>
+      <button type="button" class="pill-btn" id="clearSpellBtn">Clear</button>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Spirit-Board Canvas -->
+  <div class="board-viewport">
+    <div class="board-frame" id="boardFrame">
+      <canvas id="trailCanvas"></canvas>
+
+      <svg id="boardSvg" viewBox="0 0 1000 660" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="centerMandalaGlow" cx="50%" cy="54%" r="44%">
+            <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.16"/>
+            <stop offset="65%" stop-color="var(--crimson)" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ornamental Astrolabe & Sacred Geometry Underlay -->
+        <rect x="16" y="16" width="968" height="628" rx="22" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+        <rect x="26" y="26" width="948" height="608" rx="16" fill="none" stroke="var(--border)" stroke-width="0.7" stroke-dasharray="4 4"/>
+        <circle cx="500" cy="360" r="245" fill="url(#centerMandalaGlow)"/>
+        <circle cx="500" cy="360" r="175" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="500" cy="360" r="115" fill="none" stroke="var(--border)" stroke-width="0.9"/>
+        <polygon points="500,245 600,418 400,418" fill="none" stroke="var(--border)" stroke-width="0.9"/>
+        <polygon points="500,475 600,302 400,302" fill="none" stroke="var(--border)" stroke-width="0.9"/>
+
+        <!-- Sun & Moon Corner Emblems -->
+        <g transform="translate(88, 78)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="var(--gold)" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="10" fill="var(--gold-dim)" stroke="var(--gold-bright)" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(912, 78)">
+          <path d="M -6,-18 A 20,20 0 1,0 16,14 A 15,15 0 1,1 -6,-18 Z" fill="var(--gold-dim)" stroke="var(--gold-bright)" stroke-width="1.3"/>
+        </g>
+
+        <g id="glyphLayer"></g>
+      </svg>
+
+      <!-- Floating Glass-Lens Planchette -->
+      <div class="planchette" id="planchette">
+        <svg viewBox="0 0 136 164">
+          <defs>
+            <radialGradient id="lensGlass" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.03)"/>
+              <stop offset="78%" stop-color="rgba(217,180,74,0.14)"/>
+              <stop offset="100%" stop-color="rgba(224,72,86,0.34)"/>
+            </radialGradient>
+            <linearGradient id="woodBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(28, 26, 38, 0.92)"/>
+              <stop offset="50%" stop-color="rgba(16, 15, 22, 0.95)"/>
+              <stop offset="100%" stop-color="rgba(34, 24, 30, 0.92)"/>
+            </linearGradient>
+          </defs>
+          <path d="M 68,6 C 108,34 128,74 124,114 C 120,144 96,158 68,158 C 40,158 16,144 12,114 C 8,74 28,34 68,6 Z"
+                fill="url(#woodBody)" stroke="var(--gold-bright)" stroke-width="2"/>
+          <path d="M 68,14 C 102,39 119,75 116,111 C 112,136 92,149 68,149 C 44,149 24,136 20,111 C 17,75 34,39 68,14 Z"
+                fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="68,16 74,28 62,28" fill="var(--crimson)"/>
+          <circle cx="68" cy="64" r="27" fill="url(#lensGlass)" stroke="var(--gold-bright)" stroke-width="2.2" class="aperture-ring"/>
+          <circle id="dwellArc" cx="68" cy="64" r="31" fill="none" stroke="var(--crimson)" stroke-width="2.5"
+                  stroke-dasharray="195" stroke-dashoffset="195" transform="rotate(-90 68 64)"/>
+          <line x1="68" y1="33" x2="68" y2="41" stroke="var(--gold)" stroke-width="1.2"/>
+          <line x1="68" y1="87" x2="68" y2="95" stroke="var(--gold)" stroke-width="1.2"/>
+          <line x1="37" y1="64" x2="45" y2="64" stroke="var(--gold)" stroke-width="1.2"/>
+          <line x1="91" y1="64" x2="99" y2="64" stroke="var(--gold)" stroke-width="1.2"/>
+          <polygon points="68,104 82,128 54,128" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+          <circle cx="68" cy="120" r="3" fill="var(--crimson)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Control, Lexicon, P2P Sync & Sigil Deck -->
+  <aside class="side-deck">
+    <!-- Lexicon Banks: Dragon Book of Essex, Voudon Gnostic Workbook, 19th-Century Spiritualism, Custom -->
+    <div class="deck-card">
+      <h3>
+        <span>Tradition Lexicon &amp; Engine</span>
+        <span style="font-family:var(--font-mono); font-size:10px; color:var(--crimson);">CSPRNG + MARKOV</span>
+      </h3>
+      <div class="control-pill-group" style="margin-bottom:8px;">
+        <button type="button" class="pill-btn active" id="lexEssexBtn">Dragon Book (Essex)</button>
+        <button type="button" class="pill-btn" id="lexVoudonBtn">Voudon Gnostic</button>
+        <button type="button" class="pill-btn" id="lexSpiritBtn">19th-C Spiritualism</button>
+        <button type="button" class="pill-btn" id="lexCustomBtn">Custom List</button>
+      </div>
+
+      <div class="lexicon-meta" id="lexiconMetaBox">
+        <strong>Crooked Path · Dragon Book of Essex (Chumbley):</strong> Ophidian lore, Threshold &amp; Sabbat motifs, Thu'ban, Ingress/Congress/Egress resonance.
+      </div>
+
+      <textarea id="customLexiconInput" class="custom-lex-area" style="display:none; height:64px; margin-top:8px;" placeholder="Enter custom words separated by commas or spaces (e.g. STAR, MIRROR, NORTH, SEVEN)...">THUBAN, CROOKED, VESPER, CHALICE, EMBER, THRESHOLD, SEVEN</textarea>
+
+      <input type="text" id="questionInput" class="oracle-input" style="margin-top:8px;" placeholder="Focus seed or séance query (e.g. WHO SPEAKS AT THE THRESHOLD?)">
+
+      <div class="control-pill-group" style="margin-bottom:9px;">
+        <button type="button" class="pill-btn active" id="summonMsgBtn" style="flex:1; justify-content:center;">Invoke Response</button>
+        <button type="button" class="pill-btn" id="stopSummonBtn">Halt</button>
+      </div>
+
+      <div class="slider-row" style="margin-bottom:0;">
+        <label><span>Lexicon Bias (Markov vs Raw Entropy)</span><span id="biasVal">80%</span></label>
+        <input type="range" id="lexiconBias" min="0" max="100" value="80">
+      </div>
+    </div>
+
+    <!-- Planchette Physics & Telemetry -->
+    <div class="deck-card">
+      <h3><span>Planchette Dynamics &amp; Telemetry</span></h3>
+      <div class="slider-row">
+        <label><span>Spring Tension</span><span id="tensionVal">0.065</span></label>
+        <input type="range" id="springTension" min="15" max="140" value="65">
+      </div>
+      <div class="slider-row">
+        <label><span>Damping / Inertia</span><span id="dampingVal">0.84</span></label>
+        <input type="range" id="springDamping" min="70" max="95" value="84">
+      </div>
+      <div class="slider-row">
+        <label><span>Ideomotor Micro-Tremor</span><span id="driftVal">1.4</span></label>
+        <input type="range" id="microDrift" min="0" max="45" value="14">
+      </div>
+      <div class="slider-row">
+        <label><span>Dwell Lock Threshold</span><span id="dwellVal">420 ms</span></label>
+        <input type="range" id="dwellMs" min="200" max="900" step="20" value="420">
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="tele-box">
+          <div class="tele-val" id="teleGlyph">—</div>
+          <div class="tele-lbl">Focus Glyph</div>
+        </div>
+        <div class="tele-box">
+          <div class="tele-val" id="teleSpeed">0.0</div>
+          <div class="tele-lbl">Velocity (px/f)</div>
+        </div>
+        <div class="tele-box">
+          <div class="tele-val" id="teleEntropy">0x00</div>
+          <div class="tele-lbl">Entropy Byte</div>
+        </div>
+        <div class="tele-box">
+          <div class="tele-val" id="teleMode">SPRING</div>
+          <div class="tele-lbl">Drive Vector</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-User Synchronized Session (Same-Origin BroadcastChannel + WebRTC SDP Signaler) -->
+    <div class="deck-card">
+      <h3>
+        <span>Multi-User Session Sync</span>
+        <button type="button" class="pill-btn" id="roomSyncBtn" style="padding:3px 9px; font-size:10px;">Room: Off</button>
+      </h3>
+      <div style="font-size:11px; color:var(--ash); line-height:1.45; margin-bottom:8px;">
+        Broadcasts live planchette vectors &amp; captured glyphs across open tabs via <code>BroadcastChannel</code>, plus offline WebRTC signaling for remote peers:
+      </div>
+      <div class="control-pill-group">
+        <button type="button" class="pill-btn" id="createOfferBtn">1. Create Offer</button>
+        <button type="button" class="pill-btn" id="acceptSignalBtn">2. Apply Offer/Answer</button>
+      </div>
+      <textarea id="rtcSignalBox" class="sigil-code-box" style="height:56px; margin-top:8px;" placeholder="Paste WebRTC SDP offer/answer JSON here for cross-device peer link..."></textarea>
+      <div class="sync-status" id="syncStatusText">Local channel idle · Click "Room: Off" to link tabs</div>
+    </div>
+
+    <!-- Scrying Sigil / Trajectory Snapshot Exporter -->
+    <div class="deck-card">
+      <h3>
+        <span>Scrying Trajectory Sigil</span>
+        <div class="control-pill-group">
+          <button type="button" class="pill-btn" id="captureSigilBtn" style="padding:3px 9px; font-size:10px;">Render</button>
+          <button type="button" class="pill-btn" id="downloadSigilPngBtn" style="padding:3px 9px; font-size:10px;">Save .PNG</button>
+        </div>
+      </h3>
+      <canvas id="sigilPreviewCanvas" class="sigil-preview-canvas" width="330" height="150"></canvas>
+    </div>
+
+    <!-- Session Transcript -->
+    <div class="deck-card">
+      <h3>
+        <span>Session Transcript</span>
+        <button type="button" class="pill-btn" id="exportLogBtn" style="padding:3px 9px; font-size:10px;">Export .TXT</button>
+      </h3>
+      <textarea id="transcriptLog" class="transcript-log" style="height:125px;" placeholder="Committed messages, YES/NO responses, gematria sums, and timestamps appear here..."></textarea>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function () {
+  // =========================================================================
+  // 1. BOARD GEOMETRY & GLYPH LAYOUTS
+  // =========================================================================
+  const glyphLayer = document.getElementById('glyphLayer');
+  const boardFrame = document.getElementById('boardFrame');
+  const planchetteEl = document.getElementById('planchette');
+  const dwellArc = document.getElementById('dwellArc');
+  const trailCanvas = document.getElementById('trailCanvas');
+  const tCtx = trailCanvas.getContext('2d');
+
+  let nodes = [];
+  let layoutMode = 'arc'; // 'arc' | 'wheel'
+  let fullSessionPath = []; // Stores normalized path points {x, y} for sigil generation
+
+  function buildBoardNodes() {
+    glyphLayer.innerHTML = '';
+    nodes = [];
+
+    const addNode = (char, x, y, fontSize, r, isAnchor = false) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', x);
+      ring.setAttribute('cy', y);
+      ring.setAttribute('r', r);
+      ring.setAttribute('fill', 'transparent');
+      ring.setAttribute('stroke', isAnchor ? 'var(--border)' : 'transparent');
+      ring.setAttribute('stroke-width', '1');
+      ring.setAttribute('stroke-dasharray', '2 2');
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', x);
+      text.setAttribute('y', y + fontSize * 0.34);
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('font-size', fontSize);
+      text.setAttribute('class', 'glyph-node');
+      text.textContent = char;
+
+      g.appendChild(ring);
+      g.appendChild(text);
+      glyphLayer.appendChild(g);
+      nodes.push({ char, x, y, r, isAnchor, el: text });
+    };
+
+    if (layoutMode === 'arc') {
+      addNode('YES', 195, 118, 26, 42, true);
+      addNode('NO', 805, 118, 26, 42, true);
+
+      const row1 = 'ABCDEFGHIJKLM'.split('');
+      row1.forEach((ch, i) => {
+        const t = i / (row1.length - 1);
+        const angle = (-152 + t * 124) * Math.PI / 180;
+        addNode(ch, 500 + 390 * Math.cos(angle), 395 + 215 * Math.sin(angle), 30, 27);
+      });
+
+      const row2 = 'NOPQRSTUVWXYZ'.split('');
+      row2.forEach((ch, i) => {
+        const t = i / (row2.length - 1);
+        const angle = (-150 + t * 120) * Math.PI / 180;
+        addNode(ch, 500 + 335 * Math.cos(angle), 472 + 195 * Math.sin(angle), 29, 26);
+      });
+
+      '1234567890'.split('').forEach((ch, i) => {
+        addNode(ch, 230 + i * 60, 528, 25, 24);
+      });
+
+      addNode('GOODBYE', 500, 602, 23, 56, true);
+    } else {
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch, i) => {
+        const angle = (i * (360 / 26) - 90) * Math.PI / 180;
+        addNode(ch, 500 + 258 * Math.cos(angle), 335 + 245 * Math.sin(angle), 25, 24);
+      });
+
+      '0123456789'.split('').forEach((ch, i) => {
+        const angle = (i * 36 - 90) * Math.PI / 180;
+        addNode(ch, 500 + 150 * Math.cos(angle), 335 + 145 * Math.sin(angle), 20, 20);
+      });
+
+      addNode('YES', 135, 120, 26, 44, true);
+      addNode('NO', 865, 120, 26, 44, true);
+      addNode('HELLO', 135, 550, 22, 46, true);
+      addNode('GOODBYE', 865, 550, 22, 54, true);
+    }
+  }
+
+  buildBoardNodes();
+
+  // =========================================================================
+  // 2. WEB AUDIO API PROCEDURAL FRICTION & HARMONIC CHIMES
+  // =========================================================================
+  let audioCtx = null;
+  let audioEnabled = false;
+  let slideGain = null;
+  let slideFilter = null;
+
+  function initAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const bufferSize = audioCtx.sampleRate * 2;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + 0.04 * white) / 1.04;
+      lastOut = data[i];
+      data[i] *= 2.8;
+    }
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    slideFilter = audioCtx.createBiquadFilter();
+    slideFilter.type = 'bandpass';
+    slideFilter.frequency.value = 180;
+    slideFilter.Q.value = 3.2;
+
+    slideGain = audioCtx.createGain();
+    slideGain.gain.value = 0.0001;
+
+    noise.connect(slideFilter);
+    slideFilter.connect(slideGain);
+    slideGain.connect(audioCtx.destination);
+    noise.start();
+  }
+
+  function triggerLockChime(isAnchor) {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(isAnchor ? 528 : 432, now);
+    osc.frequency.exponentialRampToValueAtTime(isAnchor ? 792 : 648, now + 0.35);
+
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  }
+
+  document.getElementById('audioToggleBtn').addEventListener('click', (e) => {
+    audioEnabled = !audioEnabled;
+    if (audioEnabled && !audioCtx) initAudio();
+    e.target.textContent = audioEnabled ? 'Audio: On' : 'Audio: Off';
+    e.target.classList.toggle('active', audioEnabled);
+  });
+
+  // =========================================================================
+  // 3. THREE DRIVE MODES: IDEOMOTOR SPRING, PSEUDORANDOM, GYROSCOPE TILT
+  // =========================================================================
+  let controlMode = 'ideomotor'; // 'ideomotor' | 'random' | 'gyro'
+  let px = 500, py = 335;
+  let vx = 0, vy = 0;
+  let targetX = 500, targetY = 335;
+  let gyroBiasX = 0, gyroBiasY = 0;
+  let phaseTime = 0;
+
+  let hoveredNode = null;
+  let dwellAccumulator = 0;
+  let cooldownTimer = 0;
+
+  let randomQueue = [];
+  let randomActive = false;
+
+  const tensionSlider = document.getElementById('springTension');
+  const dampingSlider = document.getElementById('springDamping');
+  const driftSlider = document.getElementById('microDrift');
+  const dwellSlider = document.getElementById('dwellMs');
+  const biasSlider = document.getElementById('lexiconBias');
+
+  tensionSlider.addEventListener('input', () => {
+    document.getElementById('tensionVal').textContent = (tensionSlider.value / 1000).toFixed(3);
+  });
+  dampingSlider.addEventListener('input', () => {
+    document.getElementById('dampingVal').textContent = (dampingSlider.value / 100).toFixed(2);
+  });
+  driftSlider.addEventListener('input', () => {
+    document.getElementById('driftVal').textContent = (driftSlider.value / 10).toFixed(1);
+  });
+  dwellSlider.addEventListener('input', () => {
+    document.getElementById('dwellVal').textContent = `${dwellSlider.value} ms`;
+  });
+  biasSlider.addEventListener('input', () => {
+    document.getElementById('biasVal').textContent = `${biasSlider.value}%`;
+  });
+
+  const modeIdeomotorBtn = document.getElementById('modeIdeomotorBtn');
+  const modeRandomBtn = document.getElementById('modeRandomBtn');
+  const modeGyroBtn = document.getElementById('modeGyroBtn');
+  const statusBadge = document.getElementById('statusBadge');
+
+  function handleOrientation(event) {
+    if (controlMode !== 'gyro') return;
+    const gamma = event.gamma || 0; // left-right tilt (-90..90)
+    const beta = (event.beta || 45) - 45; // front-back tilt relative to 45 deg
+    gyroBiasX = Math.max(-420, Math.min(420, gamma * 12));
+    gyroBiasY = Math.max(-260, Math.min(260, beta * 10));
+    targetX = 500 + gyroBiasX;
+    targetY = 335 + gyroBiasY;
+  }
+
+  async function enableGyroMode() {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      try {
+        const perm = await DeviceOrientationEvent.requestPermission();
+        if (perm !== 'granted') {
+          statusBadge.textContent = 'GYRO DENIED';
+          return;
+        }
+      } catch (err) {
+        statusBadge.textContent = 'GYRO UNAVAILABLE';
+        return;
+      }
+    }
+    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+    setControlMode('gyro');
+  }
+
+  function setControlMode(mode) {
+    controlMode = mode;
+    modeIdeomotorBtn.classList.toggle('active', mode === 'ideomotor');
+    modeRandomBtn.classList.toggle('active', mode === 'random');
+    modeGyroBtn.classList.toggle('active', mode === 'gyro');
+    randomActive = (mode === 'random');
+
+    if (mode === 'ideomotor') {
+      document.getElementById('teleMode').textContent = 'SPRING';
+      statusBadge.textContent = 'IDEOMOTOR READY';
+    } else if (mode === 'random') {
+      document.getElementById('teleMode').textContent = 'ENTROPY';
+      statusBadge.textContent = 'PSEUDORANDOM ACTIVE';
+      enqueuePseudorandomSequence();
+    } else if (mode === 'gyro') {
+      document.getElementById('teleMode').textContent = 'GYRO';
+      statusBadge.textContent = 'TILT GYROSCOPE ACTIVE';
+    }
+  }
+
+  modeIdeomotorBtn.addEventListener('click', () => setControlMode('ideomotor'));
+  modeRandomBtn.addEventListener('click', () => setControlMode('random'));
+  modeGyroBtn.addEventListener('click', enableGyroMode);
+
+  function clientToSvg(clientX, clientY) {
+    const rect = boardFrame.getBoundingClientRect();
+    const nx = (clientX - rect.left) / rect.width;
+    const ny = (clientY - rect.top) / rect.height;
+
+    const rotY = (nx - 0.5) * 5.5;
+    const rotX = (0.5 - ny) * 5.5;
+    boardFrame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+    return {
+      x: Math.max(40, Math.min(960, nx * 1000)),
+      y: Math.max(40, Math.min(620, ny * 660))
+    };
+  }
+
+  boardFrame.addEventListener('pointerdown', (e) => {
+    if (controlMode === 'ideomotor') {
+      const pt = clientToSvg(e.clientX, e.clientY);
+      targetX = pt.x;
+      targetY = pt.y;
+      statusBadge.textContent = 'CHANNELING';
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    const rect = boardFrame.getBoundingClientRect();
+    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+      const pt = clientToSvg(e.clientX, e.clientY);
+      if (controlMode === 'ideomotor') {
+        targetX = pt.x;
+        targetY = pt.y;
+      }
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerup', () => {
+    if (controlMode === 'ideomotor') statusBadge.textContent = 'IDEOMOTOR READY';
+  });
+
+  boardFrame.addEventListener('pointerleave', () => {
+    boardFrame.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+
+  // =========================================================================
+  // 4. TRADITION LEXICONS & CSPRNG + MARKOV ENGINE
+  // =========================================================================
+  const traditionBanks = {
+    essex: {
+      title: 'Crooked Path · Dragon Book of Essex',
+      desc: 'Sabbatic craft & ophidian imagery: Threshold, Thu\'ban, Ingress/Congress/Egress, Sabbat, Crooked path, Vesper.',
+      words: ['THUBAN', 'CROOKED', 'VESPER', 'CHALICE', 'THRESHOLD', 'SABBAT', 'INGRESS', 'CONGRESS', 'EGRESS', 'SERPENT', 'AETHER', 'ALTAR', 'EMBER', 'NORTH']
+    },
+    voudon: {
+      title: 'Voudon Gnostic Workbook',
+      desc: 'Gnostic prayer, Agni & Kammamorian currents, Loas/Les Vudu, points-chauds, gnosis, veil, astral mirror.',
+      words: ['GNOSIS', 'AGNI', 'VEIL', 'MIRROR', 'LOA', 'VUDU', 'LIGHT', 'SOURCE', 'ALTAR', 'SPIRIT', 'GATE', 'KEY', 'BEYOND', 'TRUTH']
+    },
+    spiritualism: {
+      title: '19th-Century Spiritualism',
+      desc: 'Séance parlors, automatic writing & psychograph terms: Medium, Rap, Circle, Manifest, Ether, Beyond, Yes, No.',
+      words: ['MEDIUM', 'CIRCLE', 'MANIFEST', 'ETHER', 'RAP', 'BEYOND', 'LISTEN', 'REMEMBER', 'WATCH', 'SILENCE', 'SOON', 'YES', 'NO']
+    }
+  };
+
+  let activeLexiconKey = 'essex';
+  const lexiconMetaBox = document.getElementById('lexiconMetaBox');
+  const customLexInput = document.getElementById('customLexiconInput');
+
+  const lexBtns = {
+    essex: document.getElementById('lexEssexBtn'),
+    voudon: document.getElementById('lexVoudonBtn'),
+    spiritualism: document.getElementById('lexSpiritBtn'),
+    custom: document.getElementById('lexCustomBtn')
+  };
+
+  function selectLexicon(key) {
+    activeLexiconKey = key;
+    Object.keys(lexBtns).forEach(k => lexBtns[k].classList.toggle('active', k === key));
+    if (key === 'custom') {
+      customLexInput.style.display = 'block';
+      lexiconMetaBox.innerHTML = '<strong>Custom Lexicon:</strong> Using user-defined word list from the box below.';
+    } else {
+      customLexInput.style.display = 'none';
+      const bank = traditionBanks[key];
+      lexiconMetaBox.innerHTML = `<strong>${bank.title}:</strong> ${bank.desc}`;
+    }
+    if (controlMode === 'random') enqueuePseudorandomSequence();
+  }
+
+  lexBtns.essex.addEventListener('click', () => selectLexicon('essex'));
+  lexBtns.voudon.addEventListener('click', () => selectLexicon('voudon'));
+  lexBtns.spiritualism.addEventListener('click', () => selectLexicon('spiritualism'));
+  lexBtns.custom.addEventListener('click', () => selectLexicon('custom'));
+
+  function getCurrentWordList() {
+    if (activeLexiconKey === 'custom') {
+      const parsed = customLexInput.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+      return parsed.length ? parsed : ['SPIRIT', 'ECHO', 'STAR'];
+    }
+    return traditionBanks[activeLexiconKey].words;
+  }
+
+  const markovNext = {
+    A: 'NTRSLM', B: 'EAOU', C: 'OAEH', D: 'EAIO', E: 'RNSDLM', F: 'OAEI',
+    G: 'HAEO', H: 'EAIO', I: 'NSTLM', J: 'OAU', K: 'EAIO', L: 'EAIOU',
+    M: 'AEIO', N: 'DGTEO', O: 'UNMRST', P: 'AEOR', Q: 'U', R: 'EAIO',
+    S: 'TEHAO', T: 'HEAOI', U: 'RNSL', V: 'EAI', W: 'AHEI', X: 'I',
+    Y: 'EOA', Z: 'AEO'
+  };
+
+  function csprngInt(max) {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    document.getElementById('teleEntropy').textContent = '0x' + (arr[0] & 0xff).toString(16).toUpperCase().padStart(2, '0');
+    return arr[0] % max;
+  }
+
+  function enqueuePseudorandomSequence() {
+    const bias = Number(biasSlider.value);
+    const query = document.getElementById('questionInput').value.trim().toUpperCase();
+    const wordList = getCurrentWordList();
+    randomQueue = [];
+
+    if (query.endsWith('?') && csprngInt(100) < 40) {
+      randomQueue.push(csprngInt(2) === 0 ? 'YES' : 'NO');
+    } else if (csprngInt(100) < bias) {
+      if (csprngInt(100) < 68) {
+        const word = wordList[csprngInt(wordList.length)];
+        word.split('').forEach(c => randomQueue.push(c));
+      } else {
+        const len = 4 + csprngInt(4);
+        let cur = String.fromCharCode(65 + csprngInt(26));
+        randomQueue.push(cur);
+        for (let i = 1; i < len; i++) {
+          const pool = markovNext[cur] || 'AEIOU';
+          cur = pool[csprngInt(pool.length)];
+          randomQueue.push(cur);
+        }
+      }
+      randomQueue.push('SPACE');
+    } else {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const len = 3 + csprngInt(4);
+      for (let i = 0; i < len; i++) {
+        randomQueue.push(chars[csprngInt(chars.length)]);
+      }
+      randomQueue.push('SPACE');
+    }
+
+    randomActive = true;
+    statusBadge.textContent = 'PSEUDORANDOM ACTIVE';
+  }
+
+  document.getElementById('summonMsgBtn').addEventListener('click', () => {
+    if (controlMode !== 'random') setControlMode('random');
+    else enqueuePseudorandomSequence();
+  });
+
+  document.getElementById('stopSummonBtn').addEventListener('click', () => {
+    randomActive = false;
+    randomQueue = [];
+    statusBadge.textContent = 'HALTED';
+  });
+
+  // =========================================================================
+  // 5. SPELL BUFFER, GEMATRIA SUM & SESSION TRANSCRIPT
+  // =========================================================================
+  const spellBufferEl = document.getElementById('spellBuffer');
+  const gematriaReadout = document.getElementById('gematriaReadout');
+  const transcriptLog = document.getElementById('transcriptLog');
+  let spellStr = '';
+
+  function updateGematria(text) {
+    let ord = 0;
+    for (const ch of text.toUpperCase()) {
+      if (ch >= 'A' && ch <= 'Z') ord += (ch.charCodeAt(0) - 64);
+      else if (ch >= '0' && ch <= '9') ord += Number(ch);
+    }
+    let red = ord;
+    while (red > 9) {
+      red = String(red).split('').reduce((acc, d) => acc + Number(d), 0);
+    }
+    gematriaReadout.textContent = `ORD: ${ord} · RED: ${red}`;
+  }
+
+  function appendCapturedGlyph(ch, broadcast = true) {
+    if (ch === 'SPACE') {
+      if (spellStr && !spellStr.endsWith(' ')) spellStr += ' ';
+    } else if (ch === 'YES' || ch === 'NO' || ch === 'HELLO' || ch === 'GOODBYE') {
+      spellStr += (spellStr && !spellStr.endsWith(' ') ? ' ' : '') + `[${ch}] `;
+    } else {
+      spellStr += ch;
+    }
+    spellBufferEl.textContent = spellStr;
+    updateGematria(spellStr);
+    if (broadcast) sendSyncPacket({ type: 'glyph', char: ch });
+  }
+
+  document.getElementById('spaceBtn').addEventListener('click', () => appendCapturedGlyph('SPACE'));
+  document.getElementById('bkspBtn').addEventListener('click', () => {
+    spellStr = spellStr.slice(0, -1);
+    spellBufferEl.textContent = spellStr;
+    updateGematria(spellStr);
+  });
+  document.getElementById('clearSpellBtn').addEventListener('click', () => {
+    spellStr = '';
+    spellBufferEl.textContent = '';
+    updateGematria('');
+  });
+  document.getElementById('commitLineBtn').addEventListener('click', () => {
+    if (!spellStr.trim()) return;
+    const q = document.getElementById('questionInput').value.trim();
+    const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    transcriptLog.value += `[${stamp}] (${activeLexiconKey.toUpperCase()} · ${gematriaReadout.textContent})${q ? ` Q: "${q}" →` : ''} ${spellStr.trim()}\n`;
+    spellStr = '';
+    spellBufferEl.textContent = '';
+    updateGematria('');
+  });
+
+  document.getElementById('exportLogBtn').addEventListener('click', () => {
+    const blob = new Blob([transcriptLog.value], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Aether-Board-Session-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.click();
+  });
+
+  // =========================================================================
+  // 6. MULTI-USER SYNC (BROADCASTCHANNEL + OFFLINE WEBRTC DATA CHANNEL)
+  // =========================================================================
+  let roomActive = false;
+  let bc = null;
+  let pc = null;
+  let dc = null;
+  const syncStatusText = document.getElementById('syncStatusText');
+  const roomSyncBtn = document.getElementById('roomSyncBtn');
+  const rtcSignalBox = document.getElementById('rtcSignalBox');
+
+  function sendSyncPacket(payload) {
+    if (!roomActive) return;
+    if (bc) bc.postMessage(payload);
+    if (dc && dc.readyState === 'open') {
+      try { dc.send(JSON.stringify(payload)); } catch (_) {}
+    }
+  }
+
+  function applyRemotePacket(data) {
+    if (!data || !roomActive) return;
+    if (data.type === 'vec') {
+      targetX = data.x;
+      targetY = data.y;
+    } else if (data.type === 'glyph') {
+      appendCapturedGlyph(data.char, false);
+    }
+  }
+
+  roomSyncBtn.addEventListener('click', () => {
+    roomActive = !roomActive;
+    roomSyncBtn.textContent = roomActive ? 'Room: On' : 'Room: Off';
+    roomSyncBtn.classList.toggle('sync-on', roomActive);
+
+    if (roomActive) {
+      if ('BroadcastChannel' in window) {
+        bc = new BroadcastChannel('aether-board-seance-room');
+        bc.onmessage = (ev) => applyRemotePacket(ev.data);
+      }
+      syncStatusText.textContent = 'Room active · Syncing open tabs & ready for WebRTC SDP';
+    } else {
+      if (bc) { bc.close(); bc = null; }
+      syncStatusText.textContent = 'Room paused';
+    }
+  });
+
+  function setupPeerConnection() {
+    pc = new RTCPeerConnection({ iceServers: [] });
+    pc.onicecandidate = () => {
+      if (pc.localDescription) {
+        rtcSignalBox.value = JSON.stringify(pc.localDescription);
+      }
+    };
+    pc.ondatachannel = (ev) => {
+      dc = ev.channel;
+      dc.onmessage = (m) => applyRemotePacket(JSON.parse(m.data));
+      dc.onopen = () => { syncStatusText.textContent = 'WebRTC peer connected · Live vector sync'; };
+    };
+  }
+
+  document.getElementById('createOfferBtn').addEventListener('click', async () => {
+    if (!roomActive) roomSyncBtn.click();
+    setupPeerConnection();
+    dc = pc.createDataChannel('planchette');
+    dc.onmessage = (m) => applyRemotePacket(JSON.parse(m.data));
+    dc.onopen = () => { syncStatusText.textContent = 'WebRTC peer connected · Live vector sync'; };
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    rtcSignalBox.value = JSON.stringify(offer);
+    syncStatusText.textContent = 'SDP Offer generated · Copy JSON to peer & apply';
+  });
+
+  document.getElementById('acceptSignalBtn').addEventListener('click', async () => {
+    if (!roomActive) roomSyncBtn.click();
+    const raw = rtcSignalBox.value.trim();
+    if (!raw) return;
+    const desc = JSON.parse(raw);
+    if (!pc) setupPeerConnection();
+    await pc.setRemoteDescription(desc);
+    if (desc.type === 'offer') {
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      rtcSignalBox.value = JSON.stringify(answer);
+      syncStatusText.textContent = 'SDP Answer created · Copy back to host';
+    } else {
+      syncStatusText.textContent = 'Remote SDP Answer applied';
+    }
+  });
+
+  // =========================================================================
+  // 7. SCRYING TRAJECTORY SIGIL GENERATOR & PNG DOWNLOADER
+  // =========================================================================
+  const sigilCanvas = document.getElementById('sigilPreviewCanvas');
+  const sCtx = sigilCanvas.getContext('2d');
+
+  function renderTrajectorySigil() {
+    const w = sigilCanvas.width;
+    const h = sigilCanvas.height;
+    sCtx.clearRect(0, 0, w, h);
+
+    // Subtle concentric seal background
+    sCtx.strokeStyle = 'rgba(217, 180, 74, 0.25)';
+    sCtx.lineWidth = 1;
+    sCtx.beginPath();
+    sCtx.arc(w / 2, h / 2, Math.min(w, h) * 0.42, 0, Math.PI * 2);
+    sCtx.stroke();
+
+    if (fullSessionPath.length < 2) {
+      sCtx.fillStyle = '#9a96a6';
+      sCtx.font = '11px monospace';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('Move planchette across board to trace sigil', w / 2, h / 2 + 4);
+      return;
+    }
+
+    // Center & scale trajectory around centroid
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pt of fullSessionPath) {
+      if (pt.x < minX) minX = pt.x;
+      if (pt.x > maxX) maxX = pt.x;
+      if (pt.y < minY) minY = pt.y;
+      if (pt.y > maxY) maxY = pt.y;
+    }
+    const spanX = Math.max(1, maxX - minX);
+    const spanY = Math.max(1, maxY - minY);
+    const scale = Math.min((w - 40) / spanX, (h - 32) / spanY);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const mapPt = (pt) => ({
+      x: w / 2 + (pt.x - cx) * scale,
+      y: h / 2 + (pt.y - cy) * scale
+    });
+
+    const grad = sCtx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#f7dc79');
+    grad.addColorStop(0.55, '#e04856');
+    grad.addColorStop(1, '#48d1cc');
+
+    sCtx.strokeStyle = grad;
+    sCtx.lineWidth = 2.2;
+    sCtx.lineJoin = 'round';
+    sCtx.lineCap = 'round';
+    sCtx.beginPath();
+    fullSessionPath.forEach((pt, idx) => {
+      const m = mapPt(pt);
+      if (idx === 0) sCtx.moveTo(m.x, m.y);
+      else sCtx.lineTo(m.x, m.y);
+    });
+    sCtx.stroke();
+
+    // Start & end seal nodes
+    const startPt = mapPt(fullSessionPath[0]);
+    const endPt = mapPt(fullSessionPath[fullSessionPath.length - 1]);
+    sCtx.fillStyle = '#f7dc79';
+    sCtx.beginPath();
+    sCtx.arc(startPt.x, startPt.y, 4, 0, Math.PI * 2);
+    sCtx.fill();
+
+    sCtx.fillStyle = '#e04856';
+    sCtx.beginPath();
+    sCtx.arc(endPt.x, endPt.y, 4.5, 0, Math.PI * 2);
+    sCtx.fill();
+  }
+
+  document.getElementById('captureSigilBtn').addEventListener('click', renderTrajectorySigil);
+  document.getElementById('downloadSigilPngBtn').addEventListener('click', () => {
+    renderTrajectorySigil();
+    const link = document.createElement('a');
+    link.download = `Aether-Sigil-${Date.now()}.png`;
+    link.href = sigilCanvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // =========================================================================
+  // 8. MAIN 60FPS PHYSICS, TRAIL CANVAS & DWELL LOCK LOOP
+  // =========================================================================
+  const trailPoints = [];
+  let lastFrameTime = performance.now();
+  let lastSyncSend = 0;
+
+  function resizeTrailCanvas() {
+    trailCanvas.width = boardFrame.clientWidth;
+    trailCanvas.height = boardFrame.clientHeight;
+  }
+  window.addEventListener('resize', resizeTrailCanvas, { passive: true });
+  resizeTrailCanvas();
+
+  function stepEngine(now) {
+    const dt = Math.min(50, now - lastFrameTime);
+    lastFrameTime = now;
+    phaseTime += dt * 0.0025;
+
+    const k = Number(tensionSlider.value) / 1000;
+    const damping = Number(dampingSlider.value) / 100;
+    const driftAmp = Number(driftSlider.value) / 10;
+    const dwellThreshold = Number(dwellSlider.value);
+
+    if (controlMode === 'random' && randomActive) {
+      if (randomQueue.length === 0) {
+        enqueuePseudorandomSequence();
+      }
+      const nextToken = randomQueue[0];
+      if (nextToken === 'SPACE') {
+        appendCapturedGlyph('SPACE');
+        randomQueue.shift();
+      } else {
+        const targetNode = nodes.find(n => n.char === nextToken);
+        if (targetNode) {
+          targetX = targetNode.x + Math.sin(phaseTime * 2.1) * 4;
+          targetY = targetNode.y + Math.cos(phaseTime * 1.7) * 4;
+        }
+      }
+    }
+
+    const driftX = Math.sin(phaseTime * 1.9) * driftAmp * 4.5 + Math.cos(phaseTime * 3.1) * driftAmp * 2;
+    const driftY = Math.cos(phaseTime * 1.6) * driftAmp * 4.5 + Math.sin(phaseTime * 2.7) * driftAmp * 2;
+
+    const ax = ((targetX + driftX) - px) * k;
+    const ay = ((targetY + driftY) - py) * k;
+
+    vx = (vx + ax) * damping;
+    vy = (vy + ay) * damping;
+    px += vx;
+    py += vy;
+
+    // Record full session trajectory for sigil generator (throttled every ~18px)
+    const lastSigilPt = fullSessionPath[fullSessionPath.length - 1];
+    if (!lastSigilPt || Math.hypot(px - lastSigilPt.x, py - lastSigilPt.y) > 16) {
+      fullSessionPath.push({ x: px, y: py });
+      if (fullSessionPath.length > 900) fullSessionPath.shift();
+    }
+
+    // Broadcast vector at ~20Hz when room is active
+    if (roomActive && now - lastSyncSend > 50) {
+      lastSyncSend = now;
+      sendSyncPacket({ type: 'vec', x: targetX, y: targetY });
+    }
+
+    const speed = Math.hypot(vx, vy);
+    document.getElementById('teleSpeed').textContent = speed.toFixed(1);
+
+    if (audioEnabled && slideGain && slideFilter && audioCtx) {
+      const normSpeed = Math.min(1, speed / 18);
+      slideGain.gain.setTargetAtTime(0.0001 + normSpeed * 0.045, audioCtx.currentTime, 0.05);
+      slideFilter.frequency.setTargetAtTime(140 + normSpeed * 260, audioCtx.currentTime, 0.05);
+    }
+
+    const rectW = boardFrame.clientWidth;
+    const rectH = boardFrame.clientHeight;
+    const screenX = (px / 1000) * rectW;
+    const screenY = (py / 660) * rectH;
+    const tiltDeg = Math.max(-18, Math.min(18, vx * 1.35));
+    planchetteEl.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
+
+    trailPoints.push({ x: screenX, y: screenY, life: 1.0 });
+    if (trailPoints.length > 42) trailPoints.shift();
+
+    tCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+    for (let i = 1; i < trailPoints.length; i++) {
+      const p0 = trailPoints[i - 1];
+      const p1 = trailPoints[i];
+      p1.life *= 0.94;
+      tCtx.beginPath();
+      tCtx.moveTo(p0.x, p0.y);
+      tCtx.lineTo(p1.x, p1.y);
+      tCtx.strokeStyle = `rgba(217, 180, 74, ${(i / trailPoints.length) * 0.36})`;
+      tCtx.lineWidth = (i / trailPoints.length) * 4.5;
+      tCtx.lineCap = 'round';
+      tCtx.stroke();
+    }
+
+    if (cooldownTimer > 0) cooldownTimer -= dt;
+
+    let closest = null;
+    let bestDist = Infinity;
+    for (const n of nodes) {
+      const d = Math.hypot(px - n.x, py - n.y);
+      n.el.classList.remove('lit');
+      if (d < n.r && d < bestDist) {
+        bestDist = d;
+        closest = n;
+      }
+    }
+
+    if (closest) {
+      closest.el.classList.add('lit');
+      document.getElementById('teleGlyph').textContent = closest.char;
+
+      const isTargetMatch = controlMode === 'random' && randomActive && randomQueue[0] === closest.char;
+      const isSlowEnough = speed < 2.6 || isTargetMatch;
+
+      if (isSlowEnough && cooldownTimer <= 0) {
+        if (hoveredNode !== closest) {
+          hoveredNode = closest;
+          dwellAccumulator = 0;
+        }
+        dwellAccumulator += dt;
+        const pct = Math.min(1, dwellAccumulator / dwellThreshold);
+        dwellArc.setAttribute('stroke-dashoffset', (195 * (1 - pct)).toFixed(1));
+        planchetteEl.classList.add('charging');
+
+        if (pct >= 1) {
+          appendCapturedGlyph(closest.char);
+          triggerLockChime(closest.isAnchor);
+          closest.el.classList.add('locked');
+          setTimeout(() => closest.el.classList.remove('locked'), 350);
+
+          dwellAccumulator = 0;
+          dwellArc.setAttribute('stroke-dashoffset', '195');
+          planchetteEl.classList.remove('charging');
+          cooldownTimer = 380;
+
+          if (controlMode === 'random' && randomActive && randomQueue[0] === closest.char) {
+            randomQueue.shift();
+          }
+        }
+      } else {
+        dwellAccumulator = Math.max(0, dwellAccumulator - dt * 1.5);
+        dwellArc.setAttribute('stroke-dashoffset', (195 * (1 - Math.min(1, dwellAccumulator / dwellThreshold))).toFixed(1));
+      }
+    } else {
+      hoveredNode = null;
+      dwellAccumulator = 0;
+      dwellArc.setAttribute('stroke-dashoffset', '195');
+      planchetteEl.classList.remove('charging');
+      document.getElementById('teleGlyph').textContent = '—';
+    }
+
+    requestAnimationFrame(stepEngine);
+  }
+
+  requestAnimationFrame(stepEngine);
+  renderTrajectorySigil();
+
+  // =========================================================================
+  // 9. THEME & BOARD RING SWITCHERS
+  // =========================================================================
+  const palettes = [
+    { id: '', label: 'Theme: Obsidian' },
+    { id: 'ivory', label: 'Theme: Ivory Parchment' },
+    { id: 'astral', label: 'Theme: Astral Cobalt' }
+  ];
+  let palIdx = 0;
+  document.getElementById('paletteBtn').addEventListener('click', (e) => {
+    palIdx = (palIdx + 1) % palettes.length;
+    if (palettes[palIdx].id) {
+      document.documentElement.setAttribute('data-palette', palettes[palIdx].id);
+    } else {
+      document.documentElement.removeAttribute('data-palette');
+    }
+    e.target.textContent = palettes[palIdx].label;
+  });
+
+  document.getElementById('boardLayoutBtn').addEventListener('click', (e) => {
+    layoutMode = layoutMode === 'arc' ? 'wheel' : 'arc';
+    e.target.textContent = layoutMode === 'arc' ? 'Ring: Classic Arc' : 'Ring: 360° Astrolabe';
+    buildBoardNodes();
+  });
+})();
+</script>
+</body>
+</html>
