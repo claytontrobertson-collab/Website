@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gross Anatomy 101 — RMT Study Guide (GAstudy)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            glass: {
+              light: 'rgba(255, 255, 255, 0.72)',
+              dark: 'rgba(24, 24, 27, 0.72)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.14), transparent 42%),
+                     radial-gradient(circle at 88% 14%, rgba(99, 102, 241, 0.13), transparent 44%),
+                     radial-gradient(circle at 50% 92%, rgba(20, 184, 166, 0.12), transparent 46%),
+                     #f4f6fa;
+      --surface: rgba(255, 255, 255, 0.76);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --surface-subtle: rgba(241, 245, 249, 0.75);
+      --border: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    html.dark {
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.15), transparent 42%),
+                     radial-gradient(circle at 88% 14%, rgba(129, 140, 248, 0.14), transparent 44%),
+                     radial-gradient(circle at 50% 92%, rgba(45, 212, 191, 0.11), transparent 46%),
+                     #090d16;
+      --surface: rgba(17, 24, 39, 0.74);
+      --surface-strong: rgba(24, 33, 53, 0.92);
+      --surface-subtle: rgba(30, 41, 59, 0.65);
+      --border: rgba(248, 250, 252, 0.11);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 1.25rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-sub {
+      background: var(--surface-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+    }
+
+    .nav-pill {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.45);
+    }
+
+    html.dark .nav-pill.active {
+      color: #06121e;
+      box-shadow: 0 6px 20px -4px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Flashcard 3D flip */
+    .flashcard-scene {
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom subtle scrollbars for wide tables */
+    .table-wrap::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 999px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .glass-panel, .glass-sub { background: #fff !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .accordion-content { grid-template-rows: 1fr !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300">
+
+  <!-- Top Sticky Translucent Navigation Header -->
+  <header class="sticky top-0 z-40 no-print border-b border-slate-900/10 dark:border-white/10 backdrop-blur-2xl bg-white/75 dark:bg-slate-950/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Course Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md shrink-0">
+          GA
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Gross Anatomy 101</h1>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25">
+              RMT · Axiom Career College
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            GAstudy Offline Study Guide · Unit 1, Unit 3 (Spine &amp; Thorax), Ch. 2 (Head, Neck &amp; Face)
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Theme Toggle -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <nav aria-label="Primary Study Views" class="flex items-center gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-900/5 dark:border-white/10">
+          <button type="button" data-view="notes" class="nav-pill active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+            Notes &amp; Plates
+          </button>
+          <button type="button" data-view="glossary" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer">
+            Glossary
+          </button>
+          <button type="button" data-view="flashcards" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer">
+            Flashcards
+          </button>
+          <button type="button" data-view="quiz" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer">
+            Practice Quiz
+          </button>
+        </nav>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="p-2.5 rounded-2xl glass-sub hover:scale-[1.03] active:scale-[0.98] transition cursor-pointer text-slate-700 dark:text-slate-200"
+          title="Toggle Light / Dark Glass Mode"
+        >
+          <span id="themeIcon" class="text-sm font-semibold">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Topic Quick-Jump Bar (Visible in Notes View) -->
+    <div id="topicJumpBar" class="border-t border-slate-900/5 dark:border-white/5 bg-white/50 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+        <span class="font-semibold text-slate-500 dark:text-slate-400 shrink-0 mr-1">Modules:</span>
+        <a href="#mod-foundations" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">1. Foundations &amp; Planes</a>
+        <a href="#mod-osteo-joints" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">2. Osteology, Landmarks &amp; Joints</a>
+        <a href="#mod-myology-tissues" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">3. Myology, Actions &amp; Tissues</a>
+        <a href="#mod-spine-thorax" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">4. Spine &amp; Thorax</a>
+        <a href="#mod-head-neck-face" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">5. Head, Neck &amp; Face</a>
+        <a href="#mod-trails-oia" class="px-2.5 py-1 rounded-full bg-slate-200/75 dark:bg-slate-800/80 hover:bg-sky-500/20 hover:text-sky-700 dark:hover:text-sky-300 font-medium shrink-0 transition">6. Palpation Trails &amp; OIA</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Status / Toast Banner (replaces alert/confirm) -->
+  <div id="statusBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm glass-panel px-4 py-3 text-sm font-medium border-l-4 border-l-sky-500 fade-in" role="status" aria-live="polite">
+    <div class="flex items-center justify-between gap-3">
+      <span id="statusBannerText"></span>
+      <button type="button" id="statusBannerClose" class="text-xs opacity-70 hover:opacity-100 px-1.5 py-0.5 rounded cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: COHESIVE TOPIC-REORGANIZED NOTES & SVG VISUAL PLATES          -->
+    <!-- ===================================================================== -->
+    <section id="view-notes" class="space-y-8 fade-in">
+
+      <!-- Hero / Overview Strip -->
+      <div class="glass-panel p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              <span>Cohesive RMT Curriculum Synthesis</span>
+              <span>•</span>
+              <span>100% Offline Self-Contained</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Gross Anatomy 101: Complete Topic Study Guide
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Reorganized by anatomical system and clinical application across <strong>Unit 1 (Gross Anatomy 101)</strong>, <strong>Unit 3 (Spine &amp; Thorax)</strong>, and <strong>Chapter 2 (Head, Neck &amp; Face)</strong>. Every module pairs structured reference tables, palpation trails, Origins-Insertions-Actions (OIA), custom anatomical SVG plates, and expandable full slide details.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="glass-sub p-3 text-center">
+              <div class="text-lg font-extrabold text-sky-600 dark:text-sky-400">~214</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Bones (80 Ax / 134 App)</div>
+            </div>
+            <div class="glass-sub p-3 text-center">
+              <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">~456</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Joints (3 Classes)</div>
+            </div>
+            <div class="glass-sub p-3 text-center">
+              <div class="text-lg font-extrabold text-teal-600 dark:text-teal-400">~6T</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Muscle Fibers</div>
+            </div>
+            <div class="glass-sub p-3 text-center">
+              <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400">22 / 24+2</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Skull / Movable Vert.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 1: FOUNDATIONS, POSITIONS, PLANES & PALPATION PRINCIPLES     -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-foundations" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Module 01 · Unit 1 &amp; Unit 3 Foundations</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Anatomical Position, Planes, Treatment Positions &amp; Palpation</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Baseline reference orientation, directional/root terms, three-dimensional planes, massage table positioning, and RMT palpation principles.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Planes & Root Terms -->
+          <div class="glass-sub p-4 sm:p-5 space-y-3">
+            <h4 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              Body Planes, Axes &amp; Directional Root Terms
+            </h4>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <li><strong>Anatomical Position:</strong> Standing upright, facing forward, feet slightly apart/parallel, arms at sides with palms facing anteriorly (supinated), thumbs pointing laterally.</li>
+              <li><strong>Midline:</strong> Imaginary vertical reference line dividing body into left and right halves.</li>
+              <li><strong>Coronal / Frontal Plane (X):</strong> Divides body into anterior (front) and posterior (back) portions; movements like abduction/adduction and lateral flexion occur within/parallel to frontal/coronal plane.</li>
+              <li><strong>Sagittal Plane (Y):</strong> Divides body into left and right portions (midsagittal/median = equal left/right halves); flexion and extension occur primarily in the sagittal plane.</li>
+              <li><strong>Transverse / Horizontal Plane (Z):</strong> Divides body into superior (cranial/cephalad) and inferior (caudal) portions; axial rotation occurs in the transverse plane.</li>
+              <li><strong>Key Root &amp; Orientation Terms:</strong> Anterior/ventral, posterior/dorsal, medial, lateral, proximal, distal, superior/cephalic, inferior/caudal, superficial, deep, unilateral, bilateral, ipsilateral, contralateral.</li>
+            </ul>
+          </div>
+
+          <!-- Treatment Positions & Palpation Principles -->
+          <div class="glass-sub p-4 sm:p-5 space-y-3">
+            <h4 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              Treatment Positions &amp; Palpation Principles
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p><strong>Treatment Positions:</strong></p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Supine:</strong> Lying flat face-up; bolsters under knees relieve lumbar strain; useful for anterior neck, suprahyoids/infrahyoids, facial/anterior structures.</li>
+                <li><strong>Prone:</strong> Lying face-down; bolster under ankles/shins and pillow under abdomen/pelvis as needed for comfort/neutrality.</li>
+                <li><strong>Semi-Recumbent / Semi-Fowler's:</strong> Reclined/propped trunk angle supporting head/neck/thorax comfort and breathing.</li>
+                <li><strong>Side-Line / Lateral Recumbent:</strong> Lying on left or right side with pillows supporting head, top arm, and top leg for lateral neck, SCM/scalenes, QL, and lateral thorax.</li>
+              </ul>
+              <p class="pt-1"><strong>Movement Modes in Assessment &amp; Palpation:</strong></p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Active Movement:</strong> Client performs movement voluntarily (tests willingness, AROM, motor control).</li>
+                <li><strong>Passive Movement:</strong> RMT moves segment while client relaxes (tests PROM, end-feel, joint play/capsule/ligaments).</li>
+                <li><strong>Resisted Movement:</strong> Client contracts against RMT resistance (tests contractile unit strength, pain provocation, synergists/antagonists).</li>
+              </ul>
+              <p class="pt-1"><strong>Three Core Palpation Principles:</strong> (1) <strong>Move slowly</strong>, (2) <strong>Avoid excessive pressure</strong>, (3) <strong>Focus</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body Regions & Vertebrate/Biped Comparison Table -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Regions, Vertebrate vs. Invertebrate &amp; Biped vs. Quadruped Synthesis
+          </h4>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 px-3">Concept</th>
+                <th class="py-2.5 px-3">Key Anatomical Facts &amp; Clinical Relevance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">Anterior &amp; Posterior Body Regions</td>
+                <td class="py-2.5 px-3">Anterior landmarks/regions: cranial, facial, cervical, clavicular, axillary, thoracic, pectoral, mammary, abdominal, umbilical, pelvic, inguinal, pubic, brachial, antecubital, antebrachial, carpal, palmar, digital, coxal, femoral, patellar, crural, tarsal, pedal. Posterior landmarks/regions: cranial/occipital, cervical/nuchal, vertebral/spinal, scapular, lumbar, sacral, gluteal, perineal, olecranal, popliteal, sural, calcaneal, plantar.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">Vertebrate vs. Invertebrate</td>
+                <td class="py-2.5 px-3">Vertebrates possess a vertebral column (backbone) enclosing/protecting the spinal cord and an internal endoskeleton; invertebrates lack a vertebral column/backbone.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">Biped vs. Quadruped</td>
+                <td class="py-2.5 px-3">Bipeds habitually ambulate on two hind/lower limbs with an upright trunk and S-curved spine (cervical/lumbar lordosis, thoracic/sacral kyphosis); quadrupeds bear weight across four limbs with horizontal/arched spinal mechanics.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Custom SVG Visual Plate 1: Body Planes & Treatment Orientations -->
+        <div class="glass-sub p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Visual Plate 1 · Unit 1 &amp; Unit 3</span>
+              <h4 class="font-bold text-base">Three Anatomical Planes (X, Y, Z) &amp; Orientation Axes</h4>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Custom SVG Diagram — Coronal (X), Sagittal (Y), Transverse (Z)</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 760 250" class="w-full max-w-4xl mx-auto h-auto rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-900/10 dark:border-white/10" role="img" aria-label="Diagram showing Coronal X, Sagittal Y, and Transverse Z body planes on a human silhouette">
+              <!-- Background grid -->
+              <defs>
+                <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="250" fill="url(#grid1)"/>
+
+              <!-- Left: Coronal Plane (X) -->
+              <g transform="translate(125, 22)">
+                <ellipse cx="0" cy="24" rx="16" ry="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 56 Q0 46 28 56 L34 115 L-34 115 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 58 L-42 125 M28 58 L42 125 M-16 115 L-18 195 M16 115 L18 195" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Coronal sheet -->
+                <rect x="-54" y="38" width="108" height="145" rx="6" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="0" y="216" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="700">Coronal / Frontal (X)</text>
+                <text x="0" y="230" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10.5">Anterior vs. Posterior · Ab/Adduction</text>
+              </g>
+
+              <!-- Center: Sagittal Plane (Y) -->
+              <g transform="translate(380, 22)">
+                <ellipse cx="0" cy="24" rx="16" ry="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 56 Q0 46 28 56 L34 115 L-34 115 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 58 L-42 125 M28 58 L42 125 M-16 115 L-18 195 M16 115 L18 195" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Midline & Sagittal sheet -->
+                <line x1="0" y1="0" x2="0" y2="198" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="-12" y="10" width="24" height="178" rx="4" fill="#6366f1" fill-opacity="0.22" stroke="#4f46e5" stroke-width="1.6"/>
+                <text x="0" y="216" text-anchor="middle" fill="#4f46e5" font-size="12" font-weight="700">Sagittal / Midline (Y)</text>
+                <text x="0" y="230" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10.5">Left vs. Right · Flexion &amp; Extension</text>
+              </g>
+
+              <!-- Right: Transverse Plane (Z) -->
+              <g transform="translate(635, 22)">
+                <ellipse cx="0" cy="24" rx="16" ry="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 56 Q0 46 28 56 L34 115 L-34 115 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M-28 58 L-42 125 M28 58 L42 125 M-16 115 L-18 195 M16 115 L18 195" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Transverse slice -->
+                <ellipse cx="0" cy="96" rx="56" ry="15" fill="#14b8a6" fill-opacity="0.22" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="0" y="216" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="700">Transverse / Horizontal (Z)</text>
+                <text x="0" y="230" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10.5">Superior vs. Inferior · Rotation</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Expandable Additional Information & Full Slide Details -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 1 (Unit 1 &amp; Unit 3 Foundations)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Clinical Bolstering &amp; Positioning Notes:</strong> Prone bolsters placed under the anterior ankles/shins help prevent plantarflexion strain and keep toes clear of the table; abdominal/pelvic bolsters reduce hyperlordosis or thoracic compression depending on client comfort.</p>
+              <p><strong>Palpation Discipline:</strong> Slow movement allows tissue layers (skin, superficial fascia, deep fascia, muscle bellies, bony borders) to register without triggering protective guarding; avoiding excessive pressure prevents tissue trauma and preserves client comfort/trust; sustained focus sharpens tactile discrimination.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 2: OSTEOLOGY, BONY LANDMARK FEATURES & JOINTS                -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-osteo-joints" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Module 02 · Unit 1 Osteology &amp; Arthrology</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Skeleton Overview, Bone Tissue, Landmark Features &amp; Joints</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Axial (80) vs. appendicular (134) divisions (~214 bones), bone remodeling, non-articulating prominences, depressions/openings, and joint classifications (~456 joints).
+          </p>
+        </div>
+
+        <!-- Bone Structure, Shapes & Remodeling -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="glass-sub p-4 space-y-2 text-sm">
+            <h4 class="font-bold text-base text-indigo-600 dark:text-indigo-400">Skeletal Divisions &amp; Shapes</h4>
+            <p><strong>Total Bones:</strong> ~214 bones total — <strong>Axial skeleton: 80 bones</strong>; <strong>Appendicular skeleton: 134 bones</strong>.</p>
+            <p><strong>Five Bone Shapes:</strong></p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li><strong>Long:</strong> Longer than wide (shaft/diaphysis &amp; ends).</li>
+              <li><strong>Short:</strong> Roughly cube-shaped (e.g., carpals/tarsals).</li>
+              <li><strong>Flat:</strong> Thin, flattened plates providing broad attachment or protection (e.g., cranial bones, sternum, ribs).</li>
+              <li><strong>Irregular:</strong> Complex shapes not fitting other categories (e.g., vertebrae, sphenoid, ethmoid).</li>
+              <li><strong>Sesamoid:</strong> Develop within tendons subjected to compression/friction.</li>
+            </ul>
+          </div>
+
+          <div class="glass-sub p-4 space-y-2 text-sm">
+            <h4 class="font-bold text-base text-indigo-600 dark:text-indigo-400">Bone Structure &amp; Remodeling</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li><strong>Cortical (Compact) vs. Spongy (Cancellous):</strong> Dense outer cortical bone vs. porous trabecular/spongy interior with marrow spaces.</li>
+              <li><strong>Periosteum:</strong> Fibrous outer membrane covering bone surfaces (except articular surfaces), anchoring tendons/ligaments and housing osteogenic cells.</li>
+              <li><strong>Cells &amp; Mineral:</strong> <strong>Osteoblasts</strong> (bone builders), <strong>osteoclasts</strong> (bone resorbers); mineral matrix rich in <strong>calcium hydroxyapatite</strong>.</li>
+              <li><strong>Remodeling Cycle:</strong> Continuous turnover adapts bone to mechanical stress (~<strong>8 years</strong> full/general remodeling cycle reference in Unit 1).</li>
+              <li><strong>Bone Marrow:</strong> Red marrow (hematopoiesis) and yellow marrow (adipose storage).</li>
+            </ul>
+          </div>
+
+          <div class="glass-sub p-4 space-y-2 text-sm">
+            <h4 class="font-bold text-base text-indigo-600 dark:text-indigo-400">Joint Pathology &amp; Rules</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li><strong>~456 Joints:</strong> Classified structurally/functionally into fibrous (synarthrosis), cartilaginous (amphiarthrosis), and synovial (diarthroses).</li>
+              <li><strong>DJD / Osteoarthritis:</strong> Degenerative joint disease involving articular cartilage wear and joint changes.</li>
+              <li><strong>Crepitus:</strong> Grating, crackling, or popping sensation/sound with movement.</li>
+              <li><strong>Cavitation:</strong> Gas bubble release/joint pop associated with synovial pressure change.</li>
+              <li><strong>Luxation vs. Subluxation:</strong> Complete dislocation (luxation) vs. partial dislocation/incomplete separation (subluxation).</li>
+              <li><strong>Rule of the Joint:</strong> Muscles crossing a joint act on that joint (and motor nerves supplying a joint/muscles crossing it relate to joint innervation/mechanics).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bony Landmark Features Table -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Bony Landmark Features: Non-Articulating Prominences &amp; Depressions/Openings (Unit 1)
+          </h4>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-3">Category</th>
+                <th class="py-2 px-3">Landmark Terms</th>
+                <th class="py-2 px-3">Anatomical Meaning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2 px-3 font-semibold text-sky-700 dark:text-sky-300">Non-Articulating Prominences</td>
+                <td class="py-2 px-3 font-medium">Crest, Epicondyle, Line, Malleolus, Notch, Process, Protuberance, Spine, Spinous Process, Trochanter, Tubercle, Tuberosity</td>
+                <td class="py-2 px-3">Projections, ridges, lines, or notches on bone serving primarily for muscle, tendon, or ligament attachment or structural definition rather than forming a synovial joint surface.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-indigo-700 dark:text-indigo-300">Depressions &amp; Openings</td>
+                <td class="py-2 px-3 font-medium">Fissure, Foramen, Fossa, Fovea, Meatus, Sinus, Sulcus</td>
+                <td class="py-2 px-3">Cavities, grooves, canals/passages, or air-filled spaces: e.g., <em>foramen</em> (opening/hole), <em>fissure</em> (narrow cleft), <em>fossa</em> (shallow basin/depression), <em>fovea</em> (small pit), <em>meatus</em> (canal/tube-like passage), <em>sinus</em> (air-filled cavity within bone), <em>sulcus</em> (groove).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Joint Classifications Table -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Joint Classifications &amp; Subtypes (Unit 1)
+          </h4>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-3">Joint Class</th>
+                <th class="py-2 px-3">Mobility Term</th>
+                <th class="py-2 px-3">Subtypes / Examples</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2 px-3 font-semibold">Fibrous</td>
+                <td class="py-2 px-3">Synarthrosis (immovable)</td>
+                <td class="py-2 px-3"><strong>Sutures</strong> (skull joints), <strong>gomphosis</strong> (peg-in-socket tooth/alveolar joint); also syndesmoses noted in Unit 1 joint types.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Cartilaginous</td>
+                <td class="py-2 px-3">Amphiarthrosis (slightly movable)</td>
+                <td class="py-2 px-3"><strong>Synchondrosis</strong> (hyaline cartilage), <strong>symphysis</strong> (fibrocartilage pad, e.g., intervertebral discs / pubic symphysis).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Synovial</td>
+                <td class="py-2 px-3">Diarthroses (freely movable)</td>
+                <td class="py-2 px-3"><strong>Gliding / plane</strong>, <strong>hinge / ginglymus</strong>, <strong>pivot / trochoid</strong>, <strong>condyloid / ellipsoid</strong>, <strong>saddle</strong>, <strong>ball-and-socket / spheroid</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Expandable Additional Information -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 2 (Osteology &amp; Joints)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Osteoblast vs. Osteoclast Balance:</strong> Healthy skeletal integrity depends on coordinated osteoblastic deposition and osteoclastic resorption along lines of mechanical force.</p>
+              <p><strong>Syndesmoses &amp; Arthrology Nuance:</strong> Syndesmoses connect bones via fibrous tissue/ligamentous sheets or cords; recognizing whether a joint complaint involves articular cartilage wear (DJD), capsule/ligament laxity or subluxation/luxation, or transient gas cavitation guides safe RMT assessment.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 3: MYOLOGY, ACTIONS, KINETIC CHAINS & ASSOCIATED STRUCTURES  -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-myology-tissues" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Module 03 · Unit 1 Myology &amp; Soft Tissues</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Muscle Architecture, Strength &amp; Actions, Kinetic Chains &amp; Structures</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            ~6 trillion muscle fibers, fascicles, myofibrils, myofilaments (myosin &amp; actin), agonist/antagonist/synergist mechanics, reciprocal inhibition, strength factors, and supporting structures.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-teal-600 dark:text-teal-400">Muscle Hierarchy, Tone &amp; Neuromuscular Roles</h4>
+            <p><strong>Hierarchy:</strong> ~<strong>6 trillion fibers</strong> organized into <strong>fascicles</strong> (bundles of muscle fibers), composed of <strong>myofibrils</strong> containing contractile <strong>myofilaments</strong>: <strong>myosin</strong> (thick) and <strong>actin</strong> (thin).</p>
+            <p><strong>Tonic Activity:</strong> Baseline/postural muscle tone maintaining readiness and posture.</p>
+            <p><strong>Agonist vs. Antagonist vs. Synergist:</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Agonist:</strong> Prime mover producing a given joint action.</li>
+              <li><strong>Antagonist:</strong> Muscle opposing the agonist's action.</li>
+              <li><strong>Synergist:</strong> Assists the agonist, stabilizes an origin/joint, or neutralizes unwanted secondary actions.</li>
+              <li><strong>Reciprocal Inhibition:</strong> Neural mechanism where activation/contraction of an agonist is paired with inhibition/relaxation of its antagonist.</li>
+            </ul>
+          </div>
+
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-teal-600 dark:text-teal-400">Strength Factors, Length-Tension, Chains &amp; Structures</h4>
+            <p><strong>Three Strength Factors:</strong> (1) <strong>Physiological</strong> (cross-sectional area, fiber properties, metabolic support), (2) <strong>Neurological</strong> (motor unit recruitment, firing rate, coordination), (3) <strong>Mechanical</strong> (moment arm/leverage, angle of pull, joint mechanics).</p>
+            <p><strong>Strength vs. Length Curve &amp; Muscle Memory:</strong> Force capacity varies with sarcomere/muscle length; motor learning/neuromuscular adaptation ("muscle memory") refines skilled coordination.</p>
+            <p><strong>Kinetic Chains:</strong> <strong>Open kinetic chain</strong> (distal segment free to move in space, e.g., waving hand) vs. <strong>closed kinetic chain</strong> (distal segment fixed/bearing weight against ground/surface, e.g., push-up or squat).</p>
+            <p><strong>Additional Structures (Unit 1):</strong> <strong>Tendons</strong> (muscle to bone), <strong>ligaments</strong> (bone to bone), <strong>fascia</strong> (<strong>superficial</strong> &amp; <strong>deep</strong>), <strong>retinaculum</strong> (fibrous band holding tendons close to bone/joint), <strong>artery &amp; vein</strong>, <strong>bursa</strong> (fluid-filled sac reducing friction), <strong>nerve</strong>, <strong>lymph node</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Action Definitions Table -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Action Definitions: Angular, Rotation, Special &amp; Opposites (Unit 1)
+          </h4>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-3">Action Group</th>
+                <th class="py-2 px-3">Movements &amp; Pairs</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2 px-3 font-semibold">Angular &amp; Opposites</td>
+                <td class="py-2 px-3">Flexion ↔ Extension (and hyperextension), Abduction ↔ Adduction, Lateral flexion (side-bending), Dorsiflexion ↔ Plantarflexion, Inversion ↔ Eversion.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Rotation &amp; Opposites</td>
+                <td class="py-2 px-3">Medial (internal) rotation ↔ Lateral (external) rotation, Left/right axial rotation, Supination ↔ Pronation.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Special &amp; Joint Movements</td>
+                <td class="py-2 px-3">Elevation ↔ Depression, Protraction ↔ Retraction, Opposition/reposition, upward/downward rotation, mandibular elevation/depression/protraction/retraction/lateral deviation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Expandable Additional Information -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 3 (Myology &amp; Supporting Structures)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Fascial Compartments &amp; Retinacula:</strong> Deep fascia invests muscles and forms intermuscular septa/compartments; retinacula act as pulley restraints preventing tendon bowstringing during high- excursion joint motion.</p>
+              <p><strong>Bursae, Vessels, Nerves &amp; Lymph Nodes:</strong> Bursae cushion friction points between tendons, bones, ligaments, or skin; palpation requires distinguishing contractile muscle bellies from tendons, retinacula, bursae, peripheral nerves, pulses/vessels, and lymph nodes.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 4: SPINE & THORAX (UNIT 3)                                   -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-spine-thorax" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Module 04 · Unit 3 Spine &amp; Thorax</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Vertebral Column, Ribs &amp; Sternum, Spinal Curves, Joints &amp; Ligaments</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            24 vertebrae (cervical, thoracic, lumbar) + sacrum &amp; coccyx, primary kyphoses vs. secondary lordoses, 12 pairs of ribs, sternum, IV discs, spinal joints, and meninges/ligaments.
+          </p>
+        </div>
+
+        <!-- Osteology of Spine & Thorax -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-amber-600 dark:text-amber-400">Vertebral Column &amp; Spinal Curves</h4>
+            <p><strong>Vertebral Count:</strong> <strong>24 movable vertebrae</strong> (7 cervical, 12 thoracic, 5 lumbar) + <strong>sacrum</strong> (fused segments) + <strong>coccyx</strong> (tailbone).</p>
+            <p><strong>Spinal Curves:</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Primary Curves (Kyphosis — posteriorly convex):</strong> <strong>Thoracic kyphosis</strong> and <strong>sacral kyphosis</strong> (present at birth/fetal curve).</li>
+              <li><strong>Secondary Curves (Lordosis — anteriorly convex):</strong> <strong>Cervical lordosis</strong> (develops with head lifting/upright posture) and <strong>lumbar lordosis</strong> (develops with sitting/standing/walking).</li>
+            </ul>
+            <p><strong>Regional Vertebral Highlights:</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>C1 (Atlas):</strong> Ring-like atlas supporting occipital condyles; lacks a vertebral body and spinous process.</li>
+              <li><strong>C2 (Axis):</strong> Features the <strong>dens (odontoid process)</strong> projecting superiorly as a pivot for C1 rotation.</li>
+              <li><strong>C3–C7:</strong> Cervical TVPs have transverse foramina; <strong>C6</strong> features the prominent <strong>carotid tubercle</strong> (carotid artery occlusion maneuver landmark; vertebra prominens typically C7).</li>
+              <li><strong>Thoracic &amp; Lumbar:</strong> Thoracic vertebrae articulate with ribs via costal facets and have sloping spinous processes/TVPs; lumbar vertebrae have large kidney-shaped bodies and sturdy/horizontal-ish spinous processes &amp; TVPs.</li>
+            </ul>
+          </div>
+
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-amber-600 dark:text-amber-400">Ribs (12 Pairs), Sternum, IV Discs &amp; Joints</h4>
+            <p><strong>12 Pairs of Ribs:</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>True ribs (1–7):</strong> Attach directly to sternum via their own costal cartilages.</li>
+              <li><strong>False ribs (8–10):</strong> Costal cartilages join indirectly via cartilage of ribs above/costal margin.</li>
+              <li><strong>Floating ribs (11–12):</strong> Do not attach anteriorly to the sternum.</li>
+            </ul>
+            <p><strong>Sternum Landmarks:</strong> <strong>Jugular (suprasternal) notch</strong>, <strong>manubrium</strong>, <strong>sternal angle (Angle of Louis — aligns with 2nd rib/costal cartilage)</strong>, <strong>body</strong>, and <strong>xiphoid process</strong>.</p>
+            <p><strong>Intervertebral (IV) Disc:</strong> Outer fibrocartilaginous <strong>annulus fibrosus</strong> surrounding gelatinous <strong>nucleus pulposus</strong>.</p>
+            <p><strong>Joints of Spine &amp; Thorax:</strong> <strong>Craniovertebral</strong> (<strong>atlantooccipital</strong> &amp; <strong>atlantoaxial</strong>), <strong>intervertebral (IV discs &amp; facet/zygapophyseal joints)</strong>, <strong>costovertebral</strong>, and <strong>sternocostal</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Notable Structures of Spine & Thorax -->
+        <div class="glass-sub p-4 sm:p-5 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+          <h4 class="font-bold text-base text-amber-600 dark:text-amber-400">Notable Structures of Spine &amp; Thorax (Unit 3)</h4>
+          <p>
+            <strong>Ligamentum nuchae:</strong> Fibrous midline posterior neck ligament extending from external occipital protuberance/nuchal line to cervical spinous processes (continuous inferiorly with the <strong>supraspinous ligament</strong> along spinous tips). ·
+            <strong>Thoracolumbar aponeurosis (fascia):</strong> Broad posterior trunk fascial sheet anchoring deep back and abdominal/core musculature. ·
+            <strong>Abdominal aorta:</strong> Major retroperitoneal/anterior midline arterial trunk descending through the diaphragm/abdomen. ·
+            <strong>Meninges (from innermost to outermost):</strong> <strong>Pia mater</strong> (adherent to spinal cord/brain), <strong>arachnoid mater</strong>, and <strong>dura mater</strong> (tough outer meningeal layer).
+          </p>
+        </div>
+
+        <!-- Custom SVG Visual Plate 2: Vertebral Column Curves & Thoracic Cage -->
+        <div class="glass-sub p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Visual Plate 2 · Unit 3 Spine &amp; Thorax</span>
+              <h4 class="font-bold text-base">Spinal Curvatures (Lordosis vs. Kyphosis) &amp; Sternum/Rib Landmark Map</h4>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Custom SVG Diagram — 24 Movable Vertebrae, Sacrum, Coccyx &amp; 12 Rib Pairs</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 760 265" class="w-full max-w-4xl mx-auto h-auto rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-900/10 dark:border-white/10" role="img" aria-label="Diagram of lateral spinal curvatures showing cervical lordosis, thoracic kyphosis, lumbar lordosis, sacral kyphosis, and anterior sternum with true, false, and floating ribs">
+              <defs>
+                <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="265" fill="url(#grid2)"/>
+
+              <!-- Left Panel: Lateral Spinal Curves -->
+              <g transform="translate(210, 22)">
+                <text x="0" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Lateral Spinal Curves (Sagittal View)</text>
+                <!-- S-curve spine line -->
+                <path d="M 5 24 C -10 42, -10 62, 4 82 C 20 104, 20 132, 0 156 C -14 174, -12 190, 6 206 L 14 224" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+                <!-- Labels -->
+                <line x1="14" y1="45" x2="72" y2="45" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+                <text x="78" y="49" fill="#d97706" font-size="11" font-weight="700">Cervical Lordosis (C1–C7)</text>
+                <text x="78" y="61" fill="currentColor" opacity="0.7" font-size="9.5">Secondary · C1 Atlas, C2 Dens, C6 Carotid Tub.</text>
+
+                <line x1="22" y1="108" x2="72" y2="108" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+                <text x="78" y="106" fill="#0284c7" font-size="11" font-weight="700">Thoracic Kyphosis (T1–T12)</text>
+                <text x="78" y="118" fill="currentColor" opacity="0.7" font-size="9.5">Primary · Costovertebral &amp; Rib Articulations</text>
+
+                <line x1="-10" y1="164" x2="72" y2="164" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+                <text x="78" y="162" fill="#d97706" font-size="11" font-weight="700">Lumbar Lordosis (L1–L5)</text>
+                <text x="78" y="174" fill="currentColor" opacity="0.7" font-size="9.5">Secondary · Broad Bodies &amp; TVPs</text>
+
+                <line x1="12" y1="208" x2="72" y2="208" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+                <text x="78" y="206" fill="#0284c7" font-size="11" font-weight="700">Sacral Kyphosis + Coccyx</text>
+                <text x="78" y="218" fill="currentColor" opacity="0.7" font-size="9.5">Primary · Fused Sacrum &amp; Coccyx</text>
+              </g>
+
+              <!-- Right Panel: Sternum & 12 Rib Pairs -->
+              <g transform="translate(555, 22)">
+                <text x="0" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Sternum &amp; 12 Pairs of Ribs</text>
+                <!-- Manubrium, Sternal Angle, Body, Xiphoid -->
+                <path d="M -18 28 Q 0 36 18 28 L 22 56 L -22 56 Z" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.6"/>
+                <line x1="-24" y1="56" x2="24" y2="56" stroke="#ef4444" stroke-width="2"/>
+                <rect x="-14" y="56" width="28" height="66" rx="3" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="1.6"/>
+                <polygon points="-7,122 7,122 0,142" fill="#0ea5e9" fill-opacity="0.25" stroke="#0284c7" stroke-width="1.5"/>
+
+                <!-- Rib arcs -->
+                <path d="M -18 34 Q -68 38 -76 74" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M 18 34 Q 68 38 76 74" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M -22 56 Q -84 64 -88 106" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M 22 56 Q 84 64 88 106" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M -14 114 Q -76 124 -80 156" fill="none" stroke="#6366f1" stroke-width="2"/>
+                <path d="M 14 114 Q 76 124 80 156" fill="none" stroke="#6366f1" stroke-width="2"/>
+                <!-- Floating ribs 11-12 -->
+                <path d="M -66 166 Q -86 174 -92 192" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-dasharray="4 2"/>
+                <path d="M 66 166 Q 86 174 92 192" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-dasharray="4 2"/>
+
+                <text x="0" y="160" text-anchor="middle" fill="#ef4444" font-size="9.5" font-weight="700">Sternal Angle (Angle of Louis)</text>
+                <text x="0" y="212" text-anchor="middle" fill="currentColor" font-size="10">True (1–7) · False (8–10) · Floating (11–12)</text>
+                <text x="0" y="225" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">Jugular Notch · Manubrium · Body · Xiphoid Process</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Expandable Additional Information -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 4 (Spine &amp; Thorax)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Vertebral Spinous Process &amp; TVP Orientation:</strong> Spinous process angulation varies across cervical, thoracic, and lumbar regions—cervical processes can be bifid (except C1 and C7), mid-thoracic processes slope inferiorly over the vertebra below, and lumbar processes are broad, flat, and nearly horizontal.</p>
+              <p><strong>Safety Around Carotid Tubercle &amp; Abdominal Aorta:</strong> Locate C6 carotid tubercle carefully from lateral/anterolateral neck with gentle palpation—never compress both carotid arteries or apply heavy anterior neck pressure; respect deep midline abdominal structures including the abdominal aorta during abdominal/core bodywork.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 5: HEAD, NECK & FACE (CH. 2)                                 -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-head-neck-face" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Module 05 · Chapter 2 Head, Neck &amp; Face</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">22 Skull Bones, Sutures, Fontanelles, Fossae, Neck Triangles &amp; Structures to Respect</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            8 cranial + 14 facial bones (22 total), coronal/sagittal/lambdoid sutures, 4 fontanelles, cranial fossae/foramina, ethmoid/sphenoid/mandible fractures, neck triangles, cervical fascia, and high-care structures.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 22 Skull Bones, Sutures, Fontanelles & Fossae -->
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-rose-600 dark:text-rose-400">22 Skull Bones, Sutures, Fontanelles &amp; Fossae</h4>
+            <p><strong>22 Skull Bones:</strong> <strong>8 cranial bones</strong> (frontal, 2 parietal, 2 temporal, occipital, sphenoid, ethmoid) + <strong>14 facial bones</strong> (2 maxillae, 2 zygomatic, mandible, 2 nasal, 2 palatine, 2 inferior nasal conchae, 2 lacrimal, vomer).</p>
+            <p><strong>Sutures:</strong> <strong>Coronal</strong> (frontal &amp; parietals), <strong>sagittal</strong> (between left &amp; right parietals), <strong>lambdoid</strong> (parietals &amp; occipital).</p>
+            <p><strong>Fontanelles:</strong> <strong>Anterior</strong>, <strong>posterior</strong>, <strong>mastoid</strong> (posterolateral), and <strong>sphenoid</strong> (anterolateral).</p>
+            <p><strong>Cranial Fossae &amp; Foramina:</strong> <strong>Anterior</strong>, <strong>middle</strong>, and <strong>posterior cranial fossae</strong> transmitting cranial nerves/vessels through foramina (e.g., foramen magnum).</p>
+            <p><strong>Ethmoid, Sphenoid &amp; Mandible:</strong> Ethmoid contributes to nasal septum/superior-middle conchae/cribriform plate &amp; paranasal sinuses; sphenoid forms central cranial base/greater &amp; lesser wings/pterygoid plates; mandible has body, ramus, angle, condylar &amp; coronoid processes, mental protuberance, and common fracture lines (e.g., angle, condylar neck, parasymphyseal/body).</p>
+          </div>
+
+          <!-- Neck Triangles, Fascia & Structures to Respect -->
+          <div class="glass-sub p-4 sm:p-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <h4 class="font-bold text-base text-rose-600 dark:text-rose-400">Neck Triangles, Cervical Fascia &amp; Structures to Respect</h4>
+            <p><strong>Neck Triangles:</strong> <strong>Anterior triangle</strong>, <strong>posterior triangle</strong>, and <strong>suboccipital triangle</strong>.</p>
+            <p><strong>Cervical Fascia &amp; Retropharyngeal Space:</strong> Superficial and deep cervical fascia layers; <strong>retropharyngeal space</strong> lies behind the pharynx and anterior to prevertebral fascia/cervical spine.</p>
+            <p><strong>Smallest / Shortest Muscles Referenced:</strong> <strong>Stapedius</strong> (middle ear) and <strong>arrector pili</strong> (microscopic smooth muscle attached to hair follicle/dermis).</p>
+            <p><strong>Structures to Respect (Ch. 2):</strong> <strong>Common carotid artery</strong>, <strong>superficial temporal artery</strong>, <strong>facial artery</strong>, <strong>facial nerve (CN VII) &amp; parotid gland/duct</strong>, <strong>vertebral artery</strong>, <strong>submandibular gland</strong>, <strong>thyroid gland</strong>, <strong>cervical lymph nodes</strong>, <strong>brachial plexus</strong>, and <strong>infratemporal fossa / trigeminal nerve (CN V)</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Custom SVG Visual Plate 3: Skull Sutures, Mandible & Neck Triangles -->
+        <div class="glass-sub p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Visual Plate 3 · Chapter 2 Head, Neck &amp; Face</span>
+              <h4 class="font-bold text-base">Cranial Sutures, Mandibular Landmarks &amp; Lateral Neck Triangles</h4>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Custom SVG Diagram — Sutures, Mandible &amp; Anterior/Posterior/Suboccipital Zones</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 760 250" class="w-full max-w-4xl mx-auto h-auto rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-900/10 dark:border-white/10" role="img" aria-label="Diagram showing skull sutures, mandible landmarks, and anterior, posterior, and suboccipital neck regions">
+              <defs>
+                <pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="250" fill="url(#grid3)"/>
+
+              <!-- Left: Superior/Lateral Cranial Sutures -->
+              <g transform="translate(185, 22)">
+                <text x="0" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Cranial Vault &amp; Sutures (22 Skull Bones)</text>
+                <ellipse cx="0" cy="95" rx="68" ry="82" fill="#e11d48" fill-opacity="0.1" stroke="#e11d48" stroke-width="1.8"/>
+                <!-- Coronal suture -->
+                <path d="M -64 72 Q 0 56 64 72" fill="none" stroke="#e11d48" stroke-width="2.4"/>
+                <text x="0" y="54" text-anchor="middle" fill="#e11d48" font-size="10" font-weight="700">Coronal Suture</text>
+                <!-- Sagittal suture -->
+                <line x1="0" y1="64" x2="0" y2="144" stroke="#0284c7" stroke-width="2.4"/>
+                <text x="42" y="106" text-anchor="start" fill="#0284c7" font-size="10" font-weight="700">Sagittal Suture</text>
+                <!-- Lambdoid suture -->
+                <path d="M -56 144 Q 0 128 56 144" fill="none" stroke="#6366f1" stroke-width="2.4"/>
+                <text x="0" y="158" text-anchor="middle" fill="#4f46e5" font-size="10" font-weight="700">Lambdoid Suture</text>
+                <text x="0" y="196" text-anchor="middle" fill="currentColor" font-size="10">8 Cranial + 14 Facial Bones · 4 Fontanelles</text>
+                <text x="0" y="210" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">Ant. &amp; Post. Fossae · Ethmoid · Sphenoid</text>
+              </g>
+
+              <!-- Right: Lateral Neck Triangles & Structures to Respect -->
+              <g transform="translate(525, 22)">
+                <text x="0" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Neck Triangles &amp; High-Care Zones</text>
+                <!-- Head/neck silhouette -->
+                <ellipse cx="-10" cy="48" rx="34" ry="38" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M -26 84 L -32 178 L 58 178 L 46 135 L 14 84 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <!-- SCM diagonal band -->
+                <line x1="-18" y1="84" x2="36" y2="174" stroke="#e11d48" stroke-width="6" stroke-opacity="0.35" stroke-linecap="round"/>
+                <text x="16" y="132" fill="#be123c" font-size="9.5" font-weight="700">SCM</text>
+                <!-- Anterior triangle zone -->
+                <polygon points="-24,88 -16,88 -12,158 -30,158" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.3"/>
+                <text x="-82" y="122" fill="#0284c7" font-size="10" font-weight="700">Anterior Triangle</text>
+                <text x="-112" y="135" fill="currentColor" opacity="0.75" font-size="9">Carotid · Thyroid · Hyoids</text>
+                <!-- Posterior triangle zone -->
+                <polygon points="10,94 42,136 52,172 18,172" fill="#14b8a6" fill-opacity="0.22" stroke="#0d9488" stroke-width="1.3"/>
+                <text x="64" y="148" fill="#0d9488" font-size="10" font-weight="700">Posterior Triangle</text>
+                <text x="64" y="161" fill="currentColor" opacity="0.75" font-size="9">Brachial Plexus · Scalenes</text>
+                <!-- Suboccipital zone -->
+                <circle cx="18" cy="84" r="10" fill="#f59e0b" fill-opacity="0.28" stroke="#d97706" stroke-width="1.4"/>
+                <text x="64" y="86" fill="#d97706" font-size="10" font-weight="700">Suboccipital Zone</text>
+                <text x="64" y="99" fill="currentColor" opacity="0.75" font-size="9">Vertebral A. · 4 Suboccipitals</text>
+                <text x="0" y="204" text-anchor="middle" fill="currentColor" font-size="9.5">Respect: Carotid/Facial/Sup. Temp. Arteries, CN VII &amp; V, Parotid/Submandibular/Thyroid, Lymph Nodes</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Expandable Additional Information -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 5 (Head, Neck &amp; Face)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Skin, Fascia, Parotid &amp; Infratemporal Fossa Exploration:</strong> Superficial and deep layers of the face/neck house mimetic muscles, neurovascular branches (CN VII facial nerve, superficial temporal and facial arteries), salivary glands (parotid with parotid duct, submandibular), thyroid gland, cervical lymph nodes, brachial plexus roots/trunks, and deeper spaces like the infratemporal fossa (CN V / mandibular nerve branches) and retropharyngeal space.</p>
+              <p><strong>Clinical Cautions:</strong> Avoid heavy pressure over the carotid sheath/artery, anterior midline thyroid/larynx, swollen/tender lymph nodes, parotid/submandibular ducts/glands, or suspected mandibular fractures.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- MODULE 6: PALPATION TRAILS, TMJ & COMPLETE OIA TABLES               -->
+      <!-- ------------------------------------------------------------------- -->
+      <article id="mod-trails-oia" class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Module 06 · Practical Palpation Trails, TMJ &amp; OIA Atlas</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Bony Landmark Trails, TMJ &amp; Three Knuckle Test, Spinal Palpation &amp; OIA</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            All 9 palpation trails (3 Head/Face + 6 Spine/Thorax), TMJ &amp; Three Knuckle Test, Rule of 3s, spinal muscle level matrices, and complete Origins-Insertions-Actions (OIA) reference tables.
+          </p>
+        </div>
+
+        <!-- Bony Landmark Trails & TMJ Card Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="glass-sub p-4 space-y-1.5">
+            <h4 class="font-bold text-rose-600 dark:text-rose-400">Head, Neck &amp; Face Trails + TMJ (Ch. 2)</h4>
+            <p><strong>Trail 1 — "Around the Globe":</strong> Cranial vault exploration around neurocranium, sutures, and temporal/parietal/frontal/occipital contours.</p>
+            <p><strong>Trail 2 — "Jaw Jaunt":</strong> Mandibular body, angle, ramus, coronoid/condylar regions, and inferior border.</p>
+            <p><strong>Trail 3 — "Horseshoe Trek":</strong> Tracing the curved mandibular arch/horseshoe contour from one angle/ramus around the chin/mental region to the opposite side.</p>
+            <p><strong>TMJ &amp; Three Knuckle Test:</strong> Temporomandibular joint (articular disc, condyle, mandibular fossa) assessed with mouth opening/closing, protrusion/retraction, and lateral deviation; <strong>Three Knuckle Test</strong> checks functional mouth-opening width (~3 knuckles/PIP joints) and symmetry/pain.</p>
+          </div>
+
+          <div class="glass-sub p-4 space-y-1.5">
+            <h4 class="font-bold text-amber-600 dark:text-amber-400">Spine &amp; Thorax Trails + Rule of 3s (Unit 3)</h4>
+            <p><strong>Trail 1 — "Midline Ridge":</strong> Palpating spinous processes along the spinal midline from cervical to sacral/coccygeal levels.</p>
+            <p><strong>Trail 2 — "Crossing Paths":</strong> Key cross-referencing landmarks: <strong>T12 / 12th rib</strong>, <strong>L4 / iliac crest</strong>, <strong>C7</strong>, <strong>T2 superior angle</strong> (of scapula), <strong>T7 inferior angle</strong> (of scapula).</p>
+            <p><strong>Trail 3 — "Nape Lane":</strong> Posterior neck/suboccipital and upper cervical region (occiput, C1–C2, nuchal region).</p>
+            <p><strong>Trail 4 — "Buried Boulevard":</strong> Deeper transverse processes (TVPs) and lamina groove alongside spinous processes.</p>
+            <p><strong>Trail 5 — "Breastbone Ridge":</strong> Sternum landmarks from jugular notch, manubrium, sternal angle (Angle of Louis), body, to xiphoid process.</p>
+            <p><strong>Trail 6 — "One Bumpy Road":</strong> Tracing ribs along intercostal/rib paths, including <strong>1st rib</strong> and <strong>11th &amp; 12th ribs</strong>.</p>
+            <p><strong>Thoracic TP Palpation Rule of 3s:</strong> Mid-thoracic spinous processes angle inferiorly so a given spinous tip aligns roughly with the TVP of the vertebra below/level pattern described by the Rule of 3s in Unit 3.</p>
+          </div>
+        </div>
+
+        <!-- Complete OIA Table: Head, Face, Neck, Hyoids & Deep Cervical -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            OIA Table A — Facial Expression, Mastication, Neck, Hyoids &amp; Deep Cervical Flexors (Ch. 2)
+          </h4>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-2.5">Muscle / Group</th>
+                <th class="py-2 px-2.5">Origin (O)</th>
+                <th class="py-2 px-2.5">Insertion (I)</th>
+                <th class="py-2 px-2.5">Action (A)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Facial Expression Muscles</td>
+                <td class="py-2 px-2.5">Craniofacial bones &amp; fascia (nasal, maxilla, zygomatic, frontal/occipital, mandible, temporal/auricular regions)</td>
+                <td class="py-2 px-2.5">Skin, orbicularis/lip/eyelid/nostril/auricular/chin tissues &amp; galea/aponeurosis</td>
+                <td class="py-2 px-2.5">Occipitofrontalis (frontalis raises eyebrows/wrinkles forehead; occipital pulls scalp), orbicularis oculi (closes/squints eye), levator palpebrae superioris (elevates upper eyelid), nasalis &amp; depressor septi nasi (flares/constricts nostrils), levator labii superioris alaeque nasi / levator labii superioris / zygomaticus major &amp; minor / levator anguli oris / risorius (elevates/retracts/everts upper lip &amp; mouth angles), orbicularis oris (closes/protrudes lips), buccinator (compresses cheek against teeth), depressor anguli oris / depressor labii inferioris (depresses/everts lower lip/angle), mentalis (wrinkles chin), temporoparietalis &amp; auricularis (ear/scalp movements).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Platysma</td>
+                <td class="py-2 px-2.5">Subcutaneous fascia over superior chest/deltoid/clavicular region</td>
+                <td class="py-2 px-2.5">Inferior border of mandible &amp; subcutaneous tissue/skin of lower face</td>
+                <td class="py-2 px-2.5">Tenses skin of neck/lower face; assists in depressing mandible and lower lip.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Sternocleidomastoid (SCM)</td>
+                <td class="py-2 px-2.5">Sternal head: manubrium of sternum; Clavicular head: medial 1/3 of clavicle</td>
+                <td class="py-2 px-2.5">Mastoid process of temporal bone (and lateral superior nuchal line)</td>
+                <td class="py-2 px-2.5">Unilateral: rotates head to contralateral side &amp; laterally flexes neck ipsilaterally; Bilateral: flexes cervical spine / assists head movement per neck posture.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Scalenes (Anterior, Middle, Posterior, Minimus)</td>
+                <td class="py-2 px-2.5">Cervical TVPs (Anterior: C3–C6; Middle: C2–C7; Posterior: C5–C7; Minimus: C7/lower cervical TVP)</td>
+                <td class="py-2 px-2.5">1st rib (Anterior &amp; Middle/Minimus); 2nd rib (Posterior)</td>
+                <td class="py-2 px-2.5">Elevate 1st/2nd ribs (inspiration); lateral flexion of cervical neck (and cervical flexion/stabilization).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Masseter</td>
+                <td class="py-2 px-2.5">Zygomatic arch (superficial: anterior/inferior border &amp; maxillary/zygomatic process; deep: posterior/medial/inferior border)</td>
+                <td class="py-2 px-2.5">Angle and lateral ramus of mandible (and coronoid process)</td>
+                <td class="py-2 px-2.5">Elevates mandible (closes jaw); assists protraction/stabilization.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Temporalis</td>
+                <td class="py-2 px-2.5">Temporal fossa &amp; temporal fascia</td>
+                <td class="py-2 px-2.5">Coronoid process and anterior border of mandibular ramus</td>
+                <td class="py-2 px-2.5">Elevates mandible; posterior fibers retract mandible.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Medial Pterygoid</td>
+                <td class="py-2 px-2.5">Medial surface of lateral pterygoid plate (sphenoid) &amp; tuberosity/palatine</td>
+                <td class="py-2 px-2.5">Medial (inner) surface of mandibular angle and ramus</td>
+                <td class="py-2 px-2.5">Elevates mandible; assists protrusion &amp; lateral deviation (contralateral shift).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Lateral Pterygoids (Sup. &amp; Inf. Heads)</td>
+                <td class="py-2 px-2.5">Superior head: greater wing of sphenoid; Inferior head: lateral surface of lateral pterygoid plate</td>
+                <td class="py-2 px-2.5">Superior: TMJ articular disc/capsule; Inferior: neck of mandibular condyle</td>
+                <td class="py-2 px-2.5">Protracts mandible, assists depressing mandible (mouth opening), and produces contralateral lateral deviation when unilateral.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Suprahyoids (Digastric, Stylohyoid, Geniohyoid, Mylohyoid)</td>
+                <td class="py-2 px-2.5">Digastric: mastoid notch (posterior belly) &amp; digastric fossa of mandible (anterior belly); Stylohyoid: styloid process; Geniohyoid: inferior mental spine; Mylohyoid: mylohyoid line of mandible</td>
+                <td class="py-2 px-2.5">Hyoid bone (body/greater horn) &amp; mylohyoid raphe</td>
+                <td class="py-2 px-2.5">Elevate hyoid bone and floor of mouth; depress mandible when hyoid is stabilized (swallowing/opening jaw).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Infrahyoids (Sternohyoid, Sternothyroid, Thyrohyoid, Omohyoid)</td>
+                <td class="py-2 px-2.5">Sternohyoid: posterior manubrium/SC joint; Sternothyroid: posterior manubrium; Thyrohyoid: oblique line of thyroid cartilage; Omohyoid: superior border of scapula (via intermediate tendon)</td>
+                <td class="py-2 px-2.5">Hyoid bone (sternohyoid, thyrohyoid, omohyoid) and thyroid cartilage (sternothyroid)</td>
+                <td class="py-2 px-2.5">Depress hyoid bone and/or thyroid cartilage/larynx; thyrohyoid approximates hyoid and thyroid cartilage; omohyoid works eccentrically with suprahyoids.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Deep Cervical Flexors (Rectus Capitis Ant. &amp; Lat., Longus Capitis, Longus Cervicis/Colli)</td>
+                <td class="py-2 px-2.5">Rectus capitis anterior &amp; lateralis: C1 (atlas); Longus capitis: C3–C6 TVPs; Longus cervicis (colli): anterior vertebral bodies &amp; TVPs (C5–T3 / lower cervical–upper thoracic)</td>
+                <td class="py-2 px-2.5">Occipital bone basilar part (rectus capitis anterior &amp; longus capitis); C1 jugular process (rectus capitis lateralis); anterior C1–C6 bodies/TVPs (longus cervicis)</td>
+                <td class="py-2 px-2.5">Flex and stabilize head and cervical spine; unilateral action assists lateral flexion/rotation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Complete OIA Table: Spine, Suboccipitals & Thorax -->
+        <div class="table-wrap overflow-x-auto glass-sub p-4">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            OIA Table B — Suboccipitals, Erector Spinae, Transversospinalis, Splenii, Serrati, Diaphragm, Core &amp; QL (Unit 3)
+          </h4>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-900/10 dark:border-white/10 uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-2.5">Muscle / Group</th>
+                <th class="py-2 px-2.5">Origin (O)</th>
+                <th class="py-2 px-2.5">Insertion (I)</th>
+                <th class="py-2 px-2.5">Action (A)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-900/5 dark:divide-white/5">
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Suboccipitals (Rectus Capitis Post. Major &amp; Minor, Obliquus Capitis Sup. &amp; Inf.)</td>
+                <td class="py-2 px-2.5">Rectus capitis post. major: C2 SP; Rectus capitis post. minor: C1 posterior tubercle; Obliquus capitis sup.: C1 TVP; Obliquus capitis inf.: C2 SP</td>
+                <td class="py-2 px-2.5">Occipital bone (inferior nuchal line / below nuchal line) &amp; C1 TVP (for obliquus capitis inferior)</td>
+                <td class="py-2 px-2.5">Extend head (and rotate C1 on C2 via obliquus capitis inferior); linked to myodural bridge / rectus capitis posterior minor / CSF &amp; tension headaches.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Erector Spinae (Iliocostalis, Longissimus, Spinalis)</td>
+                <td class="py-2 px-2.5">Common inferior attachment via broad aponeurosis/tendon: posterior iliac crest, posterior sacrum, sacroiliac/spinous attachments &amp; lumbar/lower thoracic SPs</td>
+                <td class="py-2 px-2.5">Rib angles, thoracic/cervical TVPs &amp; SPs, and mastoid process (longissimus capitis) across capitis/cervical/thoracic/lumbar levels</td>
+                <td class="py-2 px-2.5">Bilateral: extend vertebral column/head; Unilateral: lateral flexion and eccentric control of spinal flexion.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Transversospinalis (Semispinalis, Multifidi, Rotatores)</td>
+                <td class="py-2 px-2.5">Transverse processes (TVPs)</td>
+                <td class="py-2 px-2.5">Spinous processes (SPs) above: Semispinalis (~5–6 segments), Multifidi (~2–4/3–4 segments), Rotatores (~1–2 segments)</td>
+                <td class="py-2 px-2.5">Segmental stabilization, extension, and contralateral/rotatory control of the spine.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Splenius Capitis &amp; Splenius Cervicis</td>
+                <td class="py-2 px-2.5">Ligamentum nuchae &amp; spinous processes of lower cervical/upper thoracic vertebrae (C7–T4 / T3–T6)</td>
+                <td class="py-2 px-2.5">Splenius capitis: mastoid process &amp; lateral occipital bone; Splenius cervicis: upper cervical TVPs (C1–C3)</td>
+                <td class="py-2 px-2.5">Bilateral: extend head/neck; Unilateral: ipsilateral rotation and lateral flexion of head/neck.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Serratus Posterior Superior &amp; Inferior</td>
+                <td class="py-2 px-2.5">Superior: ligamentum nuchae &amp; SPs ~C7–T3; Inferior: SPs ~T11–L2 via thoracolumbar fascia</td>
+                <td class="py-2 px-2.5">Superior: posterior aspects of upper ribs (~2–5); Inferior: inferior borders of lower ribs (~9–12)</td>
+                <td class="py-2 px-2.5">Superior elevates upper ribs; Inferior depresses/anchors lower ribs.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Diaphragm</td>
+                <td class="py-2 px-2.5">Xiphoid process (sternal), lower costal cartilages/ribs 6–12 (costal), and upper lumbar vertebrae/crura (lumbar)</td>
+                <td class="py-2 px-2.5">Central tendon</td>
+                <td class="py-2 px-2.5">Primary muscle of inspiration (dome descends, increasing thoracic volume).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Rectus Abdominis</td>
+                <td class="py-2 px-2.5">Pubic crest and pubic symphysis</td>
+                <td class="py-2 px-2.5">Costal cartilages of ribs 5–7 and xiphoid process</td>
+                <td class="py-2 px-2.5">Flexes trunk, posteriorly tilts pelvis, compresses abdominal contents.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">External Oblique</td>
+                <td class="py-2 px-2.5">External surfaces of lower ribs (5–12)</td>
+                <td class="py-2 px-2.5">Anterior iliac crest, pubic tubercle/crest, and linea alba/rectus sheath</td>
+                <td class="py-2 px-2.5">Bilateral: flexes trunk/compresses abdomen; Unilateral: contralateral trunk rotation &amp; ipsilateral lateral flexion.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Internal Oblique</td>
+                <td class="py-2 px-2.5">Thoracolumbar fascia, anterior 2/3 of iliac crest, and lateral inguinal ligament</td>
+                <td class="py-2 px-2.5">Inferior borders of lower ribs (10–12), linea alba, and conjoint tendon/pubis</td>
+                <td class="py-2 px-2.5">Bilateral: flexes trunk/compresses abdomen; Unilateral: ipsilateral trunk rotation &amp; ipsilateral lateral flexion.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Transverse Abdominis</td>
+                <td class="py-2 px-2.5">Inner surfaces of lower costal cartilages (7–12), thoracolumbar fascia, iliac crest, and inguinal ligament</td>
+                <td class="py-2 px-2.5">Linea alba and pubic crest</td>
+                <td class="py-2 px-2.5">Compresses abdominal viscera and stabilizes lumbar spine/pelvis.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Quadratus Lumborum (QL)</td>
+                <td class="py-2 px-2.5">Iliolumbar ligament and adjacent posterior iliac crest</td>
+                <td class="py-2 px-2.5">Inferior border of 12th rib and TVPs of L1–L4</td>
+                <td class="py-2 px-2.5">Unilateral: laterally flexes lumbar spine / elevates pelvis; Bilateral: fixes/depresses 12th rib &amp; stabilizes lumbar spine.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-semibold">Intercostals (External, Internal, Innermost)</td>
+                <td class="py-2 px-2.5">Inferior border of rib above</td>
+                <td class="py-2 px-2.5">Superior border of rib below</td>
+                <td class="py-2 px-2.5">Support intercostal spaces and assist rib cage mechanics during breathing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Spinal Levels Matrix & Synergists Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm">
+          <div class="glass-sub p-4 space-y-2">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Spinal Levels Matrix — Erector Spinae &amp; Transversospinalis (Unit 3)
+            </h4>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li><strong>Erector Spinae:</strong> <em>Iliocostalis</em> (lumbar, thoracic, cervical), <em>Longissimus</em> (thoracic, cervical, capitis), <em>Spinalis</em> (thoracic, cervical, capitis).</li>
+              <li><strong>Transversospinalis:</strong> <em>Semispinalis</em> (thoracic, cervical, capitis), <em>Multifidi</em> (sacral, lumbar, thoracic, cervical), <em>Rotatores</em> (lumbar, thoracic, cervical).</li>
+            </ul>
+          </div>
+
+          <div class="glass-sub p-4 space-y-2">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Synergists &amp; Reciprocal Inhibition Highlights (Ch. 2 &amp; Unit 3)
+            </h4>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li><strong>Vertebral Column &amp; Thorax Synergists:</strong> Erector spinae, transversospinalis, splenii, suboccipitals, abdominals/core, QL, scalenes, diaphragm, and intercostals coordinate posture, respiration, and multi-planar spinal motion.</li>
+              <li><strong>Head/Neck &amp; Jaw Synergists:</strong> Suprahyoids and infrahyoids coordinate hyoid/laryngeal/mandibular stability; masseter, temporalis, and medial/lateral pterygoids coordinate jaw elevation, protrusion, retraction, and lateral shift.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Expandable Additional Information -->
+        <div class="accordion-item glass-sub overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-3.5 flex items-center justify-between text-left font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+            <span>Additional Information &amp; Full Slide Details — Module 6 (Trails, TMJ &amp; OIA)</span>
+            <span class="accordion-chevron text-xs font-bold">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-900/5 dark:border-white/5">
+              <p><strong>Myodural Bridge, CSF &amp; Tension Headaches:</strong> Rectus capitis posterior minor connects to the posterior atlanto-occipital membrane / dura mater (myodural bridge); suboccipital hypertonicity and dural tension are clinically discussed in relation to cerebrospinal fluid (CSF) dynamics and tension-type headaches.</p>
+              <p><strong>Workbook &amp; Quiz Readiness:</strong> Practice combining bony landmark trails (e.g., T12/12th rib, L4/iliac crest, T2/T7 scapular angles, sternal angle) with exact muscle attachments and actions for Unit 1, Unit 3, and Chapter 2 assessments.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: SEARCHABLE GLOSSARY                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-glossary" class="hidden space-y-6 fade-in">
+      <div class="glass-panel p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Offline Reference Index</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Gross Anatomy 101 Glossary</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Search anatomical terms, bony landmark features, joint types, muscles, clinical abbreviations, and structures from Unit 1, Unit 3, and Chapter 2.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+            <input
+              id="glossarySearchInput"
+              type="search"
+              placeholder="Filter terms, landmarks, muscles, abbreviations..."
+              class="w-full sm:w-72 px-4 py-2.5 rounded-2xl glass-sub text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <select
+              id="glossaryCategoryFilter"
+              aria-label="Filter glossary by category"
+              class="px-3.5 py-2.5 rounded-2xl glass-sub text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"
+            >
+              <option value="all">All Categories</option>
+              <option value="Foundations & Planes">Foundations &amp; Planes</option>
+              <option value="Osteology & Landmarks">Osteology &amp; Landmarks</option>
+              <option value="Joints & Biomechanics">Joints &amp; Biomechanics</option>
+              <option value="Myology & Soft Tissue">Myology &amp; Soft Tissue</option>
+              <option value="Spine, Thorax & Head/Neck">Spine, Thorax &amp; Head/Neck</option>
+              <option value="Abbreviations & Clinical">Abbreviations &amp; Clinical</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="glossaryCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></div>
+        <div id="glossaryList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: INTERACTIVE ANKI-STYLE FLASHCARDS                             -->
+    <!-- ===================================================================== -->
+    <section id="view-flashcards" class="hidden space-y-6 fade-in">
+      <div class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Spaced Recall Deck</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Interactive Flashcards</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Click card or press <kbd class="px-1.5 py-0.5 text-xs rounded bg-slate-200 dark:bg-slate-800">Space</kbd> to flip; rate recall with <strong>Again</strong>, <strong>Hard</strong>, <strong>Good</strong>, or <strong>Easy</strong>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="deckFilterSelect" aria-label="Select Flashcard Deck" class="px-3.5 py-2 rounded-2xl glass-sub text-sm font-medium cursor-pointer">
+              <option value="all">All Decks</option>
+              <option value="Unit 1: Foundations & Osteology">Unit 1: Foundations &amp; Osteology</option>
+              <option value="Unit 1: Joints & Myology">Unit 1: Joints &amp; Myology</option>
+              <option value="Unit 3: Spine & Thorax">Unit 3: Spine &amp; Thorax</option>
+              <option value="Ch. 2: Head, Neck & Face">Ch. 2: Head, Neck &amp; Face</option>
+            </select>
+            <button type="button" id="resetDeckStatsBtn" class="px-3.5 py-2 rounded-2xl glass-sub text-xs font-semibold hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300 transition cursor-pointer">
+              Reset Ratings
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress & Recall Tally Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs">
+          <div class="glass-sub p-3">
+            <div id="fcPosition" class="text-base font-extrabold">1 / 1</div>
+            <div class="text-slate-500 dark:text-slate-400">Card</div>
+          </div>
+          <div class="glass-sub p-3">
+            <div id="fcAgainCount" class="text-base font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-slate-500 dark:text-slate-400">Again</div>
+          </div>
+          <div class="glass-sub p-3">
+            <div id="fcHardCount" class="text-base font-extrabold text-amber-600 dark:text-amber-400">0</div>
+            <div class="text-slate-500 dark:text-slate-400">Hard</div>
+          </div>
+          <div class="glass-sub p-3">
+            <div id="fcGoodCount" class="text-base font-extrabold text-sky-600 dark:text-sky-400">0</div>
+            <div class="text-slate-500 dark:text-slate-400">Good</div>
+          </div>
+          <div class="glass-sub p-3 col-span-2 sm:col-span-1">
+            <div id="fcEasyCount" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-slate-500 dark:text-slate-400">Easy</div>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="flashcard-scene max-w-2xl mx-auto w-full">
+          <div id="flashcardInner" class="flashcard-inner cursor-pointer min-h-[270px] sm:min-h-[300px]" role="button" tabindex="0" aria-label="Flip flashcard">
+            <!-- Front -->
+            <div class="flashcard-face glass-panel p-6 sm:p-8 flex flex-col justify-between min-h-[270px] sm:min-h-[300px]">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcDeckBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300">Deck</span>
+                <span id="fcRatingTag" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Unrated</span>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <p id="fcFrontText" class="text-lg sm:text-xl font-bold leading-snug"></p>
+              </div>
+              <div class="text-center text-xs text-slate-500 dark:text-slate-400">
+                Click card or press Spacebar to reveal answer
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back glass-panel p-6 sm:p-8 flex flex-col justify-between min-h-[270px] sm:min-h-[300px] border-sky-500/30">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Answer</span>
+                <span id="fcSourceTag" class="text-xs text-slate-500 dark:text-slate-400">Source</span>
+              </div>
+              <div class="my-auto py-4">
+                <p id="fcBackText" class="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 whitespace-pre-line"></p>
+              </div>
+              <div class="text-center text-xs text-slate-500 dark:text-slate-400">
+                Rate your recall below to advance
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Anki Recall Buttons -->
+        <div class="max-w-2xl mx-auto w-full space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" id="fcPrevBtn" class="px-4 py-2.5 rounded-2xl glass-sub text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+              ← Previous
+            </button>
+            <button type="button" id="fcFlipBtn" class="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow transition cursor-pointer">
+              Flip Card
+            </button>
+            <button type="button" id="fcNextBtn" class="px-4 py-2.5 rounded-2xl glass-sub text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
+              Next →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" data-rate="again" class="fc-rate-btn py-2.5 px-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm font-bold transition cursor-pointer">
+              Again
+            </button>
+            <button type="button" data-rate="hard" class="fc-rate-btn py-2.5 px-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm font-bold transition cursor-pointer">
+              Hard
+            </button>
+            <button type="button" data-rate="good" class="fc-rate-btn py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-sm font-bold transition cursor-pointer">
+              Good
+            </button>
+            <button type="button" data-rate="easy" class="fc-rate-btn py-2.5 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm font-bold transition cursor-pointer">
+              Easy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: RANDOMIZED MULTIPLE-CHOICE PRACTICE QUIZ BANK                -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="hidden space-y-6 fade-in">
+      <div class="glass-panel p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900/10 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Exam Readiness Assessment</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Randomized Practice Quiz Bank</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Questions drawn from Unit 1, Unit 3 (Spine &amp; Thorax), and Chapter 2 (Head, Neck &amp; Face) with instant grading and rationales.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="quizTopicFilter" aria-label="Filter Quiz Topic" class="px-3.5 py-2 rounded-2xl glass-sub text-sm font-medium cursor-pointer">
+              <option value="all">All Topics (Shuffled)</option>
+              <option value="Unit 1">Unit 1: Foundations, Bone, Joints &amp; Muscle</option>
+              <option value="Unit 3">Unit 3: Spine &amp; Thorax</option>
+              <option value="Chapter 2">Chapter 2: Head, Neck &amp; Face</option>
+            </select>
+            <button type="button" id="reshuffleQuizBtn" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow transition cursor-pointer">
+              New Shuffled Set
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Summary -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="glass-sub p-3.5">
+            <div id="quizScoreText" class="text-lg sm:text-xl font-extrabold text-sky-600 dark:text-sky-400">0 / 0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Score</div>
+          </div>
+          <div class="glass-sub p-3.5">
+            <div id="quizAnsweredText" class="text-lg sm:text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Answered</div>
+          </div>
+          <div class="glass-sub p-3.5">
+            <div id="quizPercentText" class="text-lg sm:text-xl font-extrabold text-teal-600 dark:text-teal-400">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Accuracy</div>
+          </div>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quizQuestionsContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+    <p>GAstudy · Gross Anatomy 101 Offline Study Guide for RMT Students (Axiom Career College) · Unit 1, Unit 3 &amp; Chapter 2</p>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- EMBEDDED OFFLINE STUDY DATA & INTERACTIVE ENGINE                        -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------------------
+      // 1. GLOSSARY DATA (Unit 1, Unit 3, Ch. 2)
+      // ---------------------------------------------------------------------
+      const GLOSSARY_DATA = [
+        { term: 'Anatomical Position', cat: 'Foundations & Planes', def: 'Upright standing reference posture facing forward, feet slightly apart/parallel, arms at sides with palms facing anteriorly (supinated) and thumbs pointing laterally.' },
+        { term: 'Coronal / Frontal Plane (X)', cat: 'Foundations & Planes', def: 'Vertical plane dividing the body into anterior (front) and posterior (back) sections; abduction/adduction and lateral flexion align with frontal/coronal mechanics.' },
+        { term: 'Sagittal Plane & Midline (Y)', cat: 'Foundations & Planes', def: 'Vertical plane dividing left and right; the midsagittal/median plane passes along the midline into equal left and right halves. Flexion and extension occur primarily in the sagittal plane.' },
+        { term: 'Transverse / Horizontal Plane (Z)', cat: 'Foundations & Planes', def: 'Horizontal plane dividing superior (cranial/cephalad) and inferior (caudal) portions; axial rotation occurs in the transverse plane.' },
+        { term: 'Supine / Prone / Semi-Recumbent / Side-Line', cat: 'Foundations & Planes', def: 'Core RMT treatment positions: supine (face up), prone (face down), semi-recumbent/semi-Fowler\'s (reclined trunk support), and side-line/lateral recumbent (lying on side).' },
+        { term: 'Active, Passive & Resisted Movement', cat: 'Foundations & Planes', def: 'Client-performed voluntary motion (active), practitioner-moved relaxed motion (passive), and client effort against resistance (resisted).' },
+        { term: 'Three Palpation Principles', cat: 'Foundations & Planes', def: 'Move slowly, avoid excessive pressure, and maintain focus.' },
+        { term: 'Axial vs. Appendicular Skeleton (~214 Bones)', cat: 'Osteology & Landmarks', def: 'Approximate ~214 total bones in the Unit 1 reference: 80 axial bones and 134 appendicular bones, grouped into long, short, flat, irregular, and sesamoid shapes.' },
+        { term: 'Cortical vs. Spongy Bone & Hydroxyapatite', cat: 'Osteology & Landmarks', def: 'Dense outer cortical (compact) bone and trabecular spongy (cancellous) bone with marrow; mineralized by calcium hydroxyapatite and remodeled by osteoblasts and osteoclasts (~8-year cycle).' },
+        { term: 'Periosteum', cat: 'Osteology & Landmarks', def: 'Dense fibrous connective tissue membrane covering outer bone surfaces (except articular surfaces), supporting attachment and bone growth/remodeling.' },
+        { term: 'Non-Articulating Prominences', cat: 'Osteology & Landmarks', def: 'Crest, epicondyle, line, malleolus, notch, process, protuberance, spine, spinous process, trochanter, tubercle, and tuberosity.' },
+        { term: 'Depressions & Openings', cat: 'Osteology & Landmarks', def: 'Fissure (cleft), foramen (opening), fossa (shallow depression/basin), fovea (small pit), meatus (canal/passage), sinus (air cavity), and sulcus (groove).' },
+        { term: 'Joints (~456) & Synovial Subtypes', cat: 'Joints & Biomechanics', def: '~456 joints across fibrous (synarthrosis: sutures, gomphosis, syndesmoses), cartilaginous (amphiarthrosis: synchondrosis, symphysis/IV discs), and synovial (diarthroses: gliding/plane, hinge/ginglymus, pivot/trochoid, condyloid/ellipsoid, saddle, ball-and-socket/spheroid).' },
+        { term: 'DJD, Crepitus, Cavitation, Luxation & Subluxation', cat: 'Joints & Biomechanics', def: 'DJD/osteoarthritis (degenerative joint disease), crepitus (grating/popping sensation/sound), cavitation (joint gas/pop), luxation (complete dislocation), subluxation (partial dislocation).' },
+        { term: 'Rule of the Joint', cat: 'Joints & Biomechanics', def: 'Functional principle relating muscles crossing a joint and innervation to the mechanics and assessment of that joint.' },
+        { term: 'Myofilaments, Fascicles & ~6 Trillion Fibers', cat: 'Myology & Soft Tissue', def: '~6 trillion muscle fibers bundled into fascicles containing myofibrils with myosin and actin myofilaments.' },
+        { term: 'Agonist, Antagonist, Synergist & Reciprocal Inhibition', cat: 'Myology & Soft Tissue', def: 'Agonist (prime mover), antagonist (opposing action), synergist (assists/stabilizes/neutralizes), and reciprocal inhibition (agonist contraction paired with antagonist relaxation/inhibition).' },
+        { term: 'Three Strength Factors & Open/Closed Kinetic Chains', cat: 'Myology & Soft Tissue', def: 'Strength depends on physiological, neurological, and mechanical factors (plus length-tension and muscle memory). Open kinetic chain has a free distal end; closed kinetic chain has a fixed/weight-bearing distal end.' },
+        { term: 'Tendon, Ligament, Fascia, Retinaculum & Bursa', cat: 'Myology & Soft Tissue', def: 'Tendon (muscle to bone), ligament (bone to bone), superficial/deep fascia, retinaculum (fibrous tendon restraint), bursa (friction-reducing fluid sac), plus vessels, nerves, and lymph nodes.' },
+        { term: '24 Vertebrae, Sacrum, Coccyx & Spinal Curves', cat: 'Spine, Thorax & Head/Neck', def: '24 movable vertebrae (7 cervical, 12 thoracic, 5 lumbar) + sacrum + coccyx. Primary curves (kyphosis): thoracic and sacral; secondary curves (lordosis): cervical and lumbar.' },
+        { term: 'C1 (Atlas), C2 (Dens) & C6 Carotid Tubercle', cat: 'Spine, Thorax & Head/Neck', def: 'C1 supports the skull; C2 has the dens (odontoid process) pivot; C6 bears the carotid tubercle (carotid artery occlusion maneuver landmark).' },
+        { term: '12 Pairs of Ribs & Sternum Landmarks', cat: 'Spine, Thorax & Head/Neck', def: 'True ribs (1–7), false ribs (8–10), floating ribs (11–12). Sternum features jugular notch, manubrium, sternal angle (Angle of Louis), body, and xiphoid process.' },
+        { term: 'IV Disc, Meninges & Ligamentum Nuchae', cat: 'Spine, Thorax & Head/Neck', def: 'IV disc has annulus fibrosus and nucleus pulposus. Meninges: pia, arachnoid, dura. Ligamentum nuchae continues inferiorly as supraspinous ligament alongside thoracolumbar aponeurosis and abdominal aorta.' },
+        { term: '22 Skull Bones, Sutures, Fontanelles & Fossae', cat: 'Spine, Thorax & Head/Neck', def: '8 cranial + 14 facial bones; coronal, sagittal, and lambdoid sutures; anterior, posterior, mastoid, and sphenoid fontanelles; anterior, middle, and posterior cranial fossae.' },
+        { term: 'Neck Triangles & Structures to Respect (Ch. 2)', cat: 'Spine, Thorax & Head/Neck', def: 'Anterior, posterior, and suboccipital triangles; retropharyngeal space; stapedius and arrector pili; structures to respect include common carotid, superficial temporal & facial arteries, CN VII & parotid duct/gland, vertebral artery, submandibular & thyroid glands, cervical lymph nodes, brachial plexus, and infratemporal fossa CN V.' },
+        { term: 'RMT / TVP / SP / TMJ / CSF / CNS / SNS', cat: 'Abbreviations & Clinical', def: 'RMT (Registered Massage Therapist), TVP (Transverse Process), SP (Spinous Process), TMJ (Temporomandibular Joint), CSF (Cerebrospinal Fluid), CNS (Central Nervous System), SNS (Sympathetic Nervous System).' }
+      ];
+
+      // ---------------------------------------------------------------------
+      // 2. FLASHCARDS DATA
+      // ---------------------------------------------------------------------
+      const FLASHCARDS_DATA = [
+        { id: 'fc1', deck: 'Unit 1: Foundations & Osteology', source: 'Unit 1', front: 'What are the 3 planes (X, Y, Z) and their primary associated movements?', back: '• Coronal / Frontal (X): anterior/posterior division; abduction/adduction & lateral flexion.\n• Sagittal (Y): left/right division (midsagittal = midline); flexion & extension.\n• Transverse / Horizontal (Z): superior/inferior division; rotation.' },
+        { id: 'fc2', deck: 'Unit 1: Foundations & Osteology', source: 'Unit 1', front: 'List the three palpation movement types and the three palpation principles.', back: '• Movement types: Active, Passive, and Resisted movement.\n• Three principles: (1) Move slowly, (2) Avoid excessive pressure, (3) Focus.' },
+        { id: 'fc3', deck: 'Unit 1: Foundations & Osteology', source: 'Unit 1', front: 'How many bones are in the axial vs. appendicular skeleton (~214 total), and what are the 5 bone shapes?', back: '• Axial: 80 bones | Appendicular: 134 bones (~214 total).\n• Five shapes: Long, Short, Flat, Irregular, and Sesamoid.' },
+        { id: 'fc4', deck: 'Unit 1: Foundations & Osteology', source: 'Unit 1', front: 'Name the 7 depression & opening landmark terms in Unit 1.', back: 'Fissure, Foramen, Fossa, Fovea, Meatus, Sinus, and Sulcus.' },
+        { id: 'fc5', deck: 'Unit 1: Joints & Myology', source: 'Unit 1', front: 'Name the 6 synovial joint subtypes and define luxation vs. subluxation.', back: '• Synovial subtypes: Gliding/plane, Hinge/ginglymus, Pivot/trochoid, Condyloid/ellipsoid, Saddle, Ball-and-socket/spheroid.\n• Luxation = complete dislocation; Subluxation = partial dislocation.' },
+        { id: 'fc6', deck: 'Unit 1: Joints & Myology', source: 'Unit 1', front: 'What are the 3 strength factors, and how do open vs. closed kinetic chains differ?', back: '• Strength factors: Physiological, Neurological, Mechanical.\n• Open kinetic chain: distal segment free in space.\n• Closed kinetic chain: distal segment fixed/bearing weight.' },
+        { id: 'fc7', deck: 'Unit 3: Spine & Thorax', source: 'Unit 3', front: 'Which spinal curves are primary (kyphosis) vs. secondary (lordosis)?', back: '• Primary (kyphosis): Thoracic kyphosis & Sacral kyphosis.\n• Secondary (lordosis): Cervical lordosis & Lumbar lordosis.' },
+        { id: 'fc8', deck: 'Unit 3: Spine & Thorax', source: 'Unit 3', front: 'Classify the 12 pairs of ribs and name the 5 sternum landmarks.', back: '• Ribs: True (1–7), False (8–10), Floating (11–12).\n• Sternum: Jugular notch, Manubrium, Sternal angle (Angle of Louis), Body, Xiphoid process.' },
+        { id: 'fc9', deck: 'Unit 3: Spine & Thorax', source: 'Unit 3', front: 'What are the key landmarks in Palpation Trail 2 ("Crossing Paths") and Trail 5 ("Breastbone Ridge")?', back: '• Crossing Paths: T12/12th rib, L4/iliac crest, C7, T2 superior angle, T7 inferior angle.\n• Breastbone Ridge: Jugular notch, manubrium, sternal angle, body, xiphoid process.' },
+        { id: 'fc10', deck: 'Unit 3: Spine & Thorax', source: 'Unit 3', front: 'Compare Erector Spinae and Transversospinalis segment spans and O/I direction.', back: '• Erector Spinae (lateral to medial: Iliocostalis, Longissimus, Spinalis): broad inferior origin (iliac crest, posterior sacrum, lumbar SPs) to ribs/TVPs/SPs/mastoid; extend & laterally flex.\n• Transversospinalis (deep, TVPs to SPs): Semispinalis (~5–6), Multifidi (~3–4 to sacrum), Rotatores (~1–2).' },
+        { id: 'fc11', deck: 'Ch. 2: Head, Neck & Face', source: 'Chapter 2', front: 'How many skull bones exist (cranial vs. facial), and name the 3 major sutures & 4 fontanelles.', back: '• 22 skull bones: 8 cranial + 14 facial.\n• Sutures: Coronal, Sagittal, Lambdoid.\n• Fontanelles: Anterior, Posterior, Mastoid, Sphenoid.' },
+        { id: 'fc12', deck: 'Ch. 2: Head, Neck & Face', source: 'Chapter 2', front: 'Compare Masseter, Temporalis, Medial Pterygoid, and Lateral Pterygoids.', back: '• Masseter: zygomatic arch to angle/ramus of mandible → elevates mandible.\n• Temporalis: temporal fossa to coronoid process/ramus → elevates & retracts mandible.\n• Medial pterygoid: lateral pterygoid plate to medial angle/ramus → elevates & assists lateral/protrusive shift.\n• Lateral pterygoid: sphenoid/lateral pterygoid plate to TMJ disc/capsule & condylar neck → protracts, assists depression & contralateral shift.' },
+        { id: 'fc13', deck: 'Ch. 2: Head, Neck & Face', source: 'Chapter 2', front: 'List the suprahyoid and infrahyoid muscles and their general hyoid/laryngeal actions.', back: '• Suprahyoids (Digastric, Stylohyoid, Geniohyoid, Mylohyoid): elevate hyoid/floor of mouth; depress mandible when hyoid is fixed.\n• Infrahyoids (Sternohyoid, Sternothyroid, Thyrohyoid, Omohyoid): depress hyoid/larynx/thyroid cartilage; omohyoid works eccentrically with suprahyoids.' },
+        { id: 'fc14', deck: 'Ch. 2: Head, Neck & Face', source: 'Chapter 2', front: 'Name the 4 deep cervical flexors and the 3 neck triangles.', back: '• Deep cervical flexors: Rectus capitis anterior, Rectus capitis lateralis, Longus capitis, Longus cervicis (colli).\n• Neck triangles: Anterior, Posterior, Suboccipital.' }
+      ];
+
+      // ---------------------------------------------------------------------
+      // 3. PRACTICE QUIZ BANK
+      // ---------------------------------------------------------------------
+      const QUIZ_DATA = [
+        {
+          topic: 'Unit 1',
+          q: 'According to Unit 1, which breakdown reflects the ~214 bones of the skeleton?',
+          options: ['80 axial bones and 134 appendicular bones', '106 axial bones and 108 appendicular bones', '80 appendicular bones and 134 axial bones', '22 cranial bones and 192 postcranial bones'],
+          answer: 0,
+          rationale: 'Unit 1 specifies ~214 bones total divided into 80 axial bones and 134 appendicular bones.'
+        },
+        {
+          topic: 'Unit 1',
+          q: 'Which movement primarily occurs in the sagittal plane (Y)?',
+          options: ['Abduction and adduction', 'Flexion and extension', 'Axial rotation', 'Pronation and supination in the horizontal slice'],
+          answer: 1,
+          rationale: 'Flexion and extension occur primarily in the sagittal plane; abduction/adduction align with frontal/coronal mechanics and rotation with the transverse plane.'
+        },
+        {
+          topic: 'Unit 1',
+          q: 'Which list contains ONLY non-articulating bony prominences from Unit 1?',
+          options: ['Foramen, fossa, meatus, sinus', 'Crest, epicondyle, line, trochanter, tuberosity', 'Fissure, fovea, sulcus, condyle', 'Sutures, gomphosis, symphysis, syndesmosis'],
+          answer: 1,
+          rationale: 'Crest, epicondyle, line, malleolus, notch, process, protuberance, spine, spinous process, trochanter, tubercle, and tuberosity are non-articulating prominences.'
+        },
+        {
+          topic: 'Unit 1',
+          q: 'What is the difference between luxation and subluxation?',
+          options: ['Luxation is a partial dislocation; subluxation is a complete dislocation', 'Luxation is complete dislocation; subluxation is partial dislocation', 'Both refer exclusively to synovial gas cavitation', 'Luxation applies only to cartilaginous joints'],
+          answer: 1,
+          rationale: 'Luxation is a complete dislocation, whereas subluxation is a partial dislocation.'
+        },
+        {
+          topic: 'Unit 1',
+          q: 'Which combination lists the three strength factors and the two kinetic chain types in Unit 1?',
+          options: ['Physiological, neurological, mechanical; open and closed kinetic chains', 'Aerobic, anaerobic, isometric; proximal and distal chains', 'Synovial, fibrous, cartilaginous; concentric and eccentric chains', 'Superficial, deep, visceral; ipsilateral and contralateral chains'],
+          answer: 0,
+          rationale: 'Unit 1 identifies physiological, neurological, and mechanical strength factors, along with open vs. closed kinetic chains.'
+        },
+        {
+          topic: 'Unit 3',
+          q: 'Which spinal curvatures are classified as primary curves (kyphosis)?',
+          options: ['Cervical and lumbar', 'Thoracic and sacral', 'Cervical and thoracic', 'Lumbar and sacral'],
+          answer: 1,
+          rationale: 'Thoracic kyphosis and sacral kyphosis are primary curves; cervical lordosis and lumbar lordosis are secondary curves.'
+        },
+        {
+          topic: 'Unit 3',
+          q: 'Which landmark is associated with C6 and the carotid artery occlusion maneuver in Unit 3?',
+          options: ['Dens (odontoid process)', 'Carotid tubercle', 'Xiphoid process', 'Sacral promontory'],
+          answer: 1,
+          rationale: 'Unit 3 highlights the C6 carotid tubercle in relation to the carotid artery occlusion maneuver.'
+        },
+        {
+          topic: 'Unit 3',
+          q: 'Which rib pairing accurately matches true, false, and floating ribs?',
+          options: ['True 1–7, False 8–10, Floating 11–12', 'True 1–5, False 6–9, Floating 10–12', 'True 1–8, False 9–11, Floating 12', 'True 1–6, False 7–10, Floating 11–12'],
+          answer: 0,
+          rationale: 'There are 12 pairs of ribs: true ribs (1–7), false ribs (8–10), and floating ribs (11–12).'
+        },
+        {
+          topic: 'Unit 3',
+          q: 'Which group lies deep to the erector spinae with fibers running from TVPs to SPs?',
+          options: ['Platysma and suprahyoids', 'Transversospinalis (semispinalis, multifidi, rotatores)', 'Rectus abdominis and external oblique', 'Infrahyoids and sternocleidomastoid'],
+          answer: 1,
+          rationale: 'The transversospinalis group (semispinalis, multifidi, rotatores) lies deep to the erector spinae and spans from TVPs to SPs.'
+        },
+        {
+          topic: 'Unit 3',
+          q: 'Which palpation trail in Unit 3 specifically uses T12/12th rib, L4/iliac crest, C7, T2 superior angle, and T7 inferior angle?',
+          options: ['Trail 1: Midline Ridge', 'Trail 2: Crossing Paths', 'Trail 5: Breastbone Ridge', 'Trail 6: One Bumpy Road'],
+          answer: 1,
+          rationale: 'Trail 2 ("Crossing Paths") maps these exact intersecting spinal and scapular/rib/pelvic landmarks.'
+        },
+        {
+          topic: 'Chapter 2',
+          q: 'How many bones make up the skull in Chapter 2, and how are they divided?',
+          options: ['22 skull bones: 8 cranial and 14 facial', '24 skull bones: 10 cranial and 14 facial', '20 skull bones: 8 cranial and 12 facial', '26 skull bones: 6 cranial and 20 facial'],
+          answer: 0,
+          rationale: 'Chapter 2 specifies 22 skull bones: 8 cranial bones and 14 facial bones.'
+        },
+        {
+          topic: 'Chapter 2',
+          q: 'Which muscle of mastication attaches to the TMJ articular disc/capsule (superior head) and mandibular condyle neck (inferior head)?',
+          options: ['Masseter', 'Temporalis', 'Medial pterygoid', 'Lateral pterygoid'],
+          answer: 3,
+          rationale: 'The lateral pterygoid has superior (TMJ disc/capsule) and inferior (condylar neck) attachments and protracts/assists jaw depression and contralateral shift.'
+        },
+        {
+          topic: 'Chapter 2',
+          q: 'Which group includes digastric, stylohyoid, geniohyoid, and mylohyoid?',
+          options: ['Infrahyoids', 'Suprahyoids', 'Deep cervical flexors', 'Suboccipitals'],
+          answer: 1,
+          rationale: 'Digastric, stylohyoid, geniohyoid, and mylohyoid are the four suprahyoid muscles.'
+        },
+        {
+          topic: 'Chapter 2',
+          q: 'Which structure lies posterior to the pharynx and anterior to prevertebral fascia/cervical spine?',
+          options: ['Retropharyngeal space', 'Anterior cranial fossa', 'Sternal angle', 'Costovertebral joint'],
+          answer: 0,
+          rationale: 'The retropharyngeal space is a neck space located behind the pharynx and anterior to the prevertebral fascia.'
+        },
+        {
+          topic: 'Chapter 2',
+          q: 'Which palpation trail in Chapter 2 traces the curved mandibular contour around the jaw?',
+          options: ['Trail 1: Around the Globe', 'Trail 2: Jaw Jaunt', 'Trail 3: Horseshoe Trek', 'Trail 4: Buried Boulevard'],
+          answer: 2,
+          rationale: 'Chapter 2 includes Trail 1 ("Around the Globe"), Trail 2 ("Jaw Jaunt"), and Trail 3 ("Horseshoe Trek").'
+        }
+      ];
+
+      // ---------------------------------------------------------------------
+      // 4. APPLICATION STATE & DOM REFERENCES
+      // ---------------------------------------------------------------------
+      const state = {
+        view: 'notes',
+        dark: false,
+        fcDeck: 'all',
+        fcIndex: 0,
+        fcFlipped: false,
+        fcRatings: {}, // id -> 'again' | 'hard' | 'good' | 'easy'
+        quizTopic: 'all',
+        quizSet: [],
+        quizAnswers: {} // questionIndex -> selectedOptionIndex
+      };
+
+      const viewSections = {
+        notes: document.getElementById('view-notes'),
+        glossary: document.getElementById('view-glossary'),
+        flashcards: document.getElementById('view-flashcards'),
+        quiz: document.getElementById('view-quiz')
+      };
+
+      const topicJumpBar = document.getElementById('topicJumpBar');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusBannerText = document.getElementById('statusBannerText');
+
+      function showToast(message) {
+        statusBannerText.textContent = message;
+        statusBanner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          statusBanner.classList.add('hidden');
+        }, 2800);
+      }
+
+      document.getElementById('statusBannerClose').addEventListener('click', () => {
+        statusBanner.classList.add('hidden');
+      });
+
+      // ---------------------------------------------------------------------
+      // 5. THEME TOGGLE (LIGHT / DARK GLASS)
+      // ---------------------------------------------------------------------
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(isDark) {
+        state.dark = isDark;
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      // Default to system preference if available
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme(true);
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(!state.dark);
+        showToast(state.dark ? 'Dark glass mode enabled' : 'Light glass mode enabled');
+      });
+
+      // ---------------------------------------------------------------------
+      // 6. VIEW SWITCHING & ACCORDIONS
+      // ---------------------------------------------------------------------
+      function switchView(targetView) {
+        state.view = targetView;
+        Object.keys(viewSections).forEach((key) => {
+          viewSections[key].classList.toggle('hidden', key !== targetView);
+        });
+        document.querySelectorAll('.nav-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.view === targetView);
+        });
+        topicJumpBar.classList.toggle('hidden', targetView !== 'notes');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          item.classList.toggle('open');
+        });
+      });
+
+      // ---------------------------------------------------------------------
+      // 7. GLOSSARY RENDERING & FILTERING
+      // ---------------------------------------------------------------------
+      const glossarySearchInput = document.getElementById('glossarySearchInput');
+      const glossaryCategoryFilter = document.getElementById('glossaryCategoryFilter');
+      const glossaryList = document.getElementById('glossaryList');
+      const glossaryCount = document.getElementById('glossaryCount');
+
+      function renderGlossary() {
+        const q = (glossarySearchInput.value || '').trim().toLowerCase();
+        const cat = glossaryCategoryFilter.value;
+
+        const filtered = GLOSSARY_DATA.filter((item) => {
+          const matchesCat = cat === 'all' || item.cat === cat;
+          const matchesQuery = !q ||
+            item.term.toLowerCase().includes(q) ||
+            item.def.toLowerCase().includes(q) ||
+            item.cat.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        glossaryCount.textContent = `Showing ${filtered.length} of ${GLOSSARY_DATA.length} glossary entries`;
+
+        if (filtered.length === 0) {
+          glossaryList.innerHTML = `<div class="glass-sub p-5 text-sm text-slate-500 dark:text-slate-400 col-span-full text-center">No matching glossary entries found. Try clearing your filter or search term.</div>`;
+          return;
+        }
+
+        glossaryList.innerHTML = filtered.map((entry) => `
+          <div class="glass-sub p-4 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm sm:text-base">${escapeHtml(entry.term)}</h4>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0">${escapeHtml(entry.cat)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(entry.def)}</p>
+          </div>
+        `).join('');
+      }
+
+      glossarySearchInput.addEventListener('input', renderGlossary);
+      glossaryCategoryFilter.addEventListener('change', renderGlossary);
+
+      // ---------------------------------------------------------------------
+      // 8. FLASHCARDS ENGINE (ANKI-STYLE RECALL RATINGS)
+      // ---------------------------------------------------------------------
+      const deckFilterSelect = document.getElementById('deckFilterSelect');
+      const flashcardInner = document.getElementById('flashcardInner');
+      const fcDeckBadge = document.getElementById('fcDeckBadge');
+      const fcRatingTag = document.getElementById('fcRatingTag');
+      const fcFrontText = document.getElementById('fcFrontText');
+      const fcBackText = document.getElementById('fcBackText');
+      const fcSourceTag = document.getElementById('fcSourceTag');
+      const fcPosition = document.getElementById('fcPosition');
+
+      function getFilteredFlashcards() {
+        if (state.fcDeck === 'all') return FLASHCARDS_DATA;
+        return FLASHCARDS_DATA.filter((c) => c.deck === state.fcDeck);
+      }
+
+      function updateRatingCounts() {
+        let again = 0, hard = 0, good = 0, easy = 0;
+        Object.values(state.fcRatings).forEach((r) => {
+          if (r === 'again') again++;
+          else if (r === 'hard') hard++;
+          else if (r === 'good') good++;
+          else if (r === 'easy') easy++;
+        });
+        document.getElementById('fcAgainCount').textContent = String(again);
+        document.getElementById('fcHardCount').textContent = String(hard);
+        document.getElementById('fcGoodCount').textContent = String(good);
+        document.getElementById('fcEasyCount').textContent = String(easy);
+      }
+
+      function renderFlashcard() {
+        const deck = getFilteredFlashcards();
+        if (state.fcIndex >= deck.length) state.fcIndex = 0;
+        if (state.fcIndex < 0) state.fcIndex = Math.max(0, deck.length - 1);
+
+        const card = deck[state.fcIndex];
+        state.fcFlipped = false;
+        flashcardInner.classList.remove('flipped');
+
+        fcPosition.textContent = `${state.fcIndex + 1} / ${deck.length}`;
+        fcDeckBadge.textContent = card.deck;
+        fcFrontText.textContent = card.front;
+        fcBackText.textContent = card.back;
+        fcSourceTag.textContent = card.source;
+
+        const rating = state.fcRatings[card.id];
+        fcRatingTag.textContent = rating ? `Last: ${rating.toUpperCase()}` : 'Unrated';
+        updateRatingCounts();
+      }
+
+      function flipFlashcard() {
+        state.fcFlipped = !state.fcFlipped;
+        flashcardInner.classList.toggle('flipped', state.fcFlipped);
+      }
+
+      function rateFlashcard(rating) {
+        const deck = getFilteredFlashcards();
+        const card = deck[state.fcIndex];
+        if (!card) return;
+        state.fcRatings[card.id] = rating;
+        updateRatingCounts();
+        showToast(`Rated "${rating.toUpperCase()}"`);
+        state.fcIndex = (state.fcIndex + 1) % deck.length;
+        renderFlashcard();
+      }
+
+      flashcardInner.addEventListener('click', flipFlashcard);
+      flashcardInner.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipFlashcard();
+        }
+      });
+
+      document.getElementById('fcFlipBtn').addEventListener('click', flipFlashcard);
+      document.getElementById('fcPrevBtn').addEventListener('click', () => {
+        const deck = getFilteredFlashcards();
+        state.fcIndex = (state.fcIndex - 1 + deck.length) % deck.length;
+        renderFlashcard();
+      });
+      document.getElementById('fcNextBtn').addEventListener('click', () => {
+        const deck = getFilteredFlashcards();
+        state.fcIndex = (state.fcIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.querySelectorAll('.fc-rate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => rateFlashcard(btn.dataset.rate));
+      });
+
+      deckFilterSelect.addEventListener('change', () => {
+        state.fcDeck = deckFilterSelect.value;
+        state.fcIndex = 0;
+        renderFlashcard();
+      });
+
+      document.getElementById('resetDeckStatsBtn').addEventListener('click', () => {
+        state.fcRatings = {};
+        updateRatingCounts();
+        renderFlashcard();
+        showToast('Flashcard recall ratings reset');
+      });
+
+      // Keyboard shortcut for flashcards when active
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'flashcards') return;
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          const deck = getFilteredFlashcards();
+          state.fcIndex = (state.fcIndex + 1) % deck.length;
+          renderFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          const deck = getFilteredFlashcards();
+          state.fcIndex = (state.fcIndex - 1 + deck.length) % deck.length;
+          renderFlashcard();
+        }
+      });
+
+      // ---------------------------------------------------------------------
+      // 9. RANDOMIZED PRACTICE QUIZ BANK
+      // ---------------------------------------------------------------------
+      const quizTopicFilter = document.getElementById('quizTopicFilter');
+      const quizQuestionsContainer = document.getElementById('quizQuestionsContainer');
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildQuizSet() {
+        const pool = state.quizTopic === 'all'
+          ? QUIZ_DATA
+          : QUIZ_DATA.filter((item) => item.topic === state.quizTopic);
+
+        // Shuffle questions and randomize option positions while preserving right answer
+        state.quizSet = shuffleArray(pool).map((item, idx) => {
+          const indexedOptions = item.options.map((text, origIdx) => ({
+            text,
+            isCorrect: origIdx === item.answer
+          }));
+          const shuffledOptions = shuffleArray(indexedOptions);
+          return {
+            uid: `q-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+            topic: item.topic,
+            q: item.q,
+            options: shuffledOptions,
+            rationale: item.rationale
+          };
+        });
+
+        state.quizAnswers = {};
+        renderQuiz();
+      }
+
+      function updateQuizScoreboard() {
+        let score = 0;
+        let answered = 0;
+        state.quizSet.forEach((qItem, idx) => {
+          const chosen = state.quizAnswers[idx];
+          if (typeof chosen === 'number') {
+            answered++;
+            if (qItem.options[chosen] && qItem.options[chosen].isCorrect) {
+              score++;
+            }
+          }
+        });
+        const total = state.quizSet.length;
+        const pct = answered > 0 ? Math.round((score / answered) * 100) : 0;
+        document.getElementById('quizScoreText').textContent = `${score} / ${total}`;
+        document.getElementById('quizAnsweredText').textContent = `${answered} / ${total}`;
+        document.getElementById('quizPercentText').textContent = `${pct}%`;
+      }
+
+      function renderQuiz() {
+        updateQuizScoreboard();
+        quizQuestionsContainer.innerHTML = state.quizSet.map((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          const hasAnswered = typeof chosen === 'number';
+
+          const optionsHtml = item.options.map((opt, oIdx) => {
+            let btnClass = 'glass-sub hover:border-sky-500/50 text-slate-800 dark:text-slate-100';
+            if (hasAnswered) {
+              if (opt.isCorrect) {
+                btnClass = 'bg-emerald-500/20 border-2 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-semibold';
+              } else if (oIdx === chosen) {
+                btnClass = 'bg-rose-500/20 border-2 border-rose-500 text-rose-950 dark:text-rose-100';
+              } else {
+                btnClass = 'glass-sub opacity-65';
+              }
+            }
+            return `
+              <button
+                type="button"
+                data-qidx="${qIdx}"
+                data-oidx="${oIdx}"
+                class="quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl text-sm transition flex items-center justify-between gap-3 cursor-pointer ${btnClass}"
+              >
+                <span>${escapeHtml(opt.text)}</span>
+                <span class="text-xs font-bold shrink-0">
+                  ${hasAnswered && opt.isCorrect ? '✓ Correct' : (hasAnswered && oIdx === chosen ? '✕' : '')}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          const rationaleHtml = hasAnswered ? `
+            <div class="mt-3 p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <strong class="text-sky-700 dark:text-sky-300">Rationale:</strong> ${escapeHtml(item.rationale)}
+            </div>
+          ` : '';
+
+          return `
+            <div class="glass-sub p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Question ${qIdx + 1} of ${state.quizSet.length}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${escapeHtml(item.topic)}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base leading-snug">${escapeHtml(item.q)}</h4>
+              <div class="space-y-2">${optionsHtml}</div>
+              ${rationaleHtml}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.qidx);
+            const oIdx = Number(btn.dataset.oidx);
+            state.quizAnswers[qIdx] = oIdx;
+            renderQuiz();
+          });
+        });
+      }
+
+      quizTopicFilter.addEventListener('change', () => {
+        state.quizTopic = quizTopicFilter.value;
+        buildQuizSet();
+      });
+
+      document.getElementById('reshuffleQuizBtn').addEventListener('click', () => {
+        buildQuizSet();
+        showToast('Generated a new shuffled quiz set');
+      });
+
+      // ---------------------------------------------------------------------
+      // 10. SAFE HTML ESCAPING & INITIALIZATION
+      // ---------------------------------------------------------------------
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      renderGlossary();
+      renderFlashcard();
+      buildQuizSet();
+    })();
+  </script>
+</body>
+</html>
