@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTP 101 · Clinical Conditions & Orthopedic Assessment Studio</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --bg-elevated: rgba(255, 255, 255, 0.82);
+    --card-bg: #ffffff;
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #86868b;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-soft: rgba(0, 113, 227, 0.1);
+    --ortho-bg: #fff8eb;
+    --ortho-border: #f5a623;
+    --ortho-text: #8a5300;
+    --ortho-badge: #ff9f0a;
+    --redflag-bg: #fff2f4;
+    --redflag-border: #ff3b30;
+    --redflag-text: #a31610;
+    --success: #34c759;
+    --warning: #ff9f0a;
+    --danger: #ff3b30;
+    --border: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-theme="dark"] {
+    --bg: #000000;
+    --bg-elevated: rgba(28, 28, 30, 0.78);
+    --card-bg: #1c1c1e;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #6e6e73;
+    --accent: #2997ff;
+    --accent-hover: #40a9ff;
+    --accent-soft: rgba(41, 151, 255, 0.16);
+    --ortho-bg: rgba(255, 159, 10, 0.14);
+    --ortho-border: #ff9f0a;
+    --ortho-text: #ffd60a;
+    --ortho-badge: #ff9f0a;
+    --redflag-bg: rgba(255, 69, 58, 0.15);
+    --redflag-border: #ff453a;
+    --redflag-text: #ff8a80;
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background-color 0.45s var(--spring), color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  /* Ambient Mesh Gradient */
+  .ambient-glow {
+    position: fixed;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.12) 0%, rgba(255, 159, 10, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(40px);
+  }
+
+  /* Glass Navigation Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s ease;
+  }
+
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0071e3, #34aadc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* Apple Segmented Control */
+  .segmented-nav {
+    display: inline-flex;
+    background: rgba(118, 118, 128, 0.12);
+    padding: 3px;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.28s var(--spring);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seg-btn.active {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .seg-btn:hover:not(.active) {
+    color: var(--text-primary);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s var(--bounce), background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .icon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Container & View Transitions */
+  main.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  .view-section {
+    display: none;
+    animation: viewFadeSlide 0.48s var(--spring) forwards;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes viewFadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Hero Banner */
+  .hero-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 6px auto 28px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .hero-header h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+
+  .hero-header p {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  /* Filter & Control Bar */
+  .deck-controls {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-chip:hover {
+    color: var(--text-primary);
+    border-color: rgba(0, 113, 227, 0.4);
+  }
+
+  .filter-chip.active {
+    background: var(--text-primary);
+    color: var(--card-bg);
+    border-color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .filter-chip.ortho-toggle {
+    border-color: rgba(245, 166, 35, 0.45);
+    color: var(--ortho-text);
+    background: var(--ortho-bg);
+  }
+
+  .filter-chip.ortho-toggle.active {
+    background: var(--ortho-badge);
+    color: #fff;
+    border-color: var(--ortho-badge);
+    box-shadow: 0 4px 14px rgba(255, 159, 10, 0.35);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(118, 118, 128, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0071e3, #34c759);
+    border-radius: 999px;
+    transition: width 0.55s var(--spring);
+  }
+
+  /* Flashcard Stage (Smooth Spring Crossfade + Lift, 100% Reliable Answer Rendering) */
+  .flashcard-stage {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .card-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .card-3d-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 410px;
+    transition: transform 0.35s var(--spring), opacity 0.25s ease;
+    cursor: pointer;
+  }
+
+  .card-3d-wrapper.slide-in-right {
+    animation: cardSlideInRight 0.36s var(--spring) forwards;
+  }
+
+  @keyframes cardSlideInRight {
+    from { opacity: 0; transform: translateX(28px) scale(0.985); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  @keyframes faceReveal {
+    from { opacity: 0; transform: translateY(8px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card-face {
+    position: relative;
+    width: 100%;
+    min-height: 410px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-face-front {
+    display: flex;
+    animation: faceReveal 0.32s var(--spring) forwards;
+  }
+
+  .card-face-back {
+    display: none;
+    cursor: default;
+  }
+
+  .card-3d-wrapper.is-flipped .card-face-front {
+    display: none;
+  }
+
+  .card-3d-wrapper.is-flipped .card-face-back {
+    display: flex;
+    animation: faceReveal 0.34s var(--spring) forwards;
+  }
+
+  .card-face.is-ortho-card {
+    border: 2px solid var(--ortho-border);
+    box-shadow: 0 24px 60px rgba(255, 159, 10, 0.14), 0 4px 16px rgba(0, 0, 0, 0.04);
+  }
+
+  .card-top-tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .condition-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .category-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(118, 118, 128, 0.12);
+    color: var(--text-secondary);
+  }
+
+  .ortho-star-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ortho-bg);
+    color: var(--ortho-text);
+    border: 1px solid var(--ortho-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-question-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  .card-question-body h3 {
+    font-size: clamp(20px, 2.8vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+    color: var(--text-primary);
+  }
+
+  .card-hint {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .card-answer-body {
+    flex: 1;
+    text-align: left;
+    padding: 6px 0 16px;
+  }
+
+  .card-answer-body h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+  }
+
+  .answer-content {
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--text-primary);
+  }
+
+  .answer-content ul, .answer-content ol {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+
+  .answer-content li {
+    margin-bottom: 7px;
+  }
+
+  .ortho-callout-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--ortho-bg);
+    border-left: 4px solid var(--ortho-border);
+    color: var(--ortho-text);
+    font-size: 14px;
+  }
+
+  .card-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .link-action {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .link-action:hover {
+    text-decoration: underline;
+  }
+
+  /* Anki Spaced Repetition Rating Dock */
+  .anki-dock {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .primary-flip-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 113, 227, 0.3);
+    transition: transform 0.22s var(--bounce), background 0.2s ease;
+  }
+
+  .primary-flip-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .primary-flip-btn:active {
+    transform: scale(0.97);
+  }
+
+  .srs-buttons {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 620px;
+    animation: viewFadeSlide 0.3s var(--spring) forwards;
+  }
+
+  .srs-buttons.visible {
+    display: grid;
+  }
+
+  .srs-btn {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s var(--bounce), box-shadow 0.2s ease;
+  }
+
+  .srs-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .srs-btn:active {
+    transform: scale(0.96);
+  }
+
+  .srs-btn strong {
+    font-size: 14px;
+  }
+
+  .srs-btn span {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .srs-again strong { color: var(--danger); }
+  .srs-hard strong { color: var(--warning); }
+  .srs-good strong { color: var(--success); }
+  .srs-easy strong { color: var(--accent); }
+
+  .nav-arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  /* Orthopedic Spotlight Matrix View */
+  .ortho-hero-banner {
+    background: linear-gradient(135deg, rgba(255, 159, 10, 0.14), rgba(0, 113, 227, 0.08));
+    border: 1px solid rgba(255, 159, 10, 0.35);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .ortho-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .ortho-matrix-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--ortho-badge);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s var(--spring), box-shadow 0.3s ease;
+  }
+
+  .ortho-matrix-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .ortho-matrix-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ortho-matrix-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .ortho-block {
+    background: var(--bg);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-size: 13.5px;
+  }
+
+  .ortho-block-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ortho-text);
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  /* Prep Sheets Subpages View */
+  .subpage-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .subpage-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sidebar-nav {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 82px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    padding: 6px 12px 10px;
+  }
+
+  .sheet-tab-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    transition: all 0.22s var(--spring);
+  }
+
+  .sheet-tab-btn:hover {
+    background: rgba(118, 118, 128, 0.1);
+  }
+
+  .sheet-tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
+  }
+
+  .sheet-document {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 32px 36px;
+    box-shadow: var(--shadow-md);
+    animation: viewFadeSlide 0.38s var(--spring) forwards;
+  }
+
+  .sheet-doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sheet-doc-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .sheet-doc-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* Highlighted Orthopedic Banner inside Subpage */
+  .subpage-ortho-spotlight {
+    background: var(--ortho-bg);
+    border: 1.5px solid var(--ortho-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    margin-bottom: 26px;
+  }
+
+  .subpage-ortho-spotlight h3 {
+    color: var(--ortho-text);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ortho-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .ortho-col-item {
+    background: var(--card-bg);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 166, 35, 0.25);
+    font-size: 13.5px;
+  }
+
+  .ortho-col-item strong {
+    display: block;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ortho-text);
+    margin-bottom: 4px;
+  }
+
+  /* Subpage Accordion / Sections */
+  .prep-section-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .prep-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    background: var(--bg);
+  }
+
+  .prep-card.red-flag-card {
+    background: var(--redflag-bg);
+    border-color: rgba(255, 59, 48, 0.35);
+  }
+
+  .prep-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prep-card.red-flag-card h4 {
+    color: var(--redflag-text);
+  }
+
+  .kv-list {
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .kv-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .kv-item span {
+    color: var(--text-secondary);
+  }
+
+  .tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13.5px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .tech-table th, .tech-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tech-table th {
+    background: rgba(118, 118, 128, 0.08);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+
+  .tech-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .kbd-hint {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(118, 118, 128, 0.14);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .card-face { padding: 22px 20px; min-height: 400px; }
+    .srs-buttons { grid-template-columns: repeat(2, 1fr); }
+    .sheet-document { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient-glow"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="switchView('flashcards')">
+      <div class="brand-icon">MTP</div>
+      <div class="brand-text">
+        <h1>MTP 101 · Clinical Conditions</h1>
+        <span>Clayton Robertson · RMT Study &amp; Orthopedic Deck</span>
+      </div>
+    </div>
+
+    <nav class="segmented-nav" role="tablist" aria-label="Primary Views">
+      <button type="button" class="seg-btn active" data-view="flashcards" onclick="switchView('flashcards')">
+        <span>🗂️ Anki Deck</span>
+      </button>
+      <button type="button" class="seg-btn" data-view="ortho" onclick="switchView('ortho')">
+        <span>🩺 Orthopedic Tests</span>
+      </button>
+      <button type="button" class="seg-btn" data-view="prepsheets" onclick="switchView('prepsheets')">
+        <span>📄 Prep Sheets</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" onclick="resetProgress()" title="Reset Anki Spaced Repetition Progress">
+        ↺ Reset Deck
+      </button>
+      <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Appearance">
+        🌙 Dark
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- VIEW 1: ANKI FLASHCARD STUDIO -->
+  <section id="view-flashcards" class="view-section active">
+    <div class="hero-header">
+      <div class="hero-eyebrow">Spaced Repetition · Active Recall</div>
+      <h2>Master Every Condition &amp; Orthopedic Test</h2>
+      <p>Filter by condition or isolate high-yield Special &amp; Orthopedic Tests. Press <span class="kbd-hint">Space</span> to flip and <span class="kbd-hint">1–4</span> to rate recall.</p>
+    </div>
+
+    <div class="deck-controls">
+      <div class="filter-row">
+        <div class="chip-group" id="conditionFilterGroup">
+          <button type="button" class="filter-chip active" data-cond="ALL" onclick="setConditionFilter('ALL')">All 10 Conditions</button>
+          <button type="button" class="filter-chip" data-cond="Scoliosis" onclick="setConditionFilter('Scoliosis')">Scoliosis</button>
+          <button type="button" class="filter-chip" data-cond="Migraine" onclick="setConditionFilter('Migraine')">Migraine</button>
+          <button type="button" class="filter-chip" data-cond="Sinusitis" onclick="setConditionFilter('Sinusitis')">Sinusitis</button>
+          <button type="button" class="filter-chip" data-cond="Tension Headache" onclick="setConditionFilter('Tension Headache')">Tension HA</button>
+          <button type="button" class="filter-chip" data-cond="Torticollis" onclick="setConditionFilter('Torticollis')">Torticollis</button>
+          <button type="button" class="filter-chip" data-cond="Myofascial Trigger Points" onclick="setConditionFilter('Myofascial Trigger Points')">Trigger Points</button>
+          <button type="button" class="filter-chip" data-cond="Hyperkyphosis" onclick="setConditionFilter('Hyperkyphosis')">Hyperkyphosis</button>
+          <button type="button" class="filter-chip" data-cond="Hyperlordosis" onclick="setConditionFilter('Hyperlordosis')">Hyperlordosis</button>
+          <button type="button" class="filter-chip" data-cond="Muscle Spasm" onclick="setConditionFilter('Muscle Spasm')">Muscle Spasm</button>
+          <button type="button" class="filter-chip" data-cond="Pes Planus" onclick="setConditionFilter('Pes Planus')">Pes Planus</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group">
+          <button type="button" class="filter-chip ortho-toggle" id="orthoOnlyBtn" onclick="toggleOrthoOnly()">
+            ★ Special &amp; Orthopedic Tests Only
+          </button>
+          <button type="button" class="filter-chip" id="dueOnlyBtn" onclick="toggleDueOnly()">
+            ⏱ Due for Review Only
+          </button>
+          <button type="button" class="filter-chip" onclick="shuffleDeck()">
+            🔀 Shuffle
+          </button>
+        </div>
+
+        <div class="stats-pill-row">
+          <span class="stat-badge"><span class="dot" style="background:var(--accent)"></span> New: <b id="statNew">0</b></span>
+          <span class="stat-badge"><span class="dot" style="background:var(--warning)"></span> Learning: <b id="statLearning">0</b></span>
+          <span class="stat-badge"><span class="dot" style="background:var(--success)"></span> Mastered: <b id="statMastered">0</b></span>
+        </div>
+      </div>
+
+      <div class="progress-track" title="Deck Mastery Progress">
+        <div class="progress-fill" id="masteryProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- 3D Card Stage -->
+    <div class="flashcard-stage" id="flashcardStage">
+      <div class="card-meta-bar">
+        <span id="cardCounterText">Card 1 of 30</span>
+        <span id="cardIntervalText">Status: New Card</span>
+      </div>
+
+      <div class="card-3d-wrapper" id="flashcardElement" onclick="handleCardClick(event)">
+        <!-- Front -->
+        <div class="card-face card-face-front" id="cardFrontFace">
+          <div class="card-top-tags">
+            <div>
+              <span class="condition-pill" id="frontConditionTag">Scoliosis</span>
+              <span class="category-pill" id="frontCategoryTag">Special / Orthopedic Tests</span>
+            </div>
+            <span class="ortho-star-badge" id="frontOrthoBadge" style="display:none;">★ Special / Orthopedic Test</span>
+          </div>
+
+          <div class="card-question-body">
+            <h3 id="cardQuestionText">Loading deck...</h3>
+            <p class="card-hint">Click card or press Spacebar to reveal clinical answer</p>
+          </div>
+
+          <div class="card-footer-bar">
+            <span>MTP 101 · Clinical Prep</span>
+            <button type="button" id="frontPrepSheetLink" class="link-action" onclick="event.stopPropagation(); openConditionSubpage(currentCard()?.condition)">
+              Open Full Prep Sheet →
+            </button>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="card-face card-face-back" id="cardBackFace">
+          <div class="card-top-tags">
+            <div>
+              <span class="condition-pill" id="backConditionTag">Scoliosis</span>
+              <span class="category-pill" id="backCategoryTag">Special / Orthopedic Tests</span>
+            </div>
+            <span class="ortho-star-badge" id="backOrthoBadge" style="display:none;">★ Special / Orthopedic Test</span>
+          </div>
+
+          <div class="card-answer-body">
+            <h4>Clinical Answer &amp; Rationale</h4>
+            <div class="answer-content" id="cardAnswerText"></div>
+            <div class="ortho-callout-box" id="cardOrthoCallout" style="display:none;"></div>
+          </div>
+
+          <div class="card-footer-bar">
+            <button type="button" class="link-action" onclick="event.stopPropagation(); flipCard(false)">↺ Show Question</button>
+            <button type="button" class="link-action" onclick="event.stopPropagation(); openConditionSubpage(currentCard()?.condition)">
+              View Condition Subpage →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anki Controls -->
+      <div class="anki-dock">
+        <button type="button" class="primary-flip-btn" id="showAnswerBtn" onclick="flipCard(true)">Show Answer</button>
+
+        <div class="srs-buttons" id="srsButtons">
+          <button type="button" class="srs-btn srs-again" onclick="rateCard(1)">
+            <strong>Again</strong>
+            <span>&lt; 1 min (1)</span>
+          </button>
+          <button type="button" class="srs-btn srs-hard" onclick="rateCard(2)">
+            <strong>Hard</strong>
+            <span>12 hrs (2)</span>
+          </button>
+          <button type="button" class="srs-btn srs-good" onclick="rateCard(3)">
+            <strong>Good</strong>
+            <span>1 day (3)</span>
+          </button>
+          <button type="button" class="srs-btn srs-easy" onclick="rateCard(4)">
+            <strong>Easy</strong>
+            <span>4 days (4)</span>
+          </button>
+        </div>
+
+        <div class="nav-arrows">
+          <button type="button" class="icon-btn" onclick="navigateCard(-1)">← Previous</button>
+          <button type="button" class="icon-btn" onclick="navigateCard(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: ORTHOPEDIC & SPECIAL TESTS COMMAND CENTER -->
+  <section id="view-ortho" class="view-section">
+    <div class="ortho-hero-banner">
+      <div>
+        <div class="hero-eyebrow" style="background:var(--ortho-bg); color:var(--ortho-text);">High-Yield Practical Exam Matrix</div>
+        <h2 style="font-size:26px; font-weight:700; letter-spacing:-0.02em; margin-bottom:6px;">Special &amp; Orthopedic Tests Across All 10 Conditions</h2>
+        <p style="color:var(--text-secondary); font-size:14.5px;">Direct comparison of orthopedic tests, DDX rule-out screens, and testing modifications from your MTP 101 prep sheets.</p>
+      </div>
+      <button type="button" class="primary-flip-btn" onclick="launchOrthoDeck()">
+        Practice All Ortho Cards in Anki →
+      </button>
+    </div>
+
+    <div class="ortho-grid" id="orthoMatrixGrid"></div>
+  </section>
+
+  <!-- VIEW 3: PREP SHEETS SUBPAGES -->
+  <section id="view-prepsheets" class="view-section">
+    <div class="subpage-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-title">Condition Prep Sheets (10)</div>
+        <div id="subpageSidebarList"></div>
+      </aside>
+
+      <article class="sheet-document" id="sheetDocumentContainer">
+        <!-- Populated dynamically -->
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ============================================================================
+// 1. COMPLETE CLINICAL DATASET (10 CONDITIONS FROM ALL 10 PREP SHEETS)
+// ============================================================================
+const CONDITIONS_DATA = [
+  {
+    id: "Scoliosis",
+    title: "Scoliosis",
+    subtitle: "MTP 101 | Clayton Robertson · Lateral Curvature & Vertebral Rotation",
+    orthoHighlight: {
+      specialTests: "Adam's forward bend test (look for persistent rib or lumbar prominence indicating rotation). Use a scoliometer if trained to record trunk rotation. Compare standing vs. sitting. If one leg appears shorter, assess pelvic levelling with a block under that foot (if safe).",
+      ruleOutDDX: "Compare standing, sitting, and the block test for leg-length discrepancy or pelvic obliquity. For suspected disc or nerve involvement, consider a neurological screen and Straight Leg Raise (SLR) if leg symptoms warrant it and within training. Suspected structural, congenital, or neuromuscular causes require medical assessment.",
+      modifications: "Use supported sitting or side-lying if standing is unsafe/uncomfortable. Keep ranges small; avoid springing or forced end range around fusion, hardware, or hypermobile joints. Stop if testing increases radiating pain, numbness, weakness, or breathing difficulty."
+    },
+    overview: [
+      { label: "Definition", value: "Sideways curve of the spine, usually with vertebral rotation in a structural curve. C-curve = 1 curve; S-curve = 2 curves (main + smaller compensating). Named by region and convex (outward) side (e.g., right thoracic with left lumbar compensation). Apex = part furthest from midline." },
+      { label: "Functional vs. Structural", value: "Functional curves are flexible and decrease with position change or correcting contributing factors. Structural curves persist with repositioning and have vertebral rotation. Cobb angle ≥ 10° on standing X-ray meets radiographic definition." },
+      { label: "Secondary Conditions", value: "Back/rib pain, TrPs, restricted rib motion, intercostal irritation, facet irritation, OA, nerve-root symptoms; severe thoracic curves limit breathing. Check for associated pes planus or ITB tightness." },
+      { label: "Differential Diagnosis (DDX)", value: "Leg-length discrepancy or pelvic obliquity (flexible curve), antalgic curve (temporary shift away from pain/disc/nerve root), congenital vertebral changes, neuromuscular conditions, adult degenerative scoliosis." },
+      { label: "Signs & Symptoms (S/S)", value: "Uneven shoulders, scapulae, waist gaps, or iliac crests; head/trunk shift off centre; posterior rib hump on convex side of thoracic curve (especially on forward bending); uneven side bending & rib expansion." },
+      { label: "Common Muscle Findings", value: "Concave (inward) side tissues: short & stiff. Convex (outward) side tissues: lengthened but tense/sore from overwork. Assess erector spinae, QL, intercostals, lats, and scapular stabilizers separately per curve." },
+      { label: "Causes", value: "Idiopathic (most common/unknown), congenital vertebral/rib changes, neuromuscular conditions, adult degeneration, post-thoracic/spinal surgery, or functional pelvic tilt/guarding." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "When noticed? Changing? Recent growth spurt or family history? Pain, triggers, night/rest pain, breathing limits, numbness, tingling, weakness, gait changes? X-rays, known Cobb angle, bracing, fusion/hardware, leg-length history?" },
+      { label: "Palpation (4Ts) & Postural", value: "Compare both sides at each curve (erectors, QL, intercostals, traps, rhomboids, glute med/min). Watch gait & standing from front/back/side: head shift, shoulder/scapular height, rib prominence, arm-to-waist gaps, ASIS/PSIS, iliac crests, knee hyperextension, foot pronation." },
+      { label: "AROM / PROM / RROM", value: "AROM: Compare spinal flexion, extension, side bending, rotation & rib movement. PROM: Supported trunk side bending/rotation; hip motion/muscle length if pelvis involved. RROM: Gentle isometrics for trunk side bending/rotation, hip abductors, scapular stabilizers." }
+    ],
+    treatment: {
+      focus: "Concave side: address short erectors, QL, intercostals, lats. Convex side: address soreness & TrPs with broad comfortable work while avoiding extra lengthening of already lengthened tissue. Compensating areas: adjacent curves, neck, scapulae, ribs, pelvis, hips, feet (glutes, hip flexors, adductors, TFL/ITB).",
+      goals: "Reduce pain, guarding, and TrPs; improve comfortable trunk movement, rib expansion, and daily activity tolerance; stretch short muscles and strengthen weak areas; for fixed curves, focus on comfort, mobility, and function.",
+      positions: "Prone with bolsters (erectors, scapular muscles, glutes); Side-lying with waist/knee support (QL, lateral ribs); Supine with head/knees supported (breathing, anterior ribs, hip work). Obtain specific consent for rib, abdominal, or hip work.",
+      techniques: [
+        ["Effleurage + diaphragmatic breathing", "Relaxation and comfortable rib expansion"],
+        ["Targeted fascial, soft-tissue & TrP work", "Less tenderness, guarding, and restriction (to tolerance)"],
+        ["Supported stretching / PIR", "Lengthen short QL, lats, or hip muscles"],
+        ["Gentle joint play / rib mobilization", "Better movement at restricted joints (within training & safe)"],
+        ["Broad gentle petrissage / light tapotement", "Soothe lengthened, overworked convex tissues; finish with recheck"]
+      ]
+    },
+    precautions: {
+      contraindications: "Avoid mobilizing fused, instrumented, or hypermobile segments (including adjacent unstable areas). Avoid rib springing with rib hypermobility or history of rib subluxation. Avoid deep lengthwise work or aggressive stretching on lengthened convex-side tissues. Defer & refer for suspected serious pathology.",
+      hydroHomecare: "Hydro: Brief cool application for sore overworked tissues; avoid direct heat over hardware/instrumentation. Homecare: Vary sitting/standing, ergonomic workstation, slow diaphragmatic breathing, stretch short QL/lats/hip flexors (curve-specific), low-load trunk isometrics/bridges/rows, mirror/tactile proprioception.",
+      planReferral: "Plan: 1x/week for 6 weeks; recheck pain, side bending, rib expansion, and 1 daily activity each visit. Refer to MD for new/progressing curve, night pain, breathing changes, or neuro signs (emergency referral for saddle numbness or bowel/bladder changes). Physio for scoliosis exercises; clinician for lift assessment."
+    }
+  },
+  {
+    id: "Migraine",
+    title: "Migraine",
+    subtitle: "MTP 101 | Clayton Robertson · Unilateral Neurovascular Headache (4–72 Hours)",
+    orthoHighlight: {
+      specialTests: "VBI (Vertebrobasilar Insufficiency), Spurling's test, Cervical Distraction / Compression, Kernig's & Brudzinski's signs, and Blood Pressure measurement.",
+      ruleOutDDX: "Kernig's and Brudzinski's signs specifically rule out Meningitis. Screen DDX red flags: cerebral aneurysm, brain tumour, temporal arteritis, pregnancy, hypoglycemia, Lyme disease, acute sinusitis, low-pressure HA, trigeminal neuralgia.",
+      modifications: "Keep environment quiet and dimly lit (photophobia/phonophobia). Limit treatment duration during an active headache attack to 30–45 minutes."
+    },
+    overview: [
+      { label: "Definition", value: "Moderate to severe pain in the head, generally felt unilaterally. Symptoms last 4–72 hours. Presents either with an aura (visual disturbance) or without aura." },
+      { label: "Secondary Conditions", value: "Photophobia (light sensitivity), phonophobia (sound sensitivity)." },
+      { label: "Differential Diagnosis (DDX)", value: "Meningitis, pregnancy, cerebral aneurysm, brain tumour, diabetes mellitus / hypoglycemia, temporal arteritis, Lyme disease, acute sinusitis pain, low-pressure HA syndrome, trigeminal neuralgia." },
+      { label: "Signs & Symptoms (S/S)", value: "Muscle soreness, hypersensitivity to light and sound, ANS dysfunction (GI problems), subcutaneous vasoconstriction causing cold extremities and sweating, 24–48 hr postdrome syndrome after HA." },
+      { label: "Causes / Theories", value: "Exact cause unknown; 3 primary origin theories: (1) Vascular model, (2) Neurogenic model, (3) Neurological model." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Location and quality of pain? Does it refer? Symptoms, frequency, duration, time of onset? What relieves it? Medications taken? Recent cold/influenza? Other pathologies or concurrent therapies?" },
+      { label: "Gait / Postural & Palpation", value: "Full postural assessment; palpate 4Ts across neck, shoulders, temporalis, TMJ, suboccipitals, and SCM/scalenes for TrPs." },
+      { label: "AROM / PROM / RROM", value: "Assess neck, thorax, shoulder, and mandible. Typically decreased AROM and PROM; RROM reveals weak and overused neck and shoulder muscles." }
+    ],
+    treatment: {
+      focus: "Shoulder, neck, temporalis, TMJ, hands, and feet (trigger points causing headaches are largely found in the face and neck).",
+      goals: "Decrease pain and SNS firing; lower hypertonicity (HT), joint tension (JT), and trigger point (TP) dysfunction; increase ROM and tissue health.",
+      positions: "Prone, side-lying, and supine (adapted to patient comfort and photophobia sensitivity).",
+      techniques: [
+        ["Effleurage", "Spread oil, flush out tissue, decrease SNS firing"],
+        ["Ischemic compression", "Compress out active/latent trigger points"],
+        ["Pincer grip", "Express and compress SCM, upper trapezius, and scalenes"],
+        ["Petrissage", "Warm up tissue and decrease SNS firing"],
+        ["Suboccipital release", "Directly reduce headache intensity"]
+      ]
+    },
+    precautions: {
+      contraindications: "Limit treatment during an active headache attack to 30–45 minutes. Screen for meningitis (Kernig's/Brudzinski's) and vascular red flags before cervical work.",
+      hydroHomecare: "Hydro: Heat or contrast hot/cold. Hot full-immersion baths prior to migraine onset; cold application to scalp/neck during an active attack to reduce pain. Homecare: Adequate sleep, regular meals, strict hydration, aerobic exercise (reduces frequency/intensity), C/S and shoulder stretches.",
+      planReferral: "Plan: At least once a week for a month. Referrals: Chiropractor, naturopath, dentist, osteopath, craniosacral practitioner, reflexologist (or MD for red flags)."
+    }
+  },
+  {
+    id: "Sinusitis",
+    title: "Sinusitis",
+    subtitle: "MTP 101 | Clayton Robertson · Acute or Chronic Paranasal Sinus Inflammation",
+    orthoHighlight: {
+      specialTests: "No routine RMT special/orthopedic test for sinusitis. Transillumination may be used medically, but RMTs do not typically perform it.",
+      ruleOutDDX: "History and symptom pattern are primary rule-out tools: ask about fever, recent cold, upper molar dental pain/abscess, barotrauma (flying/diving), and deviated septum. Severe facial pain/HA, prolonged fever, symptoms >10 days without improvement, or 'double sickening' (improves then worsens) require medical assessment.",
+      modifications: "Use a semirecumbent (Semi-Fowler's) position. Keep facial palpation very gentle over superior orbital margin (frontal) and below zygomatic arch (maxillary). Avoid pressure over swollen, red, hot, or sharply tender tissue. Stop if Pt becomes unwell."
+    },
+    overview: [
+      { label: "Definition", value: "Acute or chronic inflammation of the paranasal sinuses." },
+      { label: "Secondary Conditions", value: "Headache, facial pressure, nasal obstruction, referred tooth pain, enlarged cervical lymph nodes, maxillary sinus involvement from upper molar abscess." },
+      { label: "Differential Diagnosis (DDX)", value: "Viral sinusitis / common cold, bacterial sinusitis, upper molar abscess or dental pain, pressure-related sinus pain (flying/diving), structural obstruction from deviated septum." },
+      { label: "Signs & Symptoms (S/S)", value: "Acute: Severe pain/tenderness over affected sinus, unwell, low-grade fever. Frontal = above eyes, worse bending forward. Sphenoid/Ethmoid = side/back of cranium (HA/toothache). Maxillary = cheek fullness/pressure. Discharge clear or thick yellow/green (colour alone does not confirm bacteria). Chronic: Dull pain, little/no discharge if blocked." },
+      { label: "Causes", value: "Viral infection (most common), bacterial infection (less common), upper molar abscess/extraction spread, barotrauma (flying/diving), deviated septum, rhinitis medicamentosa (overuse of decongestants)." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Onset after cold? Location (above eyes, cheeks, deep head)? Worse bending forward? Trouble breathing through nose? Fever/unwell? Discharge changes? Double-sickening? Recent dental work or flying/diving? Medications?" },
+      { label: "Observations / Palpation (4Ts)", value: "Temperature: Skin over inflamed sinus may feel warm (fever is a CI). Texture: Puffy/swollen face, enlarged cervical lymph nodes. Tenderness: Gentle check at superior orbital margin (frontal) and below zygomatic arch (maxillary). Tone: No sinus-specific tone finding." },
+      { label: "Gait / Postural & ROM", value: "Observe general illness/guarding; semirecumbent is most comfortable. AROM: Bending forward increases frontal pain/pressure. PROM/RROM: Postpone testing/Tx if fever or acute systemic illness is present." }
+    ],
+    treatment: {
+      focus: "Neck and gentle facial work around frontal and maxillary landmarks to support comfort, relaxation, and drainage. Never work directly over acutely infected or sharply tender tissue.",
+      goals: "Decrease facial pressure and discomfort, loosen mucus, support drainage, improve relaxation, and avoid aggravating acute inflammation.",
+      positions: "Semirecumbent / Semi-Fowler's is ideal (promotes drainage). Side-lying if needed. Avoid prone (face-cradle pressure worsens symptoms) and fully supine (mucus pools posteriorly).",
+      techniques: [
+        ["Sanitation & Semirecumbent setup", "Disinfect face cradle/table; position Semi-Fowler's for drainage"],
+        ["Short facial steam (if no fever)", "Loosen mucus and ease pressure"],
+        ["Gentle Swedish massage to neck", "Decrease tension and promote relaxation"],
+        ["Neck MLD (if trained & no acute infection)", "Support lymphatic flow without pushing acute infection"],
+        ["Gentle sinus pressure points & light tapotement", "Around frontal/maxillary areas (avoid eyes/sharp tenderness) to loosen secretions"]
+      ]
+    },
+    precautions: {
+      contraindications: "Massage is CONTRAINDICATED with fever. MLD/lymphatic drainage is CONTRAINDICATED with acute infection. Avoid direct work over red, hot, swollen, or sharply tender tissue. Avoid prone positioning if pressure increases.",
+      hydroHomecare: "Hydro: Short facial steam, clean humidifier, or vaporizer (avoid burns). Homecare: Blow nose one nostril at a time while closing the other, sleep semirecumbent, strict hand hygiene and disinfecting items touching the face. No exercises that increase facial pressure.",
+      planReferral: "Plan: Keep Tx short (~30 min), reassess each visit; postpone with fever. Refer to MD for severe facial pain/HA, fever >3–4 days, symptoms >10 days without improvement, or worsening after initial improvement. Refer to Dentist for upper molar pain/abscess."
+    }
+  },
+  {
+    id: "Tension Headache",
+    title: "Tension Headache",
+    subtitle: "MTP 101 | Clayton Robertson · Myofascial Trigger Point & Muscle Contraction HA",
+    orthoHighlight: {
+      specialTests: "Spurling's test, Cervical Compression, and Cervical Distraction.",
+      ruleOutDDX: "Screen subjective/objective red flags for Meningitis (elevated temperature, transient rash, stiff neck), Cervicogenic HA, Chronic Daily HA, and TMJ-related HA.",
+      modifications: "Avoid deep pressure or vigorous techniques during an active headache. Avoid excessive deep pressure on trigger points to prevent kickback pain; follow ischemic compressions with heat or passive stretching."
+    },
+    overview: [
+      { label: "Definition", value: "Muscle contraction headache originating from myofascial trigger points (TrPs) or myofascial pain syndrome." },
+      { label: "Secondary Conditions", value: "Hypertension, history of head trauma." },
+      { label: "Differential Diagnosis (DDX)", value: "Cervicogenic headache, chronic daily headache, TMJ-related headache, meningitis." },
+      { label: "Signs & Symptoms (S/S)", value: "Bilateral, diffuse, constant dull or vice-like pain; follows TrP referral pattern; associated neck/shoulder hypertonicity and stiffness; lasts 30 min to weeks (becomes chronic HA after 15 days/month). Often onsets in the afternoon from latent TrP activation." },
+      { label: "Causes", value: "Trigger point referral or myofascial pain syndrome." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "HA present now? Onset/age started? History of head/neck/spine trauma? Elevated temp, transient rash, or stiff neck (meningitis screen)? Location, quality, referral, duration, relieving/aggravating factors, medications?" },
+      { label: "Palpation (4Ts) & Postural", value: "Forward head posture, hyperlordosis, hyperkyphosis, scoliosis. Palpate HT/tender TrPs in neck, shoulders, thoracic Mm, occipital/frontal regions, muscles of mastication, scalenes, SCM, diaphragm, intercostals. Watch for skin ischemia over C/S & T/S." },
+      { label: "AROM / PROM / RROM", value: "AROM: Decreased C/S, T/S, and mandibular mobility; restricted neck flexion/lateral bends. PROM: Restrictions in AO (atlanto-occipital) and AA (atlanto-axial) ROM; 1st rib mobility & rib motion tests. RROM: Head, neck, and shoulder muscles may test weak." }
+    ],
+    treatment: {
+      focus: "C/S, facial muscles, muscles of mastication, pectoral girdle, and upper back (treating agonist, antagonist, and synergist muscles where TrPs refer into the head). Compensating: traps, levator scapulae, semispinalis capitis, splenius capitis/cervicis, suboccipitals, SCM, scalenes, mastication Mm.",
+      goals: "Decrease pain, SNS firing, trigger points, joint dysfunction, and hypertonicity; increase ROM and tissue health.",
+      positions: "Prone, supine, or side-lying depending on patient tolerance.",
+      techniques: [
+        ["Effleurage", "Spread oil, decrease SNS firing, warm up tissue"],
+        ["Ischemic compression", "Compress trigger points to deactivate referral"],
+        ["Suboccipital release", "Decrease headache pain and suboccipital tone"],
+        ["Post-Isometric Relaxation (PIR)", "Target hypertonic muscles via contract-relax approach"],
+        ["Scalp massage", "Reduce general cranial muscle tension"]
+      ]
+    },
+    precautions: {
+      contraindications: "Avoid deep pressure or vigorous techniques if Pt currently has a headache. Avoid excessive deep pressure on TrPs to prevent kickback pain; follow compressions with heat or passive stretching.",
+      hydroHomecare: "Hydro: Heat application prior to massage; hot bath or heat after treatment. Homecare: Diaphragmatic breathing, self-massage/compression, eliminate perpetuating factors, avoid sleeping prone, strengthen & stretch weak/tight muscles.",
+      planReferral: "Plan: 1x weekly for 3 weeks. Referrals: Chiropractor, naturopath, dentist, osteopath, craniosacral practitioner, reflexologist."
+    }
+  },
+  {
+    id: "Torticollis",
+    title: "Torticollis",
+    subtitle: "MTP 101 | Clayton Robertson · Wry Neck (Acute Acquired, Congenital & Spasmodic)",
+    orthoHighlight: {
+      specialTests: "Cervical Compression and Distraction (for possible nerve root involvement); Spurling's test AFTER acute spasm has reduced (for possible facet irritation). NOTE: A positional VBI test should NOT be used to prove vascular safety.",
+      ruleOutDDX: "Compression/distraction rules out nerve root compression; Spurling's rules out facet irritation. Screen Hx for infection (tonsillitis), trauma, neurological or vascular red flags. High fever, trouble swallowing, drooling, breathing difficulty, neuro signs, or major trauma = prompt medical assessment.",
+      modifications: "Support the head at all times. Keep all testing pain-free. Delay RROM, Spurling's, and stronger movement testing until acute spasm settles. Do not force end range. Stop immediately with dizziness or neurological symptoms."
+    },
+    overview: [
+      { label: "Definition", value: "Abnormal positioning of the head and neck relative to the body ('wry neck')." },
+      { label: "Secondary Conditions", value: "Cervical scoliosis, shoulder elevation, postural dysfunction, restricted C/S ROM, craniofacial asymmetry or hemihypoplasia (congenital), compensatory thoracic/respiratory HT, psychological/social distress (spasmodic)." },
+      { label: "Differential Diagnosis (DDX)", value: "Acute facet joint irritation/entrapment, C/S DDD or nerve root compression, infection/inflammation (tonsillitis), trauma, congenital SCM contracture, cervical dystonia/spasmodic torticollis, pseudo-torticollis, neuro/vascular red flags." },
+      { label: "Signs & Symptoms (S/S)", value: "Typical posture: Side bent toward affected side; flexion points to SCM, extension + elevated shoulder points to levator scapulae. Acute acquired: Sudden painful spasm, rapid breathing, guarding. Congenital: Infancy onset, fibrotic SCM, facial asymmetry. Spasmodic: Adult involuntary neck twitching/contractions." },
+      { label: "Causes", value: "Acute: Latent TrP activation, facet irritation, C1/C2 involvement, C/S DDD, infection, sudden movement, awkward sleep. Congenital: Unilateral SCM contracture (birth trauma, in-utero malposition, ischemia). Spasmodic: Idiopathic focal dystonia, CNS lesions, stress, medication side effects." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Sudden, after sleep, or since infancy? Trauma, abrupt movement, or recent illness? Pain radiating to shoulder/arm/interscapular? Dizziness, numbness, weakness, visual changes? Fever, dysphagia (trouble swallowing), drooling, dyspnea? Medication changes?" },
+      { label: "Observations / Palpation (4Ts)", value: "Tone: Firm/guarded/hypertonic (acute) or involuntary jerking (spasmodic). Temp: Hot in acute spasm; cool/ischemic in chronic contracture. Texture: Hard/fibrotic in contracture. Tenderness: Point tenderness over involved Mm." },
+      { label: "AROM / PROM / RROM", value: "AROM: Painful/restricted (test only in comfortable range). PROM: Do NOT passively stretch an acute spasming muscle; gentle pain-free PROM only after spasm reduces. RROM: Wait until spasm reduces; weakness in contralateral SCM/scalenes and ipsilateral splenii/levator scapulae." }
+    ],
+    treatment: {
+      focus: "Start on the UNAFFECTED side and surrounding thorax/postural muscles to calm SNS and decrease protective guarding; gradually move to affected SCM, scalenes, upper traps, and levator scapulae as tolerated.",
+      goals: "Decrease pain, spasm, HT, SNS activity, and guarding; restore pain-free ROM and neutral head position; prevent recurrence.",
+      positions: "Acute: Side-lying on unaffected side and/or supine with pillows supporting head (prone often not tolerated). Spasmodic: Supine/side-lying with indirect work. Congenital: Supine, light pressure, parent/guardian present.",
+      techniques: [
+        ["Head support + diaphragmatic breathing", "Build trust, decrease guarding, calm SNS"],
+        ["Gentle effleurage/petrissage on unaffected side", "Reduce protective spasm on affected side via relaxation"],
+        ["Gentle GTO / O&I work at SCM + submaximal contractions", "Reduce spasm without forcing stretch; improve motor control"],
+        ["Gradual work on affected SCM, scalenes, traps, levator", "Once spasm releases: gentle TP pincer grasp & circulation strokes"],
+        ["Pain-free PROM + neutral Jt play (if hypomobile)", "Restore comfortable ROM; finish with thorax/diaphragm/pecs"]
+      ]
+    },
+    precautions: {
+      contraindications: "Avoid pressure over carotid pulse / anterior triangle. Avoid forceful or painful stretching; never passively stretch an acute spasming muscle. Congenital: light pressure + guardian consent/presence. Spasmodic: avoid painful techniques, Jt play, or direct neck work if it triggers spasm. Positional VBI does not prove safety.",
+      hydroHomecare: "Hydro: Acute: cold for analgesia; heat for TrPs/circulation if tolerated. Spasmodic: gentle heat. Homecare: Diaphragmatic breathing, pain-free AFROM, gentle agonist contractions, avoid forcing head into neutral; biofeedback for spasmodic; pediatric PT-guided toy rotation for infants.",
+      planReferral: "Plan: Acute: 2–3x/wk initially, then 1x/wk (reassess after 3–5 Tx). Spasmodic: weekly/biweekly. Congenital: 1–2x/wk. Refer to MD/urgent care for red flags, high fever, dysphagia/drooling/dyspnea, neuro signs; Neurology for botulinum toxin; Pediatric PT for congenital."
+    }
+  },
+  {
+    id: "Myofascial Trigger Points",
+    title: "Myofascial Trigger Points",
+    subtitle: "MTP 101 | Clayton Robertson · Hyper-Irritable Skeletal Muscle Nodules & Referral",
+    orthoHighlight: {
+      specialTests: "TP Compression test, Three Knuckle test (TMJ/mastication), Swallowing test (SCM/suprahyoids), Scalene Cramp test, Scalene Relief test, and Finger Flexion test (forearm flexors). All will be positive if an active/latent TrP exists in the target muscle.",
+      ruleOutDDX: "Persistent regional pain follows a myotomal/referral distribution with ABSENT neurological deficits (rules out true radiculopathy/neuropathy). Screen history for metabolic disorders or systemic perpetuating factors.",
+      modifications: "Establish a clear 1–10 pain scale with the patient before compressing TrPs. Treat only a limited number of TrPs per session. Never combine ischemic compression and cross-fiber frictions in the same treatment."
+    },
+    overview: [
+      { label: "Definition", value: "A hyper-irritable nodule located within a taut band of skeletal muscle." },
+      { label: "Causes & Perpetuating Factors", value: "Acute trauma or repetitive microtrauma, poor posture, psychological stress, surgical scars, joint dysfunction, or underlying metabolic disorders." },
+      { label: "Signs & Symptoms (S/S)", value: "Palpable taut band in muscle, hypersensitive focal spot, predictable referred pain distant from stimulation, symptom reproduction, local twitch response (LTR), jump sign on palpation, local skin ischemia." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Previous acute or mild injury to the affected muscle? History of metabolic disorder or perpetuating factors? Exact location of pain and where does it refer (key question)? What aggravates or relieves it?" },
+      { label: "Observation & Palpation (4Ts)", value: "Observation: Persistent regional pain with reduced ROM, antalgic posture, facial discomfort; pain follows referral/myotomal pattern with ABSENT neurological deficits. Palpation: Look for Panniculosis over the TrP (subcutaneous tissue thickening with a grainy feel); ischemic/cool skin." },
+      { label: "AROM / PROM / RROM", value: "AROM: Quick movement can trigger pain in a muscle with an active TrP. PROM: Muscle unable to fully lengthen due to pain, exhibiting a muscle spasm end feel. RROM: Contraction may be uncomfortable; length testing reveals reduced muscle length." }
+    ],
+    treatment: {
+      focus: "Relax taut bands, palpate and locate TrPs, calm the SNS, and deactivate a limited number of TrPs per session using a patient-guided pain scale.",
+      goals: "Deactivate hyper-irritable nodules, eliminate referred pain patterns, restore full resting muscle length, and address perpetuating postural/metabolic factors.",
+      positions: "Patient position depends on the specific muscle being treated (ensure full relaxation and support of the target muscle).",
+      techniques: [
+        ["Calm SNS & warm tissue", "Effleurage and petrissage to relax taut bands"],
+        ["Skin rolling", "Release superficial panniculosis and fascial adherence"],
+        ["Muscle stripping", "Longitudinal release along taut muscle fibers"],
+        ["Ischemic compression (to pain scale)", "Deactivate focal TrP nodule (limit count per session)"],
+        ["Passive lengthening / stretching", "Restore normal resting length post-compression"]
+      ]
+    },
+    precautions: {
+      contraindications: "Avoid deep pressure on hyper-irritable TrPs (causes kickback pain and symptom flare). Do NOT treat TrPs local to acute inflammation; flush TrPs near acute inflammation with effleurage and do NOT apply heat. Prolonged cold can activate TrPs. NEVER combine ischemic compression and cross-fiber frictions in the same session. Outright CI with brachial neuralgia, sciatica, or severe post-treatment reaction.",
+      hydroHomecare: "Hydro: Hot bath or moist heat post-treatment (unless near acute inflammation). Homecare: Eliminate perpetuating factors, correct workstation/body posture, rest after massage Tx, gentle self-massage, exercise every other day (avoid overdoing it).",
+      planReferral: "Plan: 30-min sessions 2–3x/week, OR max two 60-min sessions/week with at least 3 days between treatments. Old/chronic TrPs require multiple sessions."
+    }
+  },
+  {
+    id: "Hyperkyphosis",
+    title: "Hyperkyphosis",
+    subtitle: "MTP 101 | Clayton Robertson · Increased Thoracic Kyphotic Curve & Upper Crossed Pattern",
+    orthoHighlight: {
+      specialTests: "Pectoral and shoulder-adductor length tests; Straight Leg Raise (SLR) for hamstring length when pelvic findings warrant it. Assess rib excursion and segmental mobility if safe. Use neurological/TOS tests only when history and symptoms indicate them.",
+      ruleOutDDX: "Nerve-root symptoms: Neurological screen, Spurling's / Valsalva (if trained). TOS symptoms: Adson's, Wright's hyperabduction, and Costoclavicular tests. Osteoporosis/fracture, Pott's disease, Scheuermann's disease, and Ankylosing Spondylitis require medical assessment & imaging (massage tests cannot rule these out).",
+      modifications: "Support head and trunk; use small comfortable ranges and side-lying if needed. Avoid forced correction, compression, impact/jumping tests, or springing when fracture, infection, or bone fragility is suspected. Never force a fixed curve."
+    },
+    overview: [
+      { label: "Definition", value: "An increased thoracic kyphotic curve, often seen with forward head posture and protracted scapulae. Functional = flexible (changes with effort/position). Structural = fixed (vertebral wedging or fusion)." },
+      { label: "Secondary Conditions", value: "Neck/upper back pain, TrPs, reduced rib mobility, altered (apical) breathing; may coexist with Thoracic Outlet Syndrome (TOS), TMJ symptoms, or frozen shoulder." },
+      { label: "Differential Diagnosis (DDX)", value: "Osteoporosis (vertebral compression fractures), Ankylosing Spondylitis (inflammatory spinal fusion), Pott's disease (spinal TB causing sharp angular gibbus), Scheuermann's disease (adolescent vertebral wedging causing rigid thoracic curve)." },
+      { label: "Signs & Symptoms (S/S)", value: "Increased thoracic curve, forward head, increased cervical lordosis, protracted/winged scapulae, reduced thoracic extension & rib motion, apical (upper chest) breathing, variable pelvic tilt." },
+      { label: "Common Muscle Findings", value: "Short/tight: Pec major/minor, subclavius, SCM, upper traps, suboccipitals, scalenes, anterior intercostals, sometimes lats. Weak/inhibited: Rhomboids, mid/lower traps, thoracic extensors, deep neck flexors (longus colli/capitis). Serratus anterior varies." },
+      { label: "Causes", value: "Sustained flexed postures, slouching, prolonged computer/phone use, chest-heavy workout imbalance; structural causes include vertebral wedging, osteoporosis, and inflammatory spinal disease." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Onset & progression? Pain location & triggers? Night/rest pain, known osteoporosis, fracture, inflammatory arthritis, or TB history? Numbness, tingling, weakness, breathing issues, asthma, TOS, or shoulder problems? Work/phone ergonomics?" },
+      { label: "Palpation (4Ts) & Postural", value: "Check pecs, subclavius, SCM, cervical extensors, intercostals, posterior shoulder for TrPs/tone. Side view: ear & AC joint forward of plumbline, thoracic curve, pelvic tilt. Back view: scapular protraction/winging, apical breathing." },
+      { label: "AROM / PROM / RROM", value: "AROM: Reduced thoracic extension/rotation; note cervical/lumbar compensation. PROM: Restricted cervical flexion/lateral flexion and shoulder external rotation; gentle passive thoracic/rib mobility. RROM: Weakness in scapular retraction (rhomboids/mid traps), thoracic extension, and deep neck flexors." }
+    ],
+    treatment: {
+      focus: "Shortened anterior chest/neck tissues (reduce restriction to allow thoracic extension & breathing) and posterior muscles (reduce discomfort and support activation without further lengthening weak tissue).",
+      goals: "Reduce pain and excess tone; improve comfortable thoracic extension, rib movement, and shoulder ROM; encourage deep neck flexor/scapular control; for structural curves, focus on comfort and secondary symptoms.",
+      positions: "Supine (anterior chest, neck, breathing; optional small lengthwise thoracic towel roll for flexible curves); Prone (posterior shoulder/back with shoulder support); Side-lying if needed. Obtain consent & adjust draping for chest work.",
+      techniques: [
+        ["Gentle effleurage + diaphragmatic breathing (2–3 min)", "Relaxation and preparation (4 sec in / 6 sec out)"],
+        ["Heat + targeted pectoral/intercostal fascial & TrP work", "Reduce local restriction, tenderness, and excess tone"],
+        ["Gentle joint play to SC/AC joints & ribs", "Improve restricted joint/rib mobility within tolerance"],
+        ["PIR to short pecs/lats + gentle neck PROM", "Improve comfortable muscle length and shoulder movement"],
+        ["Posterior work + gentle stimulation & active control", "Support activation without lengthening weak rhomboids/mid traps"]
+      ]
+    },
+    precautions: {
+      contraindications: "Stop & refer for suspected fracture, infection, or significant spinal pathology. No mobilization of hypermobile segments; no rib springing with hypermobile ribs or prior rib subluxation. Do not lengthen weak/overstretched posterior muscles or force thoracic extension.",
+      hydroHomecare: "Hydro: Local warmth to tight pecs before stretching/soft-tissue work (protect skin/impaired sensation). Homecare: Workstation/screen height adjustment, movement breaks, stretch short pecs/upper traps/suboccipitals/lats, strengthen rhomboids/mid-lower traps/thoracic extensors/deep neck flexors, mirror proprioception (Alexander/Feldenkrais/Mitzvah).",
+      planReferral: "Plan: 1x/week for 6 weeks (~60 min); recheck thoracic extension, C/S & shoulder ROM, rib expansion, and postural control. Refer to MD for osteoporosis/fracture, inflammatory disease, infection, or progressive fixed curve; Urgent care for marked weakness, breathing difficulty, or trauma."
+    }
+  },
+  {
+    id: "Hyperlordosis",
+    title: "Hyperlordosis",
+    subtitle: "MTP 101 | Clayton Robertson · Increased Lumbar Lordotic Curve & Anterior Pelvic Tilt",
+    orthoHighlight: {
+      specialTests: "Hip-flexor (Thomas test) and rectus-femoris length tests, with TFL/adductor or piriformis length assessment as indicated. Check segmental mobility only when safe and within training. No single orthopedic test confirms hyperlordosis.",
+      ruleOutDDX: "Swayback: Lateral posture & pelvic-position assessment (posterior pelvic tilt + flatter lumbar curve). Disc/nerve-root symptoms: Neurological screen & referral if abnormal. Spondylolisthesis/degenerative changes: Medical assessment & imaging. Visceral causes: History & medical referral.",
+      modifications: "Bolster knees in supine or abdomen in prone; use side-lying if needed. Keep ranges comfortable. Avoid provocative extension, compression, and testing of suspected unstable segments. Stop if symptoms radiate or neurological signs increase."
+    },
+    overview: [
+      { label: "Definition", value: "An increased lumbar lordotic curve, usually accompanied by anterior pelvic tilt and some hip flexion." },
+      { label: "Secondary Conditions", value: "Low back pain, TrPs, facet joint irritation, possible nerve-root symptoms; may coexist with pes planus, ITB contracture, knee hyperextension, compensatory hyperkyphosis, spondylolisthesis, or degenerative changes." },
+      { label: "Differential Diagnosis (DDX)", value: "Swayback (pelvis shifted forward with posterior pelvic tilt, flatter lumbar curve, hip extension), disc herniation/nerve-root involvement, spondylolisthesis (often L5/S1 vertebral slippage), degenerative spinal changes, visceral causes of LBP." },
+      { label: "Signs & Symptoms (S/S)", value: "Increased lumbar curve & anterior pelvic tilt, reduced hip extension, limited/painful lumbar extension, local aching/TrPs, possible leg numbness/tingling; check for flat feet, knee hyperextension, ITB restriction, and thoracic kyphosis." },
+      { label: "Common Muscle Findings", value: "Short/tight: Iliopsoas, rectus femoris, TFL, lumbar erector spinae, quadratus lumborum (QL), and compensating adductors. Weak/inhibited: Abdominals, gluteus maximus, and hamstrings. Piriformis may be short or contain TrPs." },
+      { label: "Causes", value: "Sustained poor posture, prolonged standing/sitting, pregnancy, obesity, weak abdominals (disuse, C-section/abdominal surgery, diastasis recti), pes planus, and ITB contracture." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Onset, pain location/triggers? Leg pain, numbness, tingling, or weakness? Known disc problem, spondylolisthesis, or degenerative change? Pregnancy, C-section/abdominal surgery, diastasis recti, prolonged sitting/standing, night/rest pain?" },
+      { label: "Palpation (4Ts) & Postural", value: "Check lumbar erectors, QL, iliopsoas, TFL, rectus femoris, piriformis, adductors; thickened lumbar fascia & taut ITB; abdominal scars. Side view: lumbar curve, anterior pelvic tilt, hip flexion, knee hyperextension, ankle plantarflexion, pes planus, thoracic kyphosis." },
+      { label: "AROM / PROM / RROM", value: "AROM: Reduced hip extension; lumbar extension limited/painful; note lumbar substitution during hip extension. PROM: Gently assess hip extension with pelvis supported without forcing lumbar arch. RROM: Check abdominal control, glute max (hip extension), and hamstrings (knee flexion)." }
+    ],
+    treatment: {
+      focus: "Short hip flexors/quads and restricted lumbar tissues (reduce excess tone/restriction to allow hip extension & pelvic control); support movement in abdominals, glutes, and hamstrings without further lengthening weak tissue.",
+      goals: "Reduce pain, TrPs, and excess tone; improve restricted hip/spinal movement and muscle length; mobilize only hypomobile joints; build abdominal/glute/hamstring strength and postural awareness.",
+      positions: "Supine with pillow under knees (quads, TFL, hip flexors, adductors, abdominals); Prone with ankle support & abdominal pillow if needed (lumbar fascia, QL, erectors, glutes, hamstrings); Side-lying. Obtain specific consent for abdominal/upper-thigh work.",
+      techniques: [
+        ["Effleurage + rocking/compressions + breathing", "Relaxation and preparation"],
+        ["Warmth + fascial/soft-tissue work to quads, TFL, hip flexors", "Reduce restriction, tenderness, and excess tone"],
+        ["Supported figure-4 adductor work + cautious iliacus/psoas", "Breath-coordinated release within training & consent"],
+        ["PIR + gentle stretching for short hip flexors/RF/adductors/piriformis", "Improve comfortable length and hip extension without lumbar arching"],
+        ["Prone lumbar/QL stripping, TrP work & gentle SI/lumbar Jt play", "Hypomobile segments only; avoid lengthening glutes/hamstrings"]
+      ]
+    },
+    precautions: {
+      contraindications: "Do NOT mobilize hypermobile or unstable vertebral segments (including suspected spondylolisthesis). Avoid forced lumbar extension and indiscriminate fascial stretching. Do not lengthen weak/overstretched muscles. Avoid pressure over abdominal aorta or femoral artery (never deep pressure over a pulsation). Modify abdominal work for pregnancy/scars.",
+      hydroHomecare: "Hydro: Local warmth to tight quads/rectus femoris and lumbar tissues before stretching; brief cool applications to glutes/hamstrings for sensory stimulation. Homecare: Adjust workstation, avoid forced flat-back overcorrection, stretch iliopsoas/RF/adductors/QL/erectors with pelvic control, cat/cow, supine pelvic tilts, floor bridges, hamstring strengthening.",
+      planReferral: "Plan: 1x/week for 6 weeks; recheck pain, hip extension, lumbar movement, and pelvic control. Refer to MD for spondylolisthesis, disc/nerve involvement, or visceral symptoms; Urgent medical care for bowel/bladder changes, saddle numbness, or progressive leg weakness. Physio/orthotics as indicated."
+    }
+  },
+  {
+    id: "Muscle Spasm",
+    title: "Muscle Spasm",
+    subtitle: "MTP 101 | Clayton Robertson · Sudden Involuntary Contraction & Pain-Spasm Cycle",
+    orthoHighlight: {
+      specialTests: "Ramirez's test and Homan's sign (both screening for Deep Vein Thrombosis / DVT).",
+      ruleOutDDX: "Ramirez's test and Homan's sign are specifically used to rule out DVT. Differentiate simple protective muscle spasm from upper motor neuron spasticity and acute metabolic cramp.",
+      modifications: "Do NOT treat directly on an acute spasming muscle at first—work surrounding muscles above and below the nearest joint and treat the antagonist muscle to reflexively relax the spasm."
+    },
+    overview: [
+      { label: "Definition", value: "Sudden, prolonged involuntary contractions of a muscle or group of muscles." },
+      { label: "Differential Diagnosis (DDX)", value: "Spasticity (CNS/UMN lesion), cramp, Deep Vein Thrombosis (DVT)." },
+      { label: "Signs & Symptoms (S/S)", value: "Prolonged involuntary muscle contraction causing pain within the muscle, abnormal hypertonicity, loss of tissue pliability, and decreased ROM." },
+      { label: "Causes", value: "Pain, circulatory stasis, increased gamma motor neuron firing, chilling of the muscle, trauma, immobilization, weakness in opposing muscles, impaired nutrition/vitamin deficiency, dehydration, pathology, or medication side effects." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "When did this develop and what happened? Do you have any ongoing medical issues? How stressed are you on a daily basis? Has this happened before?" },
+      { label: "Observations / Palpation (4Ts)", value: "Tone: Hypertonic and tense. Temperature: May feel either hot (acute inflammation/activity) or cool (circulatory stasis). Texture: Hard and not pliable." },
+      { label: "AROM / PROM / RROM", value: "AROM: Decreased ROM. PROM: Muscle spasm end feel accompanied by pain. RROM: Decreased strength and pain on contraction." }
+    ],
+    treatment: {
+      focus: "Start NOT directly on the spasming muscle, but on surrounding muscles above and below the nearest joint to calm the SNS. Treat the ANTAGONIST muscle to reflexively relax the spasming agonist (reciprocal inhibition).",
+      goals: "Break the pain–spasm cycle; decrease spasm, pain, and sympathetic nervous system (SNS) activity.",
+      positions: "Depends on anatomical location of the spasm; ensure full support and comfort in any position.",
+      techniques: [
+        ["Contract antagonist", "Reflexively relaxes the spasming muscle via reciprocal inhibition"],
+        ["Post-Isometric Relaxation (PIR)", "Reduce muscle tension and increase flexibility"],
+        ["Contract-Relax", "Reset the muscle spindle response to stretching"],
+        ["Petrissage (gentle wringing/stripping)", "Apply to surrounding/non-acute tissues (NOT on acute spasms)"],
+        ["Hydrotherapy", "Targeted thermal application for pain and tone management"]
+      ]
+    },
+    precautions: {
+      contraindications: "Deep Vein Thrombosis (DVT) is an absolute CONTRAINDICATION for massage. Avoid aggressive petrissage or stripping directly on an acute spasm.",
+      hydroHomecare: "Hydro: Limit cold application to 20 minutes; heat is helpful when treating an intrinsic spasm. Homecare: Decrease daily stress levels, gentle yoga, strengthen the agonist muscle once spasm resolves.",
+      planReferral: "Plan: 1x weekly for three months. Referrals: MD if suspected vascular issue (DVT); Naturopath or nutritionist for nutritional/vitamin/hydration deficiencies."
+    }
+  },
+  {
+    id: "Pes Planus",
+    title: "Pes Planus",
+    subtitle: "MTP 101 | Clayton Robertson · Functional vs. Structural Flatfoot & Kinetic Chain",
+    orthoHighlight: {
+      specialTests: "Weight-bearing vs. Non-weight-bearing arch observation (arch returns non-weight-bearing in functional/flexible vs. remains absent in structural/rigid); Temporary lift trial (folded foam or popsicle sticks) to evaluate arch support response.",
+      ruleOutDDX: "Non-weight-bearing arch assessment rules out structural pes planus or tarsal coalition if the arch reappears. Subtalar neutral / forefoot alignment observation differentiates forefoot varus (inversion at midtarsal joint) mimicking pes planus.",
+      modifications: "Place pillows under legs in prone for comfort and slight knee flexion. Modify pressure over acute inflammation/tenderness (1st MTP bunion, plantar fasciitis, strained Achilles insertion). For structural pes planus, focus on symptom management rather than forcing arch correction."
+    },
+    overview: [
+      { label: "Definition", value: "Decreased or collapsed medial longitudinal arch with a pronated hindfoot (often hindfoot valgus), causing complete or near-complete sole contact. Functional (Flexible): Arch present non-weight-bearing, flattens on standing (correctable). Structural (Rigid): Arch rigidly absent even non-weight-bearing due to bony malformation (not conservatively correctable)." },
+      { label: "Secondary Conditions", value: "Plantar fasciitis, heel spurs, posterior tibial tendinopathy, shin splints, metatarsalgia, navicular/metatarsal stress fractures, hallux valgus (bunion), calluses/corns, knee valgus, patellar tracking disorders, ITB contracture, hip internal rotation, piriformis syndrome, hip OA, hyperlordosis, scoliosis, LBP." },
+      { label: "Differential Diagnosis (DDX)", value: "Forefoot varus (mimics pes planus), tarsal coalition (calcaneonavicular or talocalcaneal bridge), normal childhood flat feet (arch develops ~age 2), pes cavus, Sever's disease, Morton's toe/neuroma, hallux rigidus, hammer/claw toe." },
+      { label: "Signs & Symptoms (S/S)", value: "Medial arch, plantar, spring ligament, or compensatory knee/hip/LBP pain worsening with standing/walking; foot fatigue; hindfoot valgus (mild 4–6°, mod 6–10°, severe 10–15°); laterally bowing Achilles; ankle & superior tib-fib hypomobility." },
+      { label: "Common Muscle Findings", value: "Hypertonic/shortened: Peroneals (longus, brevis, tertius), gastrocnemius, soleus (with TrPs/adhesions). Hypotonic/weak & lengthened: Tibialis posterior, tibialis anterior, FDL, FHL, and intrinsic foot muscles." },
+      { label: "Causes", value: "Congenital bony fixation, femoral anteversion, internal tibial torsion, weak tibialis posterior, tight triceps surae limiting dorsiflexion, ligamentous laxity/RA, subtalar/midtarsal dysfunction, tibial/peroneal nerve lesions, improper footwear, pregnancy." }
+    ],
+    assessment: [
+      { label: "Health Hx Questions", value: "Location of pain (medial arch, plantar, navicular/spring ligament, Achilles, knee/hip/LBP)? Worse with walking/running/standing? Foot fatigue & occupational demands? Footwear & orthotics? Trauma, nerve lesions, RA, hypermobility, or pregnancy?" },
+      { label: "Observations / Palpation (4Ts)", value: "Temp/Tenderness: 1st MTP bunion, plantar fascia, Achilles insertion, navicular/spring ligament, calf/peroneal TrPs. Texture: Calluses over talar head & 1st met head; fibrotic plantar fascia; Achilles adhesions. Tone: Tight gastroc/soleus/peroneals; weak tib post/ant, FDL, FHL, intrinsics." },
+      { label: "Gait & Postural Analysis", value: "Gait: Early/excessive/sustained pronation (>15–20% stance), medial/inferior talar head bulge, unstable push-off, wide full-contact footprint. Posture: Hindfoot valgus, calcaneal eversion, laterally bowing Achilles, forefoot abduction, internal tibial torsion, valgus knees, hyperlordosis/scoliosis." }
+    ],
+    treatment: {
+      focus: "Release hypertonic/shortened gastrocnemius, soleus, peroneals, and plantar fascia; stimulate/support hypotonic/lengthened tibialis posterior/anterior, FDL, FHL, and intrinsic foot muscles. Compensations: posterior chain, hip internal rotators/piriformis, ITB, knees.",
+      goals: "Distinguish structural vs. functional presentation; reduce SNS firing, fascial restrictions, pain, and TrPs; normalize muscle tone (stretch short, stimulate weak); prepare tissues for corrective rehab.",
+      positions: "Prone with pillows under legs for comfort & slight knee flexion (low back, glutes, hamstrings, calves, Achilles, peroneals, plantar foot); transition to Supine (anterior lower leg, dorsum/medial arch, anterior hip/thigh).",
+      techniques: [
+        ["1. Diaphragmatic breathing (early)", "Reduce SNS activity to calm hypertonicity and promote relaxation"],
+        ["2. Effleurage", "Warm tissues, promote circulation, begin relaxation"],
+        ["3. Petrissage", "Reduce muscle tension and mobilize posterior chain compensations"],
+        ["4. Muscle stripping (gastrocs, soleus, peroneals)", "Deeper release of hypertonic, shortened muscles, adhesions, and TrPs"],
+        ["5. Myofascial release & stretching/stimulation", "Release plantar fascia, lengthen short muscles, stimulate weak medial stabilizers"]
+      ]
+    },
+    precautions: {
+      contraindications: "Modify pressure over acute inflammation/tenderness (1st MTP bunion, plantar fasciitis, strained Achilles). For structural/rigid pes planus, focus on symptom management, tissue health, and mobility rather than forcing arch correction.",
+      hydroHomecare: "Hydro: Contrast baths (before manual therapy to boost circulation/reduce stiffness, and after prolonged standing); Ice for acute plantar fasciitis. Homecare: Avoid barefoot walking on hard surfaces, wear supportive arch footwear/orthotics, plantar fascia foot rolling; stretch gastroc/soleus/peroneals; strengthen tib ant/post (theraband) & intrinsics (towel scrunches, marble pickups, short foot exercises).",
+      planReferral: "Plan: Functional has favorable prognosis with compliance; Structural focuses on ongoing symptom/tissue management. Referrals: Orthotist (custom orthotics), Physiotherapist (gait retraining/rehab). Other modalities: Cupping, scraping / IASTM, contrast hydrotherapy."
+    }
+  }
+];
+
+// ============================================================================
+// 2. COMPREHENSIVE ANKI FLASHCARDS (ALL 10 CONDITIONS + HEAVY ORTHO FOCUS)
+// ============================================================================
+const FLASHCARDS = [
+  // --- SCOLIOSIS ---
+  {
+    id: "scol-1",
+    condition: "Scoliosis",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "What is the primary orthopedic test for Scoliosis, what positive finding does it reveal, and how do you differentiate pelvic/leg-length causes?",
+    a: "<ul><li><strong>Adam's Forward Bend Test:</strong> Look for a persistent posterior rib hump or lumbar prominence, which indicates structural <em>vertebral rotation</em> (use a scoliometer if trained).</li><li><strong>Standing vs. Sitting &amp; Block Test:</strong> Compare curves in standing vs. sitting. If one leg appears shorter, place a block under that foot (if safe) to assess pelvic levelling and rule out functional leg-length discrepancy.</li></ul>",
+    orthoCallout: "DDX Rule-Out: Perform a neurological screen and Straight Leg Raise (SLR) if radiating leg symptoms suggest disc or nerve-root involvement."
+  },
+  {
+    id: "scol-2",
+    condition: "Scoliosis",
+    category: "Testing Modifications & Precautions",
+    isOrtho: true,
+    q: "What testing modifications and treatment contraindications apply to a client with Scoliosis (especially post-surgical)?",
+    a: "<ul><li><strong>Testing Modifications:</strong> Use supported sitting or side-lying if standing is unsafe; keep ranges small; stop immediately if testing increases radiating pain, numbness, weakness, or breathing difficulty.</li><li><strong>Contraindications:</strong> Never mobilize fused, instrumented, or hypermobile segments (or unstable segments adjacent to a fusion). Avoid rib springing with rib hypermobility/subluxation, and avoid aggressive lengthening on already overstretched convex tissues.</li></ul>",
+    orthoCallout: "Red Flag Referral: Saddle numbness or bladder/bowel changes with back/leg symptoms require immediate emergency medical assessment."
+  },
+  {
+    id: "scol-3",
+    condition: "Scoliosis",
+    category: "Definition & Biomechanics",
+    isOrtho: false,
+    q: "How are scoliosis curves named, what is the 'apex', and what Cobb angle defines structural scoliosis?",
+    a: "<ul><li><strong>Naming:</strong> By spinal region and the <strong>convex (outward)</strong> side (e.g., <em>right thoracic with left lumbar compensation</em>).</li><li><strong>Apex:</strong> The vertebra/part of the curve furthest from the midline.</li><li><strong>Cobb Angle:</strong> Measured on a standing X-ray; a curve of <strong>10° or more</strong> meets the usual radiographic definition.</li></ul>"
+  },
+  {
+    id: "scol-4",
+    condition: "Scoliosis",
+    category: "Muscle Findings & Treatment",
+    isOrtho: false,
+    q: "Compare muscle tissue findings and massage goals on the CONCAVE vs. CONVEX sides of a scoliotic curve.",
+    a: "<ul><li><strong>Concave (Inward) Side:</strong> Tissues (erectors, QL, intercostals, lats) are <em>short and stiff</em> → Goal: targeted fascial/TrP work, PIR, and supported stretching to restore length.</li><li><strong>Convex (Outward) Side:</strong> Tissues are <em>lengthened but tense/sore from overwork</em> → Goal: broad, comfortable petrissage/TrP relief while avoiding extra lengthwise stretching.</li></ul>"
+  },
+
+  // --- MIGRAINE ---
+  {
+    id: "mig-1",
+    condition: "Migraine",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "List all Special (Orthopedic) Tests and vital signs listed on the Migraine prep sheet.",
+    a: "<ul><li><strong>VBI</strong> (Vertebrobasilar Insufficiency test)</li><li><strong>Spurling's Test</strong></li><li><strong>Cervical Distraction &amp; Cervical Compression</strong></li><li><strong>Kernig's &amp; Brudzinski's Signs</strong></li><li><strong>Blood Pressure</strong> measurement</li></ul>",
+    orthoCallout: "DDX Match: Kernig's and Brudzinski's signs specifically rule out Meningitis."
+  },
+  {
+    id: "mig-2",
+    condition: "Migraine",
+    category: "Pathology & DDX",
+    isOrtho: false,
+    q: "What is the typical duration of a Migraine, what are the 3 theories of origin, and what major DDX conditions must be considered?",
+    a: "<ul><li><strong>Presentation &amp; Duration:</strong> Generally unilateral moderate-to-severe head pain lasting <strong>4–72 hours</strong> (with or without visual aura), followed by a 24–48 hr postdrome, photophobia, and ANS/GI symptoms.</li><li><strong>3 Origin Theories:</strong> Vascular model, Neurogenic model, and Neurological model.</li><li><strong>Key DDX:</strong> Meningitis, cerebral aneurysm, brain tumour, temporal arteritis, pregnancy, hypoglycemia, Lyme disease, acute sinusitis, low-pressure HA, trigeminal neuralgia.</li></ul>"
+  },
+  {
+    id: "mig-3",
+    condition: "Migraine",
+    category: "Treatment & Hydrotherapy",
+    isOrtho: false,
+    q: "How long should a massage session be during an active Migraine attack, and how does hydrotherapy differ before vs. during an attack?",
+    a: "<ul><li><strong>Session Modification:</strong> Limit treatment during an active headache attack to <strong>30–45 minutes</strong>.</li><li><strong>Hydrotherapy:</strong> Hot full-immersion baths <em>prior to onset</em>; cold application to the scalp/neck <em>during an active attack</em> to reduce pain.</li><li><strong>Key Techniques:</strong> Effleurage, ischemic compression, pincer grip (SCM/traps/scalenes), petrissage, and suboccipital release.</li></ul>"
+  },
+
+  // --- SINUSITIS ---
+  {
+    id: "sin-1",
+    condition: "Sinusitis",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "Are there routine RMT orthopedic tests for Sinusitis? How do RMTs assess and rule out DDX conditions?",
+    a: "<ul><li><strong>Special Tests:</strong> <strong>No routine RMT special test</strong> exists for sinusitis (physicians may use transillumination, which RMTs do not perform).</li><li><strong>Gentle Palpation &amp; DDX Screen:</strong> Gently palpate superior orbital margin (frontal) and below zygomatic arch (maxillary) in a <strong>semirecumbent</strong> position. Rule out DDX via Hx: fever, upper molar abscess/dental work, barotrauma (flying/diving), deviated septum, symptoms &gt;10 days, or 'double sickening'.</li></ul>",
+    orthoCallout: "Contraindication Alert: Massage is CI'd with fever; MLD/lymphatic drainage is CI'd with acute infection."
+  },
+  {
+    id: "sin-2",
+    condition: "Sinusitis",
+    category: "Signs & Symptoms",
+    isOrtho: false,
+    q: "How does pain referral differ between Frontal, Maxillary, and Sphenoid/Ethmoid sinusitis?",
+    a: "<ul><li><strong>Frontal Sinus:</strong> Pain above the eyes that <em>increases when bending forward</em>.</li><li><strong>Maxillary Sinus:</strong> Pain/fullness across the cheeks, nasal obstruction, and possible referred upper molar tooth pain.</li><li><strong>Sphenoid or Ethmoid Sinus:</strong> Pain refers to the side or back of the cranium (mimics headache or toothache).</li></ul>"
+  },
+  {
+    id: "sin-3",
+    condition: "Sinusitis",
+    category: "Positioning & Treatment",
+    isOrtho: false,
+    q: "What is the ideal treatment position for Sinusitis, why are prone and supine avoided, and when must you refer?",
+    a: "<ul><li><strong>Positioning:</strong> <strong>Semirecumbent (Semi-Fowler's)</strong> promotes drainage and comfort. Avoid <em>prone</em> (face-cradle pressure worsens pain) and <em>fully supine</em> (mucus pools posteriorly).</li><li><strong>Referrals:</strong> Refer to <strong>MD</strong> for severe facial pain/HA, fever &gt;3–4 days, symptoms &gt;10 days without improvement, or symptoms that improve then worsen. Refer to <strong>Dentist</strong> for upper molar pain/abscess.</li></ul>"
+  },
+
+  // --- TENSION HEADACHE ---
+  {
+    id: "tha-1",
+    condition: "Tension Headache",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "Which Special (Orthopedic) Tests and PROM mobility checks are indicated for Tension Headache?",
+    a: "<ul><li><strong>Special Orthopedic Tests:</strong> <strong>Spurling's test</strong>, <strong>Cervical Compression</strong>, and <strong>Cervical Distraction</strong>.</li><li><strong>PROM Joint Checks:</strong> Assess restrictions in <strong>atlanto-occipital (AO)</strong> and <strong>atlanto-axial (AA)</strong> ROM, plus <strong>1st rib mobility</strong> and rib motion tests.</li></ul>",
+    orthoCallout: "Red Flag Screen: Always check Hx for elevated temperature, transient rash, and stiff neck to rule out Meningitis."
+  },
+  {
+    id: "tha-2",
+    condition: "Tension Headache",
+    category: "Clinical Presentation",
+    isOrtho: false,
+    q: "Describe the classic pain pattern, onset timing, and chronic threshold of a Tension Headache.",
+    a: "<ul><li><strong>Pain Quality:</strong> Bilateral, diffuse, constant dull or vice-like ache following myofascial trigger point (TrP) referral patterns.</li><li><strong>Timing &amp; Duration:</strong> Typically onsets later in the day (afternoon) due to latent TrP activation. Lasts 30 minutes to weeks; classified as <strong>chronic after 15 days</strong>.</li><li><strong>Palpation Sign:</strong> Watch for skin ischemia over C/S and T/S indicating underlying TrPs.</li></ul>"
+  },
+  {
+    id: "tha-3",
+    condition: "Tension Headache",
+    category: "Treatment & Precautions",
+    isOrtho: false,
+    q: "What contraindications/modifications apply when treating Trigger Points in a Tension Headache client?",
+    a: "<ul><li>Avoid deep pressure or vigorous techniques if the patient has an active headache.</li><li>Avoid excessive deep pressure on TrPs to prevent <strong>kickback pain</strong>.</li><li>Always follow ischemic compressions with <strong>heat application or passive stretching</strong>.</li><li><strong>Treatment Plan:</strong> 1x weekly for 3 weeks; advise client to avoid sleeping prone.</li></ul>"
+  },
+
+  // --- TORTICOLLIS ---
+  {
+    id: "tor-1",
+    condition: "Torticollis",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "Which orthopedic tests are used for Torticollis, when must Spurling's be delayed, and what is the rule regarding VBI testing?",
+    a: "<ul><li><strong>Cervical Compression &amp; Distraction:</strong> Screen for possible nerve-root involvement.</li><li><strong>Spurling's Test:</strong> Perform ONLY <em>after the acute spasm has reduced</em> to assess possible facet irritation.</li><li><strong>VBI Warning:</strong> A positional VBI test should <strong>NOT</strong> be used to prove vascular safety.</li></ul>",
+    orthoCallout: "Testing Modifications & Red Flags: Support the head; delay RROM/Spurling's until acute spasm settles. High fever, dysphagia, drooling, breathing trouble, or neuro signs require urgent medical assessment."
+  },
+  {
+    id: "tor-2",
+    condition: "Torticollis",
+    category: "Differential Muscle Involvement",
+    isOrtho: false,
+    q: "In Acute Acquired Torticollis, how do cervical flexion vs. extension + shoulder elevation help identify the primary involved muscle?",
+    a: "<ul><li><strong>Typical Posture:</strong> Head is side-bent toward the affected side.</li><li><strong>With Cervical Flexion:</strong> Points more toward <strong>SCM</strong> involvement.</li><li><strong>With Cervical Extension + Elevated Shoulder:</strong> Points more toward <strong>Levator Scapulae</strong> involvement.</li></ul>"
+  },
+  {
+    id: "tor-3",
+    condition: "Torticollis",
+    category: "Treatment Sequence & Contraindications",
+    isOrtho: false,
+    q: "Where do you begin massage treatment for Acute Torticollis, and what are the major contraindications?",
+    a: "<ul><li><strong>Treatment Order:</strong> Start on the <strong>unaffected side</strong> and surrounding thorax/postural muscles to calm the SNS and reduce protective guarding before gradually moving to the affected SCM, scalenes, upper traps, and levator scapulae.</li><li><strong>Contraindications:</strong> Never passively stretch an acute spasming muscle; avoid pressure over the carotid pulse/anterior triangle; require guardian consent/presence for congenital cases; avoid painful/direct neck work in spasmodic torticollis if it flares contractions.</li></ul>"
+  },
+
+  // --- MYOFASCIAL TRIGGER POINTS ---
+  {
+    id: "mtp-1",
+    condition: "Myofascial Trigger Points",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "Name all 6 Special / Orthopedic Tests listed for Myofascial Trigger Points.",
+    a: "<ol><li><strong>TP Compression Test</strong></li><li><strong>Three Knuckle Test</strong> (mastication / TMJ opening)</li><li><strong>Swallowing Test</strong> (SCM / suprahyoid TrPs)</li><li><strong>Scalene Cramp Test</strong></li><li><strong>Scalene Relief Test</strong></li><li><strong>Finger Flexion Test</strong> (forearm flexors)</li></ol><p style='margin-top:8px;'><em>All 6 will test positive if a trigger point exists in the target muscle.</em></p>",
+    orthoCallout: "DDX Differentiator: Pain follows a myotomal/referral distribution, but true neurological deficits are ABSENT."
+  },
+  {
+    id: "mtp-2",
+    condition: "Myofascial Trigger Points",
+    category: "Palpation & ROM Findings",
+    isOrtho: false,
+    q: "What is 'Panniculosis', and what are the AROM, PROM, and RROM findings for an active Myofascial Trigger Point?",
+    a: "<ul><li><strong>Panniculosis:</strong> Thickening of the subcutaneous tissue over a TrP, often with a <em>grainy feel</em> on palpation (alongside local ischemia, taut band, jump sign, and local twitch response).</li><li><strong>AROM:</strong> Quick movement can trigger pain.</li><li><strong>PROM:</strong> Muscle unable to fully lengthen due to pain, exhibiting a <em>muscle spasm end feel</em>.</li><li><strong>RROM:</strong> Uncomfortable contraction; length testing shows reduced resting muscle length.</li></ul>"
+  },
+  {
+    id: "mtp-3",
+    condition: "Myofascial Trigger Points",
+    category: "Contraindications & Dosing",
+    isOrtho: false,
+    q: "What technique combination is strictly avoided in a single Trigger Point session, and what are the frequency limits?",
+    a: "<ul><li><strong>Technique Rule:</strong> Avoid combining <strong>ischemic compression and cross-fiber frictions</strong> in the same treatment.</li><li><strong>Acute Inflammation Rule:</strong> Never treat TrPs local to acute inflammation; flush TrPs near acute inflammation with effleurage and do NOT apply heat. Outright CI with brachial neuralgia or sciatica.</li><li><strong>Frequency Limits:</strong> 30-min sessions 2–3x/week, OR max two 60-min sessions/week with at least <strong>3 days</strong> between treatments.</li></ul>"
+  },
+
+  // --- HYPERKYPHOSIS ---
+  {
+    id: "hk-1",
+    condition: "Hyperkyphosis",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "What Special (Orthopedic) Tests and DDX Rule-Out Tests are indicated for Hyperkyphosis?",
+    a: "<ul><li><strong>Special Tests:</strong> <strong>Pectoral and shoulder-adductor length tests</strong>; <strong>Straight Leg Raise (SLR)</strong> for hamstring length when pelvic tilt findings warrant it; rib excursion &amp; segmental mobility (if safe).</li><li><strong>Rule-Out Tests (DDX):</strong> Nerve-root symptoms → Neurological screen, <strong>Spurling's / Valsalva</strong>. TOS symptoms → <strong>Adson's, Wright's hyperabduction, and Costoclavicular tests</strong>.</li></ul>",
+    orthoCallout: "Medical Rule-Outs: Osteoporosis/compression fracture, Pott's disease (spinal TB gibbus), Scheuermann's disease, and Ankylosing Spondylitis require medical imaging—massage tests cannot rule these out."
+  },
+  {
+    id: "hk-2",
+    condition: "Hyperkyphosis",
+    category: "Upper Crossed Muscle Imbalance",
+    isOrtho: false,
+    q: "List the SHORT/TIGHT muscles vs. WEAK/INHIBITED muscles in Hyperkyphosis.",
+    a: "<ul><li><strong>Short / Tight:</strong> Pectoralis major &amp; minor, subclavius, SCM, upper trapezius, suboccipitals, scalenes, anterior intercostals (and sometimes lats).</li><li><strong>Weak / Inhibited:</strong> Rhomboids, middle &amp; lower trapezius, thoracic extensors, and deep neck flexors (longus colli &amp; longus capitis). <em>(Serratus anterior varies—assess first!)</em></li></ul>"
+  },
+  {
+    id: "hk-3",
+    condition: "Hyperkyphosis",
+    category: "DDX & Contraindications",
+    isOrtho: false,
+    q: "Differentiate Scheuermann's disease from Pott's disease, and state key massage contraindications for Hyperkyphosis.",
+    a: "<ul><li><strong>Scheuermann's Disease:</strong> Adolescent vertebral wedging causing a rigid thoracic curve.</li><li><strong>Pott's Disease:</strong> Spinal tuberculosis causing a sharp angular curve (<em>gibbus</em>).</li><li><strong>Contraindications:</strong> Stop &amp; refer for suspected fracture, infection, or bone fragility; no mobilization of hypermobile segments or rib springing with hypermobile ribs/subluxation; never lengthen weak posterior muscles or force a fixed curve.</li></ul>"
+  },
+
+  // --- HYPERLORDOSIS ---
+  {
+    id: "hl-1",
+    condition: "Hyperlordosis",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "What orthopedic assessments are used for Hyperlordosis, and how do you rule out Swayback vs. Spondylolisthesis?",
+    a: "<ul><li><strong>Special Tests:</strong> <strong>Hip-flexor and rectus-femoris length tests</strong> (plus TFL/adductor or piriformis length tests as indicated) and safe segmental mobility checks. <em>No single orthopedic test confirms hyperlordosis.</em></li><li><strong>Swayback Rule-Out:</strong> Lateral posture/pelvic check reveals <em>posterior pelvic tilt</em>, pelvis shifted forward, and a <em>flatter lumbar curve</em>.</li><li><strong>Spondylolisthesis Rule-Out:</strong> Vertebral slippage (often L5/S1) requires medical assessment &amp; imaging.</li></ul>",
+    orthoCallout: "Testing Modifications: Bolster knees in supine or abdomen in prone; avoid provocative extension, compression, or testing suspected unstable segments."
+  },
+  {
+    id: "hl-2",
+    condition: "Hyperlordosis",
+    category: "Lower Crossed Muscle Imbalance",
+    isOrtho: false,
+    q: "List the SHORT/TIGHT muscles vs. WEAK/INHIBITED muscles in Hyperlordosis.",
+    a: "<ul><li><strong>Short / Tight:</strong> Iliopsoas, rectus femoris, TFL, lumbar erector spinae, quadratus lumborum (QL), and compensating adductors.</li><li><strong>Weak / Inhibited:</strong> Abdominals, gluteus maximus, and hamstrings. (Piriformis may be short or harbor TrPs.)</li></ul>"
+  },
+  {
+    id: "hl-3",
+    condition: "Hyperlordosis",
+    category: "Vascular & Spinal Precautions",
+    isOrtho: false,
+    q: "What vascular, spinal, and visceral precautions must be observed during Hyperlordosis treatment?",
+    a: "<ul><li><strong>Vascular:</strong> Avoid deep pressure over the <strong>abdominal aorta or femoral artery</strong> (never press deeply over a pulsation).</li><li><strong>Spinal Stability:</strong> Do not mobilize hypermobile or unstable segments (e.g., suspected spondylolisthesis); avoid forced lumbar extension or lengthening weak glutes/hamstrings.</li><li><strong>Emergency Red Flags:</strong> Bowel/bladder changes, saddle numbness, or progressive leg weakness require urgent medical referral.</li></ul>"
+  },
+
+  // --- MUSCLE SPASM ---
+  {
+    id: "msp-1",
+    condition: "Muscle Spasm",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "Which two Special (Orthopedic) Tests are mandatory on the Muscle Spasm prep sheet, and what pathology do they rule out?",
+    a: "<ul><li><strong>Ramirez's Test</strong></li><li><strong>Homan's Sign</strong></li></ul><p style='margin-top:8px;'>Both tests screen for and rule out <strong>Deep Vein Thrombosis (DVT)</strong>, which is an absolute contraindication for massage.</p>",
+    orthoCallout: "Clinical Action: If DVT or a vascular issue is suspected, defer massage and refer immediately to an MD."
+  },
+  {
+    id: "msp-2",
+    condition: "Muscle Spasm",
+    category: "Treatment Strategy & Hydro",
+    isOrtho: false,
+    q: "How do you break the pain–spasm cycle without working directly on an acute spasming muscle, and what are the hydrotherapy rules?",
+    a: "<ul><li><strong>Indirect Strategy:</strong> Treat surrounding muscles above and below the nearest joint to calm the SNS, and <strong>contract/treat the antagonist muscle</strong> to reflexively relax the spasm (reciprocal inhibition), followed by PIR and Contract-Relax.</li><li><strong>Hydrotherapy:</strong> Limit cold application to <strong>20 minutes</strong>; heat is helpful when treating an intrinsic spasm.</li><li><strong>Treatment Plan:</strong> 1x weekly for 3 months.</li></ul>"
+  },
+
+  // --- PES PLANUS ---
+  {
+    id: "pp-1",
+    condition: "Pes Planus",
+    category: "Special / Orthopedic Tests",
+    isOrtho: true,
+    q: "What are the two Special (Orthopedic) Tests for Pes Planus, and how do you differentiate Functional, Structural, and Forefoot Varus?",
+    a: "<ul><li><strong>Weight-Bearing vs. Non-Weight-Bearing Arch Observation:</strong> Arch returns when non-weight-bearing in <em>Functional (Flexible)</em> pes planus, whereas it remains rigidly absent in <em>Structural (Rigid)</em> pes planus or tarsal coalition.</li><li><strong>Temporary Lift Trial:</strong> Use folded foam or popsicle sticks under the medial arch to evaluate support response.</li><li><strong>Forefoot Varus Rule-Out:</strong> Subtalar neutral / forefoot alignment observation differentiates forefoot varus (inversion at midtarsal joint) mimicking pes planus.</li></ul>",
+    orthoCallout: "Hindfoot Valgus Grading: Mild = 4–6° | Moderate = 6–10° | Severe = 10–15°."
+  },
+  {
+    id: "pp-2",
+    condition: "Pes Planus",
+    category: "Muscle Imbalance & Gait",
+    isOrtho: false,
+    q: "Which lower-leg/foot muscles are HYPERTONIC vs. HYPOTONIC in Pes Planus, and what happens during gait?",
+    a: "<ul><li><strong>Hypertonic / Shortened:</strong> Peroneals (longus, brevis, tertius), gastrocnemius, and soleus (restricting dorsiflexion).</li><li><strong>Hypotonic / Weak &amp; Lengthened:</strong> Tibialis posterior, tibialis anterior, FDL, FHL, and intrinsic foot muscles.</li><li><strong>Gait Findings:</strong> Early, excessive, or sustained pronation beyond initial 15–20% of stance, medial/inferior talar head bulge, unstable push-off, and wide full-contact footprint.</li></ul>"
+  },
+  {
+    id: "pp-3",
+    condition: "Pes Planus",
+    category: "Treatment Order & Homecare",
+    isOrtho: false,
+    q: "List the 5 treatment techniques in order for Pes Planus and the key intrinsic foot strengthening exercises.",
+    a: "<ol><li><strong>Diaphragmatic breathing</strong> (early in session to reduce SNS firing)</li><li><strong>Effleurage</strong></li><li><strong>Petrissage</strong> (posterior chain compensations)</li><li><strong>Muscle stripping</strong> (gastrocs, soleus, peroneals)</li><li><strong>Myofascial release &amp; targeted stretching/stimulation</strong></li></ol><p style='margin-top:8px;'><strong>Homecare &amp; Exercises:</strong> Avoid barefoot walking on hard surfaces; contrast baths; theraband inversion/dorsiflexion/plantarflexion; <strong>towel scrunches, marble/pebble toe gripping, and short foot exercises</strong>.</p>"
+  }
+];
+
+// ============================================================================
+// 3. STATE MANAGEMENT & SPACED REPETITION ENGINE (LOCALSTORAGE)
+// ============================================================================
+const STORAGE_KEY = "mtp101_anki_progress_v1";
+let progressMap = {};
+try {
+  progressMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+} catch (err) {
+  progressMap = {};
+}
+
+let state = {
+  view: "flashcards",
+  conditionFilter: "ALL",
+  orthoOnly: false,
+  dueOnly: false,
+  deckOrder: FLASHCARDS.map(c => c.id),
+  currentIndex: 0,
+  isFlipped: false,
+  activeSubpageId: CONDITIONS_DATA[0].id
+};
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressMap));
+  } catch (err) {}
+}
+
+function getCardProgress(cardId) {
+  return progressMap[cardId] || { status: "new", interval: 0, reps: 0, due: 0 };
+}
+
+function getFilteredCards() {
+  const now = Date.now();
+  const ordered = state.deckOrder
+    .map(id => FLASHCARDS.find(c => c.id === id))
+    .filter(Boolean);
+
+  return ordered.filter(card => {
+    if (state.conditionFilter !== "ALL" && card.condition !== state.conditionFilter) return false;
+    if (state.orthoOnly && !card.isOrtho) return false;
+    if (state.dueOnly) {
+      const p = getCardProgress(card.id);
+      if (p.status === "mastered" && p.due > now) return false;
+    }
+    return true;
+  });
+}
+
+function currentCard() {
+  const list = getFilteredCards();
+  if (list.length === 0) return null;
+  if (state.currentIndex >= list.length) state.currentIndex = 0;
+  return list[state.currentIndex];
+}
+
+// ============================================================================
+// 4. RENDERING: FLASHCARDS & STATS
+// ============================================================================
+function updateStats() {
+  let newCount = 0, learningCount = 0, masteredCount = 0;
+  FLASHCARDS.forEach(c => {
+    const p = getCardProgress(c.id);
+    if (p.status === "new") newCount++;
+    else if (p.status === "learning") learningCount++;
+    else if (p.status === "mastered") masteredCount++;
+  });
+
+  document.getElementById("statNew").textContent = newCount;
+  document.getElementById("statLearning").textContent = learningCount;
+  document.getElementById("statMastered").textContent = masteredCount;
+
+  const pct = Math.round(((masteredCount + learningCount * 0.4) / FLASHCARDS.length) * 100);
+  document.getElementById("masteryProgressFill").style.width = `${Math.min(100, pct)}%`;
+}
+
+function renderCard(animateDirection = null) {
+  updateStats();
+  const list = getFilteredCards();
+  const wrapper = document.getElementById("flashcardElement");
+
+  if (animateDirection) {
+    wrapper.classList.remove("slide-in-right");
+    void wrapper.offsetWidth;
+    wrapper.classList.add("slide-in-right");
+  }
+
+  state.isFlipped = false;
+  wrapper.classList.remove("is-flipped");
+  document.getElementById("showAnswerBtn").style.display = "inline-block";
+  document.getElementById("srsButtons").classList.remove("visible");
+
+  const frontPrepLink = document.getElementById("frontPrepSheetLink");
+  if (list.length === 0) {
+    document.getElementById("cardCounterText").textContent = "0 cards matching filter";
+    document.getElementById("cardIntervalText").textContent = "All caught up!";
+    document.getElementById("frontConditionTag").textContent = "Deck Complete";
+    document.getElementById("frontCategoryTag").textContent = "Filter Empty";
+    document.getElementById("frontOrthoBadge").style.display = "none";
+    document.getElementById("cardQuestionText").textContent = "No cards match your active filter. Try disabling 'Due Only' or switching conditions.";
+    if (frontPrepLink) frontPrepLink.style.visibility = "hidden";
+    return;
+  }
+  if (frontPrepLink) frontPrepLink.style.visibility = "visible";
+
+  const card = currentCard();
+  const prog = getCardProgress(card.id);
+
+  document.getElementById("cardCounterText").textContent = `Card ${state.currentIndex + 1} of ${list.length}`;
+  const statusLabel = prog.status === "new" ? "New Card" : prog.status === "learning" ? `Learning (${prog.reps} reps)` : `Mastered · Interval ${prog.interval}d`;
+  document.getElementById("cardIntervalText").textContent = statusLabel;
+
+  // Front
+  document.getElementById("frontConditionTag").textContent = card.condition;
+  document.getElementById("frontCategoryTag").textContent = card.category;
+  document.getElementById("cardQuestionText").textContent = card.q;
+
+  // Back
+  document.getElementById("backConditionTag").textContent = card.condition;
+  document.getElementById("backCategoryTag").textContent = card.category;
+  document.getElementById("cardAnswerText").innerHTML = card.a;
+
+  // Orthopedic Styling Highlight
+  const frontFace = document.getElementById("cardFrontFace");
+  const backFace = document.getElementById("cardBackFace");
+  const frontBadge = document.getElementById("frontOrthoBadge");
+  const backBadge = document.getElementById("backOrthoBadge");
+  const calloutBox = document.getElementById("cardOrthoCallout");
+
+  if (card.isOrtho) {
+    frontFace.classList.add("is-ortho-card");
+    backFace.classList.add("is-ortho-card");
+    frontBadge.style.display = "inline-flex";
+    backBadge.style.display = "inline-flex";
+    if (card.orthoCallout) {
+      calloutBox.style.display = "block";
+      calloutBox.innerHTML = `<strong>Clinical Exam Pearl:</strong> ${card.orthoCallout}`;
+    } else {
+      calloutBox.style.display = "none";
+    }
+  } else {
+    frontFace.classList.remove("is-ortho-card");
+    backFace.classList.remove("is-ortho-card");
+    frontBadge.style.display = "none";
+    backBadge.style.display = "none";
+    calloutBox.style.display = "none";
+  }
+}
+
+function handleCardClick(e) {
+  if (e.target.closest("button") || e.target.closest("a")) return;
+  if (!state.isFlipped) {
+    flipCard(true);
+  }
+}
+
+function flipCard(toBack) {
+  if (!currentCard()) return;
+  state.isFlipped = toBack;
+  const wrapper = document.getElementById("flashcardElement");
+  if (toBack) {
+    wrapper.classList.add("is-flipped");
+    document.getElementById("showAnswerBtn").style.display = "none";
+    document.getElementById("srsButtons").classList.add("visible");
+  } else {
+    wrapper.classList.remove("is-flipped");
+    document.getElementById("showAnswerBtn").style.display = "inline-block";
+    document.getElementById("srsButtons").classList.remove("visible");
+  }
+}
+
+function rateCard(quality) {
+  const card = currentCard();
+  if (!card) return;
+  const prev = getCardProgress(card.id);
+  const now = Date.now();
+  let next = { ...prev, reps: prev.reps + 1 };
+
+  if (quality === 1) {
+    next.status = "learning";
+    next.interval = 0;
+    next.due = now + 60 * 1000;
+  } else if (quality === 2) {
+    next.status = "learning";
+    next.interval = 0.5;
+    next.due = now + 12 * 3600 * 1000;
+  } else if (quality === 3) {
+    next.status = prev.reps >= 1 ? "mastered" : "learning";
+    next.interval = prev.interval ? Math.ceil(prev.interval * 2.2) : 1;
+    next.due = now + next.interval * 86400 * 1000;
+  } else if (quality === 4) {
+    next.status = "mastered";
+    next.interval = prev.interval ? Math.ceil(prev.interval * 3) : 4;
+    next.due = now + next.interval * 86400 * 1000;
+  }
+
+  progressMap[card.id] = next;
+  saveProgress();
+  navigateCard(1);
+}
+
+function navigateCard(delta) {
+  const list = getFilteredCards();
+  if (list.length === 0) return;
+  state.currentIndex = (state.currentIndex + delta + list.length) % list.length;
+  renderCard("next");
+}
+
+function setConditionFilter(cond) {
+  state.conditionFilter = cond;
+  state.currentIndex = 0;
+  document.querySelectorAll("#conditionFilterGroup .filter-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cond === cond);
+  });
+  renderCard("next");
+}
+
+function toggleOrthoOnly() {
+  state.orthoOnly = !state.orthoOnly;
+  state.currentIndex = 0;
+  document.getElementById("orthoOnlyBtn").classList.toggle("active", state.orthoOnly);
+  renderCard("next");
+}
+
+function toggleDueOnly() {
+  state.dueOnly = !state.dueOnly;
+  state.currentIndex = 0;
+  document.getElementById("dueOnlyBtn").classList.toggle("active", state.dueOnly);
+  renderCard("next");
+}
+
+function shuffleDeck() {
+  for (let i = state.deckOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.deckOrder[i], state.deckOrder[j]] = [state.deckOrder[j], state.deckOrder[i]];
+  }
+  state.currentIndex = 0;
+  renderCard("next");
+}
+
+function resetProgress() {
+  if (!confirm("Reset all Anki spaced-repetition progress back to New?")) return;
+  progressMap = {};
+  saveProgress();
+  state.currentIndex = 0;
+  renderCard("next");
+}
+
+function launchOrthoDeck() {
+  state.conditionFilter = "ALL";
+  state.orthoOnly = true;
+  state.dueOnly = false;
+  state.currentIndex = 0;
+  document.querySelectorAll("#conditionFilterGroup .filter-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cond === "ALL");
+  });
+  document.getElementById("orthoOnlyBtn").classList.add("active");
+  document.getElementById("dueOnlyBtn").classList.remove("active");
+  switchView("flashcards");
+  renderCard("next");
+}
+
+// ============================================================================
+// 5. RENDERING: ORTHOPEDIC COMMAND MATRIX
+// ============================================================================
+function renderOrthoMatrix() {
+  const grid = document.getElementById("orthoMatrixGrid");
+  grid.innerHTML = CONDITIONS_DATA.map(c => `
+    <div class="ortho-matrix-card">
+      <div class="ortho-matrix-header">
+        <h3>${c.title}</h3>
+        <button type="button" class="link-action" onclick="openConditionSubpage('${c.id}')">Full Sheet →</button>
+      </div>
+      <div class="ortho-block">
+        <span class="ortho-block-label">★ Special (Orthopedic) Tests</span>
+        <div>${c.orthoHighlight.specialTests}</div>
+      </div>
+      <div class="ortho-block">
+        <span class="ortho-block-label">DDX Rule-Out Screens</span>
+        <div>${c.orthoHighlight.ruleOutDDX}</div>
+      </div>
+      <div class="ortho-block">
+        <span class="ortho-block-label">Testing Modifications &amp; Safety</span>
+        <div>${c.orthoHighlight.modifications}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ============================================================================
+// 6. RENDERING: PREP SHEETS SUBPAGES
+// ============================================================================
+function renderSubpageSidebar() {
+  const listEl = document.getElementById("subpageSidebarList");
+  listEl.innerHTML = CONDITIONS_DATA.map(c => `
+    <button type="button" class="sheet-tab-btn ${c.id === state.activeSubpageId ? 'active' : ''}" onclick="selectSubpage('${c.id}')">
+      <span>${c.title}</span>
+      <span style="font-size:11px; opacity:0.8;">→</span>
+    </button>
+  `).join("");
+}
+
+function selectSubpage(conditionId) {
+  state.activeSubpageId = conditionId;
+  renderSubpageSidebar();
+  const c = CONDITIONS_DATA.find(item => item.id === conditionId) || CONDITIONS_DATA[0];
+  const container = document.getElementById("sheetDocumentContainer");
+
+  // Re-trigger smooth CSS entrance animation
+  container.style.animation = "none";
+  void container.offsetWidth;
+  container.style.animation = "viewFadeSlide 0.38s var(--spring) forwards";
+
+  const techRows = c.treatment.techniques.map(([tech, goal]) => `
+    <tr>
+      <td><strong>${tech}</strong></td>
+      <td>${goal}</td>
+    </tr>
+  `).join("");
+
+  container.innerHTML = `
+    <div class="sheet-doc-header">
+      <div>
+        <h2>${c.title}</h2>
+        <div class="sheet-doc-sub">${c.subtitle}</div>
+      </div>
+      <button type="button" class="primary-flip-btn" style="padding:10px 20px; font-size:13.5px;" onclick="practiceConditionDeck('${c.id}')">
+        🗂️ Study ${c.title} Flashcards
+      </button>
+    </div>
+
+    <!-- PROMINENT ORTHOPEDIC & SPECIAL TESTS HIGHLIGHT -->
+    <div class="subpage-ortho-spotlight">
+      <h3>🩺 Special &amp; Orthopedic Tests Spotlight · ${c.title}</h3>
+      <div class="ortho-columns">
+        <div class="ortho-col-item">
+          <strong>Special (Orthopedic) Tests</strong>
+          <div>${c.orthoHighlight.specialTests}</div>
+        </div>
+        <div class="ortho-col-item">
+          <strong>Rule-Out Tests Matched with DDX</strong>
+          <div>${c.orthoHighlight.ruleOutDDX}</div>
+        </div>
+        <div class="ortho-col-item">
+          <strong>Modifications for Testing</strong>
+          <div>${c.orthoHighlight.modifications}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prep-section-grid">
+      <!-- Overview -->
+      <div class="prep-card">
+        <h4>📋 Condition Overview &amp; Clinical Presentation</h4>
+        <div class="kv-list">
+          ${c.overview.map(item => `
+            <div class="kv-item"><strong>${item.label}:</strong> <span>${item.value}</span></div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- Subjective + Objective -->
+      <div class="prep-card">
+        <h4>🔍 Subjective History &amp; Objective Assessment</h4>
+        <div class="kv-list">
+          ${c.assessment.map(item => `
+            <div class="kv-item"><strong>${item.label}:</strong> <span>${item.value}</span></div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- Treatment -->
+      <div class="prep-card">
+        <h4>👐 Massage Therapy Treatment &amp; Technique Goals</h4>
+        <div class="kv-list" style="margin-bottom:14px;">
+          <div class="kv-item"><strong>Area of Focus &amp; Compensations:</strong> <span>${c.treatment.focus}</span></div>
+          <div class="kv-item"><strong>Clinical Goals:</strong> <span>${c.treatment.goals}</span></div>
+          <div class="kv-item"><strong>Positioning:</strong> <span>${c.treatment.positions}</span></div>
+        </div>
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Technique (In Order)</th>
+              <th>Achieves This Clinical Goal</th>
+            </tr>
+          </thead>
+          <tbody>${techRows}</tbody>
+        </table>
+      </div>
+
+      <!-- Contraindications & Red Flags -->
+      <div class="prep-card red-flag-card">
+        <h4>⚠️ Contraindications, Modifications &amp; Red Flags</h4>
+        <div class="kv-list">
+          <div class="kv-item"><strong>Contraindications &amp; Modifications:</strong> <span>${c.precautions.contraindications}</span></div>
+        </div>
+      </div>
+
+      <!-- Hydrotherapy, Homecare & Referrals -->
+      <div class="prep-card">
+        <h4>🏠 Hydrotherapy, Homecare &amp; Referral Plan</h4>
+        <div class="kv-list">
+          <div class="kv-item"><strong>Hydrotherapy &amp; Self-Care / Exercises:</strong> <span>${c.precautions.hydroHomecare}</span></div>
+          <div class="kv-item"><strong>Treatment Plan &amp; Referrals:</strong> <span>${c.precautions.planReferral}</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openConditionSubpage(conditionId) {
+  const targetId = conditionId || (CONDITIONS_DATA[0] && CONDITIONS_DATA[0].id);
+  switchView("prepsheets");
+  selectSubpage(targetId);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function practiceConditionDeck(conditionId) {
+  state.orthoOnly = false;
+  document.getElementById("orthoOnlyBtn").classList.remove("active");
+  setConditionFilter(conditionId);
+  switchView("flashcards");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 7. VIEW ROUTER, THEME & KEYBOARD SHORTCUTS
+// ============================================================================
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewName);
+  });
+  document.querySelectorAll(".view-section").forEach(sec => {
+    sec.classList.toggle("active", sec.id === `view-${viewName}`);
+  });
+}
+
+function toggleTheme() {
+  const isDark = document.body.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.body.removeAttribute("data-theme");
+    document.getElementById("themeToggle").textContent = "🌙 Dark";
+  } else {
+    document.body.setAttribute("data-theme", "dark");
+    document.getElementById("themeToggle").textContent = "☀️ Light";
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (state.view !== "flashcards") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+  if (e.code === "Space" || e.key === " ") {
+    e.preventDefault();
+    if (e.repeat) return;
+    // Blur any focused button so Spacebar never re-triggers a previously clicked control
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    flipCard(!state.isFlipped);
+  } else if (e.code === "ArrowRight") {
+    navigateCard(1);
+  } else if (e.code === "ArrowLeft") {
+    navigateCard(-1);
+  } else if (state.isFlipped && ["Digit1", "Digit2", "Digit3", "Digit4"].includes(e.code)) {
+    const rating = parseInt(e.code.replace("Digit", ""), 10);
+    rateCard(rating);
+  }
+});
+
+// Initialize App
+renderCard();
+renderOrthoMatrix();
+renderSubpageSidebar();
+selectSubpage(CONDITIONS_DATA[0].id);
+</script>
+</body>
+</html>

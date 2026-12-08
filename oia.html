@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musculoskeletal OIA · Anki &amp; Gray's 1918 Plate Studio</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --bg-elevated: rgba(255, 255, 255, 0.84);
+    --card-bg: #ffffff;
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #86868b;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-soft: rgba(0, 113, 227, 0.1);
+    --plate-bg: #fbf8f1;
+    --plate-border: #d4b982;
+    --plate-text: #6e4e18;
+    --plate-badge: #b6842c;
+    --success: #34c759;
+    --warning: #ff9f0a;
+    --danger: #ff3b30;
+    --border: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-theme="dark"] {
+    --bg: #000000;
+    --bg-elevated: rgba(28, 28, 30, 0.82);
+    --card-bg: #1c1c1e;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #6e6e73;
+    --accent: #2997ff;
+    --accent-hover: #40a9ff;
+    --accent-soft: rgba(41, 151, 255, 0.16);
+    --plate-bg: rgba(182, 132, 44, 0.14);
+    --plate-border: #b6842c;
+    --plate-text: #f3cf8a;
+    --plate-badge: #d49b38;
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background-color 0.45s var(--spring), color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  .ambient-glow {
+    position: fixed;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 980px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.11) 0%, rgba(182, 132, 44, 0.08) 48%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(42px);
+  }
+
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s ease;
+  }
+
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0071e3, #34aadc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .segmented-nav {
+    display: inline-flex;
+    background: rgba(118, 118, 128, 0.12);
+    padding: 3px;
+    border-radius: 12px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.28s var(--spring);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seg-btn.active {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .seg-btn:hover:not(.active) {
+    color: var(--text-primary);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s var(--bounce), background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .icon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  main.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 24px 84px;
+  }
+
+  .view-section {
+    display: none;
+    animation: viewFadeSlide 0.48s var(--spring) forwards;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes viewFadeSlide {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hero-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 4px auto 26px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero-header h2 {
+    font-size: clamp(25px, 3.8vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    margin-bottom: 8px;
+  }
+
+  .hero-header p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Controls & Filters */
+  .deck-controls {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .filter-chip:hover {
+    color: var(--text-primary);
+    border-color: rgba(0, 113, 227, 0.4);
+  }
+
+  .filter-chip.active {
+    background: var(--text-primary);
+    color: var(--card-bg);
+    border-color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .filter-chip.plate-toggle {
+    border-color: var(--plate-border);
+    color: var(--plate-text);
+    background: var(--plate-bg);
+  }
+
+  .filter-chip.plate-toggle.active {
+    background: var(--plate-badge);
+    color: #fff;
+    border-color: var(--plate-badge);
+    box-shadow: 0 4px 12px rgba(182, 132, 44, 0.35);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(118, 118, 128, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0071e3, #34c759);
+    border-radius: 999px;
+    transition: width 0.55s var(--spring);
+  }
+
+  /* Flashcard Stage */
+  .flashcard-stage {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .card-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .card-3d-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 430px;
+    transition: transform 0.35s var(--spring), opacity 0.25s ease;
+    cursor: pointer;
+  }
+
+  .card-3d-wrapper.slide-in-right {
+    animation: cardSlideInRight 0.36s var(--spring) forwards;
+  }
+
+  @keyframes cardSlideInRight {
+    from { opacity: 0; transform: translateX(28px) scale(0.985); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  @keyframes faceReveal {
+    from { opacity: 0; transform: translateY(8px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card-face {
+    position: relative;
+    width: 100%;
+    min-height: 430px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: 30px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-face-front {
+    display: flex;
+    animation: faceReveal 0.32s var(--spring) forwards;
+  }
+
+  .card-face-back {
+    display: none;
+    cursor: default;
+  }
+
+  .card-3d-wrapper.is-flipped .card-face-front {
+    display: none;
+  }
+
+  .card-3d-wrapper.is-flipped .card-face-back {
+    display: flex;
+    animation: faceReveal 0.34s var(--spring) forwards;
+  }
+
+  .card-top-tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .group-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .type-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(118, 118, 128, 0.12);
+    color: var(--text-secondary);
+  }
+
+  .plate-pill-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--plate-bg);
+    color: var(--plate-text);
+    border: 1px solid var(--plate-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-question-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  .card-question-body h3 {
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.28;
+    color: var(--text-primary);
+  }
+
+  .card-subprompt {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .card-hint {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+  }
+
+  /* Back Layout with Gray's 1918 Plate Split */
+  .back-split-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+    flex: 1;
+    padding: 4px 0 16px;
+  }
+
+  .back-split-grid.no-plate {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 760px) {
+    .back-split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .oia-box-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .oia-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+  }
+
+  .oia-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+
+  .oia-o { background: rgba(0, 113, 227, 0.12); color: var(--accent); }
+  .oia-i { background: rgba(52, 199, 89, 0.14); color: #248a3d; }
+  [data-theme="dark"] .oia-i { color: #32d74b; }
+  .oia-a { background: rgba(255, 159, 10, 0.15); color: #b26a00; }
+  [data-theme="dark"] .oia-a { color: #ffd60a; }
+
+  .oia-val {
+    font-size: 14.5px;
+    line-height: 1.52;
+    color: var(--text-primary);
+  }
+
+  .oia-val ul {
+    padding-left: 18px;
+    margin-top: 3px;
+  }
+
+  /* Gray's 1918 Plate Card Frame */
+  .grays-plate-frame {
+    background: #f6efe0;
+    border: 1.5px solid var(--plate-border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    cursor: zoom-in;
+    transition: transform 0.25s var(--spring);
+  }
+
+  [data-theme="dark"] .grays-plate-frame {
+    background: #2b261d;
+  }
+
+  .grays-plate-frame:hover {
+    transform: translateY(-2px);
+  }
+
+  .grays-plate-img-wrap {
+    width: 100%;
+    max-height: 255px;
+    background: #fcf8ef;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .grays-plate-img-wrap img {
+    max-width: 100%;
+    max-height: 242px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: contrast(1.04) sepia(0.08);
+  }
+
+  .grays-plate-caption {
+    margin-top: 9px;
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--plate-text);
+    font-weight: 600;
+  }
+
+  .grays-plate-sub {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .card-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .link-action {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .link-action:hover {
+    text-decoration: underline;
+  }
+
+  /* Anki Dock */
+  .anki-dock {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .primary-flip-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 113, 227, 0.3);
+    transition: transform 0.22s var(--bounce), background 0.2s ease;
+  }
+
+  .primary-flip-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .primary-flip-btn:active {
+    transform: scale(0.97);
+  }
+
+  .srs-buttons {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 620px;
+    animation: viewFadeSlide 0.3s var(--spring) forwards;
+  }
+
+  .srs-buttons.visible {
+    display: grid;
+  }
+
+  .srs-btn {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s var(--bounce), box-shadow 0.2s ease;
+  }
+
+  .srs-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .srs-btn strong { font-size: 14px; }
+  .srs-btn span { font-size: 11.5px; color: var(--text-secondary); }
+  .srs-again strong { color: var(--danger); }
+  .srs-hard strong { color: var(--warning); }
+  .srs-good strong { color: var(--success); }
+  .srs-easy strong { color: var(--accent); }
+
+  .nav-arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  /* VIEW 2: GRAY'S ANATOMY 1918 PLATES GALLERY */
+  .plates-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 22px;
+  }
+
+  .plate-gallery-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--plate-badge);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s var(--spring), box-shadow 0.3s ease;
+  }
+
+  .plate-gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .plate-gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .plate-gallery-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .plate-num-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--plate-bg);
+    color: var(--plate-text);
+    border: 1px solid var(--plate-border);
+    white-space: nowrap;
+  }
+
+  .plate-gallery-img-box {
+    background: #fcf8ef;
+    border: 1px solid var(--plate-border);
+    border-radius: 12px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .plate-gallery-img-box img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .plate-gallery-img-box:hover img {
+    transform: scale(1.04);
+  }
+
+  .plate-muscles-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mini-muscle-tag {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  /* VIEW 3: REGIONAL OIA ATLAS & SPINAL LEVEL TABLES */
+  .subpage-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .subpage-layout { grid-template-columns: 1fr; }
+  }
+
+  .sidebar-nav {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 82px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    padding: 6px 12px 10px;
+  }
+
+  .sheet-tab-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+    transition: all 0.22s var(--spring);
+  }
+
+  .sheet-tab-btn:hover { background: rgba(118, 118, 128, 0.1); }
+  .sheet-tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
+  }
+
+  .sheet-document {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 30px 34px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .sheet-doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sheet-doc-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .region-plate-banner {
+    background: var(--plate-bg);
+    border: 1.5px solid var(--plate-border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .region-plate-banner { grid-template-columns: 1fr; }
+  }
+
+  .region-plate-thumb {
+    background: #fcf8ef;
+    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid var(--plate-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    height: 170px;
+  }
+
+  .region-plate-thumb img {
+    max-width: 100%;
+    max-height: 154px;
+    object-fit: contain;
+  }
+
+  .muscle-detail-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .muscle-detail-card h4 {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .tech-table th, .tech-table td {
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tech-table th:first-child, .tech-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .tech-table th {
+    background: rgba(118, 118, 128, 0.08);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+
+  /* Lightbox Modal for Gray's 1918 Plates */
+  .lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: viewFadeSlide 0.25s var(--spring) forwards;
+  }
+
+  .lightbox-backdrop.open {
+    display: flex;
+  }
+
+  .lightbox-modal {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    max-width: 820px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    position: relative;
+  }
+
+  .lightbox-img-container {
+    background: #fcf8ef;
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid var(--plate-border);
+    max-height: 70vh;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox-img-container img {
+    max-width: 100%;
+    max-height: 66vh;
+    object-fit: contain;
+  }
+
+  .kbd-hint {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(118, 118, 128, 0.14);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .card-face { padding: 22px 18px; }
+    .srs-buttons { grid-template-columns: repeat(2, 1fr); }
+    .sheet-document { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient-glow"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="switchView('flashcards')">
+      <div class="brand-icon">OIA</div>
+      <div class="brand-text">
+        <h1>Musculoskeletal OIA · Study Studio</h1>
+        <span>Clayton Robertson · Head, Neck, Facial, Spinal &amp; Trunk Muscles</span>
+      </div>
+    </div>
+
+    <nav class="segmented-nav" role="tablist" aria-label="Primary Views">
+      <button type="button" class="seg-btn active" data-view="flashcards" onclick="switchView('flashcards')">
+        <span>🗂️ Anki OIA Deck</span>
+      </button>
+      <button type="button" class="seg-btn" data-view="plates" onclick="switchView('plates')">
+        <span>🏛️ Gray's 1918 Plates</span>
+      </button>
+      <button type="button" class="seg-btn" data-view="atlas" onclick="switchView('atlas')">
+        <span>📖 Regional OIA Atlas</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" onclick="resetProgress()" title="Reset Spaced Repetition Progress">
+        ↺ Reset Deck
+      </button>
+      <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Appearance">
+        🌙 Dark
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- VIEW 1: ANKI OIA FLASHCARDS -->
+  <section id="view-flashcards" class="view-section active">
+    <div class="hero-header">
+      <div class="hero-eyebrow">Active Recall · Gray's Anatomy 1918 Illustrated</div>
+      <h2>Master Every Origin, Insertion &amp; Action</h2>
+      <p>Every muscle from your OIA notes paired with original 1918 Henry Vandyke Carter anatomical engravings. Press <span class="kbd-hint">Space</span> to flip and <span class="kbd-hint">1–4</span> to rate recall.</p>
+    </div>
+
+    <div class="deck-controls">
+      <div class="filter-row">
+        <div class="chip-group" id="groupFilterBar">
+          <button type="button" class="filter-chip active" data-group="ALL" onclick="setGroupFilter('ALL')">All Groups (46)</button>
+          <button type="button" class="filter-chip" data-group="Anterior & Lateral Neck" onclick="setGroupFilter('Anterior & Lateral Neck')">Neck &amp; Scalenes</button>
+          <button type="button" class="filter-chip" data-group="Mastication" onclick="setGroupFilter('Mastication')">Mastication</button>
+          <button type="button" class="filter-chip" data-group="Suprahyoids & Infrahyoids" onclick="setGroupFilter('Suprahyoids & Infrahyoids')">Hyoids</button>
+          <button type="button" class="filter-chip" data-group="Prevertebral" onclick="setGroupFilter('Prevertebral')">Prevertebral</button>
+          <button type="button" class="filter-chip" data-group="Facial Expression" onclick="setGroupFilter('Facial Expression')">Facial MM</button>
+          <button type="button" class="filter-chip" data-group="Suboccipitals" onclick="setGroupFilter('Suboccipitals')">Suboccipitals</button>
+          <button type="button" class="filter-chip" data-group="Erector Spinae & Transversospinalis" onclick="setGroupFilter('Erector Spinae & Transversospinalis')">Erector &amp; Transverso</button>
+          <button type="button" class="filter-chip" data-group="Splenii & Serratus Posterior" onclick="setGroupFilter('Splenii & Serratus Posterior')">Splenii &amp; Serratus</button>
+          <button type="button" class="filter-chip" data-group="Diaphragm, Abdominals & QL" onclick="setGroupFilter('Diaphragm, Abdominals & QL')">Core &amp; Diaphragm</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group">
+          <button type="button" class="filter-chip" id="dueOnlyBtn" onclick="toggleDueOnly()">
+            ⏱ Due for Review Only
+          </button>
+          <button type="button" class="filter-chip" onclick="shuffleDeck()">
+            🔀 Shuffle Deck
+          </button>
+        </div>
+
+        <div class="stats-pill-row">
+          <span class="stat-badge"><span class="dot" style="background:var(--accent)"></span> New: <b id="statNew">0</b></span>
+          <span class="stat-badge"><span class="dot" style="background:var(--warning)"></span> Learning: <b id="statLearning">0</b></span>
+          <span class="stat-badge"><span class="dot" style="background:var(--success)"></span> Mastered: <b id="statMastered">0</b></span>
+        </div>
+      </div>
+
+      <div class="progress-track" title="Deck Mastery Progress">
+        <div class="progress-fill" id="masteryProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Flashcard Stage -->
+    <div class="flashcard-stage">
+      <div class="card-meta-bar">
+        <span id="cardCounterText">Card 1 of 46</span>
+        <span id="cardIntervalText">New Card</span>
+      </div>
+
+      <div class="card-3d-wrapper" id="flashcardElement" onclick="handleCardClick(event)">
+        <!-- Front -->
+        <div class="card-face card-face-front">
+          <div class="card-top-tags">
+            <div>
+              <span class="group-pill" id="frontGroupTag">Anterior &amp; Lateral Neck</span>
+              <span class="type-pill" id="frontPromptType">O · I · A</span>
+            </div>
+            <span class="plate-pill-badge" id="frontPlateTag">🏛️ Gray's 1918 · Plate 385</span>
+          </div>
+
+          <div class="card-question-body">
+            <h3 id="cardMuscleTitle">Sternocleidomastoid</h3>
+            <p class="card-subprompt" id="cardPromptHint">Recall the Origin, Insertion, and Actions</p>
+            <p class="card-hint">Click card or press Spacebar to reveal OIA &amp; 1918 Gray's Anatomy Plate</p>
+          </div>
+
+          <div class="card-footer-bar">
+            <span>MTP / Anatomy · OIA Deck</span>
+            <button type="button" id="frontAtlasLink" class="link-action" onclick="event.stopPropagation(); openRegionInAtlas(currentCard()?.group)">
+              Open Regional Sheet →
+            </button>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="card-face card-face-back">
+          <div class="card-top-tags">
+            <div>
+              <span class="group-pill" id="backGroupTag">Anterior &amp; Lateral Neck</span>
+              <span class="type-pill" id="backMuscleNameTag">Sternocleidomastoid</span>
+            </div>
+            <span class="plate-pill-badge" id="backPlateTag">🏛️ Gray's 1918 · Plate 385</span>
+          </div>
+
+          <div class="back-split-grid" id="backSplitGrid">
+            <div class="oia-box-stack" id="cardOiaStack">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="grays-plate-frame" id="cardPlateFrame" onclick="event.stopPropagation(); openCurrentPlateLightbox()">
+              <div class="grays-plate-img-wrap">
+                <img id="cardPlateImg" src="" alt="Gray's Anatomy 1918 Plate" loading="lazy" onerror="handleImgError(this)">
+              </div>
+              <div class="grays-plate-caption" id="cardPlateTitle">Gray's Anatomy (1918) · Plate 385</div>
+              <div class="grays-plate-sub" id="cardPlateSub">Click engraving to zoom full-screen</div>
+            </div>
+          </div>
+
+          <div class="card-footer-bar">
+            <button type="button" class="link-action" onclick="event.stopPropagation(); flipCard(false)">↺ Show Front</button>
+            <button type="button" class="link-action" onclick="event.stopPropagation(); openRegionInAtlas(currentCard()?.group)">
+              View Group in Regional Atlas →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anki Rating Controls -->
+      <div class="anki-dock">
+        <button type="button" class="primary-flip-btn" id="showAnswerBtn" onclick="flipCard(true)">Show OIA &amp; Gray's Plate</button>
+
+        <div class="srs-buttons" id="srsButtons">
+          <button type="button" class="srs-btn srs-again" onclick="rateCard(1)">
+            <strong>Again</strong>
+            <span>&lt; 1 min (1)</span>
+          </button>
+          <button type="button" class="srs-btn srs-hard" onclick="rateCard(2)">
+            <strong>Hard</strong>
+            <span>12 hrs (2)</span>
+          </button>
+          <button type="button" class="srs-btn srs-good" onclick="rateCard(3)">
+            <strong>Good</strong>
+            <span>1 day (3)</span>
+          </button>
+          <button type="button" class="srs-btn srs-easy" onclick="rateCard(4)">
+            <strong>Easy</strong>
+            <span>4 days (4)</span>
+          </button>
+        </div>
+
+        <div class="nav-arrows">
+          <button type="button" class="icon-btn" onclick="navigateCard(-1)">← Previous</button>
+          <button type="button" class="icon-btn" onclick="navigateCard(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: GRAY'S ANATOMY 1918 PLATES GALLERY -->
+  <section id="view-plates" class="view-section">
+    <div class="hero-header">
+      <div class="hero-eyebrow" style="background:var(--plate-bg); color:var(--plate-text);">20th U.S. Edition (1918) · Henry Vandyke Carter Engravings</div>
+      <h2>Gray's Anatomy 1918 Plate Reference</h2>
+      <p>Complete public-domain 1918 anatomical plates mapped directly to every muscle group in your PDF. Click any plate to inspect full resolution.</p>
+    </div>
+
+    <div class="plates-gallery-grid" id="platesGalleryGrid"></div>
+  </section>
+
+  <!-- VIEW 3: REGIONAL OIA ATLAS & SPINAL LEVEL TABLES -->
+  <section id="view-atlas" class="view-section">
+    <div class="subpage-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-title">Anatomical Muscle Groups (9)</div>
+        <div id="atlasSidebarList"></div>
+      </aside>
+
+      <article class="sheet-document" id="atlasDocumentContainer">
+        <!-- Populated dynamically -->
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-backdrop" id="plateLightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-modal" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px;">
+      <div style="text-align:left;">
+        <h3 id="lightboxTitle" style="font-size:18px; font-weight:700;">Gray's Anatomy (1918)</h3>
+        <div id="lightboxCaption" style="font-size:13px; color:var(--text-secondary);">Henry Vandyke Carter</div>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeLightbox()">✕ Close</button>
+    </div>
+    <div class="lightbox-img-container">
+      <img id="lightboxImg" src="" alt="Full Resolution Gray's Plate" onerror="handleImgError(this)">
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. VERIFIED GRAY'S ANATOMY 1918 PLATES (WIKIMEDIA COMMONS DIRECT PNGs + FALLBACK)
+// ============================================================================
+const GRAYS_PLATES = {
+  plate378: {
+    id: "plate378",
+    number: "Plate 378",
+    title: "Muscles of the Head, Face, and Neck (Superficial)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gray378.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray378.png",
+    description: "Superficial lateral dissection showing Platysma, Sternocleidomastoid, Masseter, Temporalis, Orbicularis oculi, Zygomaticus major/minor, and Occipitofrontalis.",
+    musclesCovered: ["Platysma", "Sternocleidomastoid", "Masseter", "Temporalis", "Facial Muscles"]
+  },
+  plate381: {
+    id: "plate381",
+    number: "Plate 381",
+    title: "Muscles of the Mouth & Lower Face (Buccinator & Orbicularis Oris)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gray381.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray381.png",
+    description: "Anterior-oblique dissection demonstrating Orbicularis oris, Buccinator, Levator anguli oris, Depressor anguli oris, and Mentalis.",
+    musclesCovered: ["Orbicularis Oris", "Buccinator", "Levator Anguli Oris", "Depressor Anguli Oris", "Mentalis", "Risorius"]
+  },
+  plate382: {
+    id: "plate382",
+    number: "Plate 382",
+    title: "Temporalis Muscle (Zygomatic Arch & Masseter Removed)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/5/53/Gray382.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray382.png",
+    description: "Lateral view of the Temporal Fossa displaying the fan-shaped Temporalis converging onto the coronoid process and anterior ramus of the mandible.",
+    musclesCovered: ["Temporalis"]
+  },
+  plate383: {
+    id: "plate383",
+    number: "Plate 383",
+    title: "Lateral & Medial Pterygoid Muscles (Infratemporal Fossa)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/8/87/Gray383.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray383.png",
+    description: "Deep lateral view with zygomatic arch and coronoid process resected to expose the two heads of Lateral Pterygoid and the Medial Pterygoid.",
+    musclesCovered: ["Lateral Pterygoids", "Medial Pterygoid"]
+  },
+  plate385: {
+    id: "plate385",
+    number: "Plate 385",
+    title: "Muscles of the Neck — Lateral View (Scalenes & Splenii)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/26/Gray385.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray385.png",
+    description: "Lateral cervical dissection illustrating Anterior, Middle, and Posterior Scalenes inserting on Ribs 1 & 2, alongside Splenius capitis and Levator scapulae.",
+    musclesCovered: ["Anterior Scalene", "Middle Scalene", "Posterior Scalenes", "Splenius Capitis"]
+  },
+  plate386: {
+    id: "plate386",
+    number: "Plate 386",
+    title: "Suprahyoid & Infrahyoid Muscles — Anterior View",
+    url: "https://upload.wikimedia.org/wikipedia/commons/9/96/Gray386.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray386.png",
+    description: "Anterior cervical view showing Digastric (anterior & posterior bellies), Stylohyoid, Mylohyoid, Sternohyoid, Sternothyroid, Thyrohyoid, and Omohyoid.",
+    musclesCovered: ["Digastric", "Stylohyoid", "Geniohyoid", "Mylohyoid", "Sternohyoid", "Sternothyroid", "Thyrohyoid", "Omohyoid"]
+  },
+  plate387: {
+    id: "plate387",
+    number: "Plate 387",
+    title: "Prevertebral Muscles (Longus Colli, Longus Capitis & Rectus Capitis)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/20/Gray387.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray387.png",
+    description: "Deep anterior cervical spine dissection depicting Longus capitis, Longus cervicis (colli), Rectus capitis anterior, and Rectus capitis lateralis.",
+    musclesCovered: ["Rectus Capitis Anterior", "Rectus Capitis Lateralis", "Longus Capitis", "Longus Cervicis (Colli)"]
+  },
+  plate389: {
+    id: "plate389",
+    number: "Plate 389",
+    title: "Deep Muscles of the Back — Erector Spinae, Transversospinalis & Suboccipitals",
+    url: "https://upload.wikimedia.org/wikipedia/commons/7/75/Gray389.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray389.png",
+    description: "Posterior deep axial dissection displaying Iliocostalis, Longissimus, Spinalis, Semispinalis, Multifidus, Rotatores, and the Suboccipital triangle.",
+    musclesCovered: ["Suboccipitals", "Erector Spinae Group", "Transversospinalis Group", "Splenius Cervicis", "Serratus Posterior Superior & Inferior"]
+  },
+  plate391: {
+    id: "plate391",
+    number: "Plate 391",
+    title: "The Diaphragm (Inferior Surface) & Quadratus Lumborum",
+    url: "https://upload.wikimedia.org/wikipedia/commons/8/87/Gray391.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray391.png",
+    description: "Inferior abdominal view showing Sternal, Costal, and Vertebral (crura & arcuate ligaments) origins of the Diaphragm converging on the Central Tendon, plus Quadratus Lumborum.",
+    musclesCovered: ["Diaphragm", "Quadratus Lumborum"]
+  },
+  plate392: {
+    id: "plate392",
+    number: "Plate 392",
+    title: "External Oblique & Anterior Abdominal Wall",
+    url: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Grays_Anatomy_image392.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Grays_Anatomy_image392.png",
+    description: "Anterolateral trunk dissection showing External Oblique fibers running inferomedially into the inguinal ligament, pubic crest, and rectus sheath.",
+    musclesCovered: ["External Oblique"]
+  },
+  plate395: {
+    id: "plate395",
+    number: "Plate 395",
+    title: "Internal Oblique Muscle",
+    url: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Gray395.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray395.png",
+    description: "Deep anterolateral abdominal wall dissection illustrating Internal Oblique ascending from the iliac crest, inguinal ligament, and thoracolumbar fascia to Ribs 10–12 and rectus sheath.",
+    musclesCovered: ["Internal Oblique"]
+  },
+  plate396: {
+    id: "plate396",
+    number: "Plate 396",
+    title: "Transversus Abdominis & Rectus Sheath",
+    url: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gray396.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray396.png",
+    description: "Deepest abdominal layer demonstrating horizontal fibers of Transversus Abdominis inserting into the midline abdominal aponeurosis (rectus sheath).",
+    musclesCovered: ["Transverse Abdominis"]
+  },
+  plate397: {
+    id: "plate397",
+    number: "Plate 397",
+    title: "Rectus Abdominis (Anterior Rectus Sheath Removed)",
+    url: "https://upload.wikimedia.org/wikipedia/commons/3/34/Gray397.png",
+    fallbackUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray397.png",
+    description: "Anterior view of Rectus Abdominis extending from the pubic crest & symphysis to costal cartilages 5–7 and the xiphoid process.",
+    musclesCovered: ["Rectus Abdominis"]
+  }
+};
+
+// ============================================================================
+// 2. COMPLETE OIA MUSCLE DATASET (100% FIDELITY TO USER'S OIA.PDF)
+// ============================================================================
+const MUSCLE_GROUPS = [
+  {
+    id: "Anterior & Lateral Neck",
+    title: "Anterior & Lateral Neck (Platysma, SCM & Scalenes)",
+    plateId: "plate385",
+    secondaryPlateId: "plate378",
+    muscles: [
+      {
+        name: "Platysma",
+        plateId: "plate378",
+        o: "Subcutaneous fascia",
+        i: "Mandible & subcutaneous fascia of lower face",
+        a: "Tenses skin over lower neck ('neck skirt'); assists in depressing mandible and lower lip"
+      },
+      {
+        name: "Sternocleidomastoid (SCM)",
+        plateId: "plate378",
+        o: "Sternal head: Manubrium of sternum • Clavicular head: Medial 1/3 of clavicle",
+        i: "Mastoid process of temporal bone",
+        a: "Unilateral: Rotation of head to contralateral side; Lateral flexion to ipsilateral side • Bilateral: Neck flexion & capital extension"
+      },
+      {
+        name: "Anterior Scalene",
+        plateId: "plate385",
+        o: "TVPs C3–C6",
+        i: "1st rib",
+        a: "Neck: Unilateral = Ipsilateral bend; Bilateral = Flexion • Elevation of 1st rib"
+      },
+      {
+        name: "Middle Scalene",
+        plateId: "plate385",
+        o: "TVPs C2–C7",
+        i: "1st rib",
+        a: "Neck: Unilateral = Ipsilateral bend; Bilateral = Flexion • Elevation of 1st rib"
+      },
+      {
+        name: "Posterior Scalenes",
+        plateId: "plate385",
+        o: "TVPs C5–C7",
+        i: "2nd rib",
+        a: "Neck: Unilateral = Ipsilateral bend; Bilateral = Flexion • Elevation of 2nd rib"
+      }
+    ]
+  },
+  {
+    id: "Mastication",
+    title: "Muscles of Mastication (4 Muscles)",
+    plateId: "plate383",
+    secondaryPlateId: "plate382",
+    muscles: [
+      {
+        name: "Masseter",
+        plateId: "plate378",
+        o: "Superficial part: Zygomatic process & inferior border of zygomatic arch • Deep part: Posterior/inferior border of zygomatic arch",
+        i: "Superficial: Angle & ramus of mandible • Deep: Superior ramus & coronoid process of mandible",
+        a: "Mandible — Elevation"
+      },
+      {
+        name: "Temporalis",
+        plateId: "plate382",
+        o: "Temporal fossa",
+        i: "Coronoid process & ramus of mandible",
+        a: "Mandible — Elevation & retraction"
+      },
+      {
+        name: "Medial Pterygoid",
+        plateId: "plate383",
+        o: "Medial surface of lateral pterygoid plate",
+        i: "Inner surface of ramus & angle of mandible",
+        a: "Mandible — Elevation & contralateral deviation"
+      },
+      {
+        name: "Lateral Pterygoids",
+        plateId: "plate383",
+        o: "Superior head: Greater wing of sphenoid • Inferior head: Lateral surface of lateral pterygoid plate",
+        i: "Superior head: Capsule / articular disc of TMJ • Inferior head: Neck of mandibular condyle",
+        a: "Protraction & depression (↓) of mandible"
+      }
+    ]
+  },
+  {
+    id: "Suprahyoids & Infrahyoids",
+    title: "Suprahyoids (4) & Infrahyoids (4)",
+    plateId: "plate386",
+    muscles: [
+      {
+        name: "Digastric (Suprahyoid)",
+        plateId: "plate386",
+        o: "Posterior belly: Mastoid notch of temporal bone • Anterior belly: Digastric fossa of internal mandible",
+        i: "Body of hyoid bone",
+        a: "Hyoid elevation; Mandible depression"
+      },
+      {
+        name: "Stylohyoid (Suprahyoid)",
+        plateId: "plate386",
+        o: "Styloid process of temporal bone",
+        i: "Hyoid bone",
+        a: "Elevation of hyoid"
+      },
+      {
+        name: "Geniohyoid (Suprahyoid)",
+        plateId: "plate386",
+        o: "Inner surface of mental symphysis / mental spine of mandible",
+        i: "Hyoid bone",
+        a: "Elevation of hyoid; Depresses mandible"
+      },
+      {
+        name: "Mylohyoid (Suprahyoid)",
+        plateId: "plate386",
+        o: "Inner surface of mandible (mylohyoid line)",
+        i: "Hyoid bone & mylohyoid raphe",
+        a: "Elevation of hyoid; Depresses mandible"
+      },
+      {
+        name: "Sternohyoid (Infrahyoid)",
+        plateId: "plate386",
+        o: "Manubrium of sternum & sternoclavicular (SC) joint",
+        i: "Hyoid bone",
+        a: "Depression of hyoid & larynx"
+      },
+      {
+        name: "Sternothyroid (Infrahyoid)",
+        plateId: "plate386",
+        o: "Manubrium of sternum",
+        i: "Thyroid cartilage",
+        a: "Depression of thyroid cartilage (and larynx)"
+      },
+      {
+        name: "Thyrohyoid (Infrahyoid)",
+        plateId: "plate386",
+        o: "Thyroid cartilage",
+        i: "Hyoid bone",
+        a: "Depression (↓) of hyoid & elevation (↑) of thyroid cartilage"
+      },
+      {
+        name: "Omohyoid (Infrahyoid)",
+        plateId: "plate386",
+        o: "Superior scapular border",
+        i: "Hyoid bone & larynx",
+        a: "Depression of hyoid & larynx; works eccentrically with suprahyoids"
+      }
+    ]
+  },
+  {
+    id: "Prevertebral",
+    title: "Prevertebral Muscles (Anterior Neck & Head)",
+    plateId: "plate387",
+    muscles: [
+      {
+        name: "Rectus Capitis Anterior",
+        plateId: "plate387",
+        o: "Atlas (C1)",
+        i: "Occipital bone",
+        a: "Head: Flexion"
+      },
+      {
+        name: "Rectus Capitis Lateralis",
+        plateId: "plate387",
+        o: "Atlas (C1)",
+        i: "Occipital bone",
+        a: "Head: Lateral bend"
+      },
+      {
+        name: "Longus Capitis",
+        plateId: "plate387",
+        o: "TVPs C3–C5",
+        i: "Occipital bone (anterior to foramen magnum)",
+        a: "Neck & Head: Flexion"
+      },
+      {
+        name: "Longus Cervicis (Colli)",
+        plateId: "plate387",
+        o: "Lower anterior vertebral bodies & TVPs of C3–T3",
+        i: "Anterior vertebral bodies & TVPs of C1–C6",
+        a: "Neck: Bilateral = Flexion; Unilateral = Lateral bend"
+      }
+    ]
+  },
+  {
+    id: "Facial Expression",
+    title: "Muscles of Facial Expression (Actions & Expression Cues)",
+    plateId: "plate378",
+    secondaryPlateId: "plate381",
+    muscles: [
+      {
+        name: "Nasalis & Depressor Septi Nasi",
+        plateId: "plate378",
+        o: "Maxilla / nasal region (Facial Expression Group)",
+        i: "Nasal cartilages & nasal septum",
+        a: "Flares / constricts nostrils"
+      },
+      {
+        name: "Procerus & Corrugator Supercilii",
+        plateId: "plate378",
+        o: "Nasal bone & medial supraorbital margin",
+        i: "Skin between eyebrows / medial eyebrow",
+        a: "Pulls medial eyebrows inferiorly (furrows eyebrows / angry eyebrows; wrinkles skin of superior nose)"
+      },
+      {
+        name: "Levator Labii Superioris Alaeque Nasi & Levator Labii Superioris",
+        plateId: "plate378",
+        o: "Frontal process of maxilla / infraorbital margin",
+        i: "Alar cartilage of nose & upper lip",
+        a: "Alaeque Nasi: Elevation & eversion of upper lip ('horse face') • Levator Labii Superioris: Elevation & eversion of upper lip ('Elvis')"
+      },
+      {
+        name: "Levator Anguli Oris & Risorius",
+        plateId: "plate381",
+        o: "Canine fossa of maxilla (Levator) / parotid fascia (Risorius)",
+        i: "Angle of mouth (modiolus)",
+        a: "Levator Anguli Oris: Elevates angle of mouth (exposes canine teeth) • Risorius: Pulls angle of mouth laterally ('fake smile')"
+      },
+      {
+        name: "Zygomaticus Minor & Zygomaticus Major",
+        plateId: "plate378",
+        o: "Zygomatic bone",
+        i: "Upper lip (Minor) & angle of mouth (Major)",
+        a: "Zygomatic Minor: Elevation & eversion of upper lip ('scary smile') • Zygomatic Major: Elevation of angles of mouth ('regular smile')"
+      },
+      {
+        name: "Buccinator & Orbicularis Oris",
+        plateId: "plate381",
+        o: "Alveolar processes of maxilla & mandible / pterygomandibular raphe",
+        i: "Angle of mouth & mucous membrane / skin of lips",
+        a: "Buccinator: Compresses cheek against teeth (make 'O' with lips) • Orbicularis Oris: Closes mouth, protrudes lips (pucker for a kiss)"
+      },
+      {
+        name: "Depressor Labii Inferioris, Depressor Anguli Oris & Mentalis",
+        plateId: "plate381",
+        o: "Anterior / oblique line of mandible",
+        i: "Lower lip, angle of mouth & skin of chin",
+        a: "Depressor Labii Inferioris: Pulls lower lip down & laterally everts (flips bottom lip) • Anguli Oris: Depression of angle of mouth (frown) • Mentalis: Wrinkles chin ('brain chin')"
+      },
+      {
+        name: "Orbicularis Oculi & Levator Palpebrae Superioris",
+        plateId: "plate378",
+        o: "Medial orbital margin / lesser wing of sphenoid",
+        i: "Circumference of orbit / superior tarsal plate of upper eyelid",
+        a: "Orbicularis Oculi: Closes eyes tightly, squinting • Levator Palpebrae Superioris: Elevates upper eyelid"
+      },
+      {
+        name: "Occipitofrontalis, Temporoparietalis & Auricularis",
+        plateId: "plate378",
+        o: "Superior nuchal line / epicranial aponeurosis (galea aponeurotica)",
+        i: "Skin of eyebrows/forehead & cartilage of ear",
+        a: "Occipitofrontalis: Occipital belly pulls back scalp to raise eyebrows (surprise); Frontalis wrinkles forehead to raise eyebrows • Temporoparietalis: Elevates ear (absent in 50% of people) • Auricularis: Pulls ear anterior, superior, posterior (minimal voluntary control in humans)"
+      }
+    ]
+  },
+  {
+    id: "Suboccipitals",
+    title: "Suboccipital Muscles (4 Deep Capital Muscles)",
+    plateId: "plate389",
+    muscles: [
+      {
+        name: "Rectus Capitis Posterior Major",
+        plateId: "plate389",
+        o: "Spinous process (SP) of C2 (Axis)",
+        i: "Lateral inferior nuchal line (occipital bone)",
+        a: "Extension, ipsilateral rotation & lateral bend of HEAD"
+      },
+      {
+        name: "Rectus Capitis Posterior Minor",
+        plateId: "plate389",
+        o: "Posterior tubercle of C1 (Atlas)",
+        i: "Medial inferior nuchal line (occipital bone)",
+        a: "Extension & ipsilateral lateral bend of HEAD"
+      },
+      {
+        name: "Obliquus Capitis Superior",
+        plateId: "plate389",
+        o: "Transverse process (TP) of C1 (Atlas)",
+        i: "Below inferior nuchal line (occipital bone)",
+        a: "Extension, ipsilateral lateral rotation & lateral bend of HEAD"
+      },
+      {
+        name: "Obliquus Capitis Inferior",
+        plateId: "plate389",
+        o: "Spinous process (SP) of C2 (Axis)",
+        i: "Transverse process (TP) of C1 (Atlas)",
+        a: "Extension & ipsilateral rotation of NECK (C1 on C2)"
+      }
+    ]
+  },
+  {
+    id: "Erector Spinae & Transversospinalis",
+    title: "Erector Spinae & Transversospinalis Groups (with Spinal Level Tables)",
+    plateId: "plate389",
+    hasSpinalTables: true,
+    muscles: [
+      {
+        name: "Erector Spinae Group (Iliocostalis, Longissimus, Spinalis)",
+        plateId: "plate389",
+        o: "Broad tendon from the iliac crest & posterior surface of sacrum, lumbar SPs",
+        i: "Angle of ribs, cervical (C/S) TVPs, and mastoid process",
+        a: "Bilateral: Extension of the back and neck, eccentric stabilization • Unilateral: Lateral bend"
+      },
+      {
+        name: "Transversospinalis Group (Semispinalis, Multifidi, Rotatores)",
+        plateId: "plate389",
+        o: "Transverse processes (TVPs) — Deep to Erector Spinae",
+        i: "Spinous processes (SPs): Semispinalis spans 5–6 segments • Multifidi spans 3–4 segments (extends to sacrum) • Rotatores spans 1–2 segments",
+        a: "Stabilize the spine, extension, and contralateral rotation"
+      }
+    ]
+  },
+  {
+    id: "Splenii & Serratus Posterior",
+    title: "Splenii & Serratus Posterior Muscles",
+    plateId: "plate385",
+    secondaryPlateId: "plate389",
+    muscles: [
+      {
+        name: "Splenius Capitis",
+        plateId: "plate385",
+        o: "Nuchal ligament, SPs C4–T4",
+        i: "Mastoid process, lateral 1/3 of superior nuchal line (occipital bone)",
+        a: "Bilateral: Extension of head and neck • Unilateral: Ipsilateral rotation & lateral bend"
+      },
+      {
+        name: "Splenius Cervicis",
+        plateId: "plate389",
+        o: "SPs T3–T6",
+        i: "TVPs C1–C3",
+        a: "Bilateral: Extension of neck • Unilateral: Ipsilateral rotation & lateral bend"
+      },
+      {
+        name: "Serratus Posterior Superior",
+        plateId: "plate389",
+        o: "SPs C7–T3",
+        i: "Ribs 2–5",
+        a: "Elevation of the ribs (assists inspiration)"
+      },
+      {
+        name: "Serratus Posterior Inferior",
+        plateId: "plate389",
+        o: "SPs T11–L2",
+        i: "Ribs 9–12",
+        a: "Depression of the ribs (assists forced expiration)"
+      }
+    ]
+  },
+  {
+    id: "Diaphragm, Abdominals & QL",
+    title: "Diaphragm, Abdominal Wall & Quadratus Lumborum",
+    plateId: "plate391",
+    secondaryPlateId: "plate397",
+    muscles: [
+      {
+        name: "Diaphragm",
+        plateId: "plate391",
+        o: "Vertebral: Bodies of L1–L3 & arcuate ligaments • Costal: Medial & lateral inner Ribs 6–12 • Sternal: Posterior xiphoid process",
+        i: "Central tendon (dome of diaphragm)",
+        a: "Inspiration / breathing in"
+      },
+      {
+        name: "Rectus Abdominis",
+        plateId: "plate397",
+        o: "Pubic crest & pubic symphysis",
+        i: "Costal cartilages 5–7 & xiphoid process",
+        a: "Flexion of trunk; posterior pelvic tilt"
+      },
+      {
+        name: "External Oblique",
+        plateId: "plate392",
+        o: "Anterior 1/2 of iliac crest, inguinal ligament, pubic tubercle/crest & rectus sheath (or Ribs 5–12 to iliac crest/linea alba)",
+        i: "Ribs 6–12 (inferior border) / anterior iliac crest, inguinal ligament, pubic tubercle/crest & rectus sheath",
+        a: "Contralateral rotation, flexion, lateral bend of trunk; posterior pelvic tilt"
+      },
+      {
+        name: "Internal Oblique",
+        plateId: "plate395",
+        o: "Iliac crest, inguinal ligament, thoracolumbar fascia",
+        i: "Ribs 10–12 & rectus sheath",
+        a: "Ipsilateral (same-side) rotation, flexion, lateral bend of trunk; posterior pelvic tilt"
+      },
+      {
+        name: "Transverse Abdominis",
+        plateId: "plate396",
+        o: "Iliac crest, inguinal ligament, thoracolumbar fascia, Ribs 7–12 & costal cartilages",
+        i: "Midline abdominal aponeurosis (Rectus sheath)",
+        a: "Compresses & stabilizes the abdomen"
+      },
+      {
+        name: "Quadratus Lumborum (QL)",
+        plateId: "plate391",
+        o: "Posterior iliac crest & iliolumbar ligament",
+        i: "12th rib & TVPs L1–L4",
+        a: "Elevation of pelvis (hip hike), lateral bend of trunk, depression of 12th rib, extension of lumbar spine"
+      }
+    ]
+  }
+];
+
+// Build flat list of 46 Flashcards directly from MUSCLE_GROUPS
+const FLASHCARDS = [];
+MUSCLE_GROUPS.forEach(group => {
+  group.muscles.forEach((m, idx) => {
+    FLASHCARDS.push({
+      id: `${group.id.toLowerCase().replace(/[^a-z0-9]/g, "")}-${idx}`,
+      group: group.id,
+      muscle: m.name,
+      plateId: m.plateId || group.plateId,
+      o: m.o,
+      i: m.i,
+      a: m.a
+    });
+  });
+});
+
+// ============================================================================
+// 3. STATE & SPACED REPETITION ENGINE
+// ============================================================================
+const STORAGE_KEY = "oia_grays1918_anki_v1";
+let progressMap = {};
+try {
+  progressMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+} catch (err) {
+  progressMap = {};
+}
+
+let state = {
+  view: "flashcards",
+  groupFilter: "ALL",
+  dueOnly: false,
+  deckOrder: FLASHCARDS.map(c => c.id),
+  currentIndex: 0,
+  isFlipped: false,
+  activeAtlasGroupId: MUSCLE_GROUPS[0].id
+};
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressMap));
+  } catch (err) {}
+}
+
+function getCardProgress(cardId) {
+  return progressMap[cardId] || { status: "new", interval: 0, reps: 0, due: 0 };
+}
+
+function getFilteredCards() {
+  const now = Date.now();
+  const ordered = state.deckOrder
+    .map(id => FLASHCARDS.find(c => c.id === id))
+    .filter(Boolean);
+
+  return ordered.filter(card => {
+    if (state.groupFilter !== "ALL" && card.group !== state.groupFilter) return false;
+    if (state.dueOnly) {
+      const p = getCardProgress(card.id);
+      if (p.status === "mastered" && p.due > now) return false;
+    }
+    return true;
+  });
+}
+
+function currentCard() {
+  const list = getFilteredCards();
+  if (list.length === 0) return null;
+  if (state.currentIndex >= list.length) state.currentIndex = 0;
+  return list[state.currentIndex];
+}
+
+// ============================================================================
+// 4. IMAGE FALLBACK & LIGHTBOX
+// ============================================================================
+function handleImgError(imgEl) {
+  const fallback = imgEl.getAttribute("data-fallback");
+  if (fallback && imgEl.src !== fallback) {
+    imgEl.src = fallback;
+    return;
+  }
+  const container = imgEl.parentElement;
+  if (container) {
+    container.innerHTML = `<div style="padding:18px; color:#6e4e18; font-size:12.5px; text-align:center;">
+      <strong>Gray's Anatomy (1918) Engraving</strong><br>
+      <span style="opacity:0.8;">Connect to internet to load Wikimedia Commons plate</span>
+    </div>`;
+  }
+}
+
+function openPlateLightbox(plateId) {
+  const plate = GRAYS_PLATES[plateId];
+  if (!plate) return;
+  document.getElementById("lightboxTitle").textContent = `Gray's Anatomy (1918) · ${plate.number}: ${plate.title}`;
+  document.getElementById("lightboxCaption").textContent = plate.description;
+  const img = document.getElementById("lightboxImg");
+  img.setAttribute("data-fallback", plate.fallbackUrl);
+  img.src = plate.url;
+  document.getElementById("plateLightbox").classList.add("open");
+}
+
+function openCurrentPlateLightbox() {
+  const card = currentCard();
+  if (card && card.plateId) {
+    openPlateLightbox(card.plateId);
+  }
+}
+
+function closeLightbox(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById("plateLightbox").classList.remove("open");
+}
+
+// ============================================================================
+// 5. RENDER FLASHCARDS
+// ============================================================================
+function updateStats() {
+  let newCount = 0, learningCount = 0, masteredCount = 0;
+  FLASHCARDS.forEach(c => {
+    const p = getCardProgress(c.id);
+    if (p.status === "new") newCount++;
+    else if (p.status === "learning") learningCount++;
+    else if (p.status === "mastered") masteredCount++;
+  });
+
+  document.getElementById("statNew").textContent = newCount;
+  document.getElementById("statLearning").textContent = learningCount;
+  document.getElementById("statMastered").textContent = masteredCount;
+
+  const pct = Math.round(((masteredCount + learningCount * 0.4) / FLASHCARDS.length) * 100);
+  document.getElementById("masteryProgressFill").style.width = `${Math.min(100, pct)}%`;
+}
+
+function renderCard(animateDirection = null) {
+  updateStats();
+  const list = getFilteredCards();
+  const wrapper = document.getElementById("flashcardElement");
+
+  if (animateDirection) {
+    wrapper.classList.remove("slide-in-right");
+    void wrapper.offsetWidth;
+    wrapper.classList.add("slide-in-right");
+  }
+
+  state.isFlipped = false;
+  wrapper.classList.remove("is-flipped");
+  document.getElementById("showAnswerBtn").style.display = "inline-block";
+  document.getElementById("srsButtons").classList.remove("visible");
+
+  const frontAtlasLink = document.getElementById("frontAtlasLink");
+  if (list.length === 0) {
+    document.getElementById("cardCounterText").textContent = "0 cards matching filter";
+    document.getElementById("cardIntervalText").textContent = "All caught up!";
+    document.getElementById("frontGroupTag").textContent = "Deck Complete";
+    document.getElementById("frontPromptType").textContent = "Filter Empty";
+    document.getElementById("frontPlateTag").style.display = "none";
+    document.getElementById("cardMuscleTitle").textContent = "No cards match your active filter";
+    document.getElementById("cardPromptHint").textContent = "Disable 'Due for Review Only' or switch muscle groups.";
+    if (frontAtlasLink) frontAtlasLink.style.visibility = "hidden";
+    return;
+  }
+  if (frontAtlasLink) frontAtlasLink.style.visibility = "visible";
+
+  const card = currentCard();
+  const prog = getCardProgress(card.id);
+  const plate = GRAYS_PLATES[card.plateId];
+
+  document.getElementById("cardCounterText").textContent = `Card ${state.currentIndex + 1} of ${list.length}`;
+  const statusLabel = prog.status === "new" ? "New Card" : prog.status === "learning" ? `Learning (${prog.reps} reps)` : `Mastered · Interval ${prog.interval}d`;
+  document.getElementById("cardIntervalText").textContent = statusLabel;
+
+  // Front
+  document.getElementById("frontGroupTag").textContent = card.group;
+  document.getElementById("frontPromptType").textContent = "O · I · A";
+  document.getElementById("cardMuscleTitle").textContent = card.muscle;
+  document.getElementById("cardPromptHint").textContent = "Recall Origin, Insertion, and Action(s)";
+
+  const frontPlateTag = document.getElementById("frontPlateTag");
+  const backPlateTag = document.getElementById("backPlateTag");
+  if (plate) {
+    frontPlateTag.style.display = "inline-flex";
+    frontPlateTag.textContent = `🏛️ Gray's 1918 · ${plate.number}`;
+    backPlateTag.style.display = "inline-flex";
+    backPlateTag.textContent = `🏛️ Gray's 1918 · ${plate.number}`;
+  } else {
+    frontPlateTag.style.display = "none";
+    backPlateTag.style.display = "none";
+  }
+
+  // Back OIA Stack
+  document.getElementById("backGroupTag").textContent = card.group;
+  document.getElementById("backMuscleNameTag").textContent = card.muscle;
+  document.getElementById("cardOiaStack").innerHTML = `
+    <div class="oia-item">
+      <span class="oia-label oia-o">Origin (O)</span>
+      <div class="oia-val">${card.o}</div>
+    </div>
+    <div class="oia-item">
+      <span class="oia-label oia-i">Insertion (I)</span>
+      <div class="oia-val">${card.i}</div>
+    </div>
+    <div class="oia-item">
+      <span class="oia-label oia-a">Action (A)</span>
+      <div class="oia-val">${card.a}</div>
+    </div>
+  `;
+
+  // Back Plate Frame
+  const plateFrame = document.getElementById("cardPlateFrame");
+  const splitGrid = document.getElementById("backSplitGrid");
+  if (plate) {
+    plateFrame.style.display = "flex";
+    splitGrid.classList.remove("no-plate");
+    const imgWrap = plateFrame.querySelector(".grays-plate-img-wrap");
+    imgWrap.innerHTML = `<img id="cardPlateImg" src="${plate.url}" data-fallback="${plate.fallbackUrl}" alt="${plate.title}" loading="lazy" onerror="handleImgError(this)">`;
+    document.getElementById("cardPlateTitle").textContent = `Gray's Anatomy (1918) · ${plate.number}`;
+    document.getElementById("cardPlateSub").textContent = `${plate.title} (Click to zoom)`;
+  } else {
+    plateFrame.style.display = "none";
+    splitGrid.classList.add("no-plate");
+  }
+}
+
+function handleCardClick(e) {
+  if (e.target.closest("button") || e.target.closest("a")) return;
+  if (!state.isFlipped) {
+    flipCard(true);
+  }
+}
+
+function flipCard(toBack) {
+  if (!currentCard()) return;
+  state.isFlipped = toBack;
+  const wrapper = document.getElementById("flashcardElement");
+  if (toBack) {
+    wrapper.classList.add("is-flipped");
+    document.getElementById("showAnswerBtn").style.display = "none";
+    document.getElementById("srsButtons").classList.add("visible");
+  } else {
+    wrapper.classList.remove("is-flipped");
+    document.getElementById("showAnswerBtn").style.display = "inline-block";
+    document.getElementById("srsButtons").classList.remove("visible");
+  }
+}
+
+function rateCard(quality) {
+  const card = currentCard();
+  if (!card) return;
+  const prev = getCardProgress(card.id);
+  const now = Date.now();
+  let next = { ...prev, reps: prev.reps + 1 };
+
+  if (quality === 1) {
+    next.status = "learning";
+    next.interval = 0;
+    next.due = now + 60 * 1000;
+  } else if (quality === 2) {
+    next.status = "learning";
+    next.interval = 0.5;
+    next.due = now + 12 * 3600 * 1000;
+  } else if (quality === 3) {
+    next.status = prev.reps >= 1 ? "mastered" : "learning";
+    next.interval = prev.interval ? Math.ceil(prev.interval * 2.2) : 1;
+    next.due = now + next.interval * 86400 * 1000;
+  } else if (quality === 4) {
+    next.status = "mastered";
+    next.interval = prev.interval ? Math.ceil(prev.interval * 3) : 4;
+    next.due = now + next.interval * 86400 * 1000;
+  }
+
+  progressMap[card.id] = next;
+  saveProgress();
+  navigateCard(1);
+}
+
+function navigateCard(delta) {
+  const list = getFilteredCards();
+  if (list.length === 0) return;
+  state.currentIndex = (state.currentIndex + delta + list.length) % list.length;
+  renderCard("next");
+}
+
+function setGroupFilter(group) {
+  state.groupFilter = group;
+  state.currentIndex = 0;
+  document.querySelectorAll("#groupFilterBar .filter-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.group === group);
+  });
+  renderCard("next");
+}
+
+function toggleDueOnly() {
+  state.dueOnly = !state.dueOnly;
+  state.currentIndex = 0;
+  document.getElementById("dueOnlyBtn").classList.toggle("active", state.dueOnly);
+  renderCard("next");
+}
+
+function shuffleDeck() {
+  for (let i = state.deckOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.deckOrder[i], state.deckOrder[j]] = [state.deckOrder[j], state.deckOrder[i]];
+  }
+  state.currentIndex = 0;
+  renderCard("next");
+}
+
+function resetProgress() {
+  if (!confirm("Reset all Anki spaced-repetition progress back to New?")) return;
+  progressMap = {};
+  saveProgress();
+  state.currentIndex = 0;
+  renderCard("next");
+}
+
+// ============================================================================
+// 6. RENDER GRAY'S ANATOMY 1918 PLATES GALLERY
+// ============================================================================
+function renderPlatesGallery() {
+  const grid = document.getElementById("platesGalleryGrid");
+  const platesList = Object.values(GRAYS_PLATES);
+  grid.innerHTML = platesList.map(p => `
+    <div class="plate-gallery-card">
+      <div class="plate-gallery-header">
+        <h3>${p.title}</h3>
+        <span class="plate-num-tag">${p.number}</span>
+      </div>
+      <div class="plate-gallery-img-box" onclick="openPlateLightbox('${p.id}')">
+        <img src="${p.url}" data-fallback="${p.fallbackUrl}" alt="${p.title}" loading="lazy" onerror="handleImgError(this)">
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); line-height:1.45;">${p.description}</p>
+      <div class="plate-muscles-tags">
+        ${p.musclesCovered.map(m => `<span class="mini-muscle-tag">${m}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+// ============================================================================
+// 7. RENDER REGIONAL OIA ATLAS & SPINAL LEVEL TABLES
+// ============================================================================
+function renderAtlasSidebar() {
+  const listEl = document.getElementById("atlasSidebarList");
+  listEl.innerHTML = MUSCLE_GROUPS.map(g => `
+    <button type="button" class="sheet-tab-btn ${g.id === state.activeAtlasGroupId ? 'active' : ''}" onclick="selectAtlasGroup('${g.id}')">
+      <span>${g.id}</span>
+      <span style="font-size:11px; opacity:0.8;">${g.muscles.length}</span>
+    </button>
+  `).join("");
+}
+
+function selectAtlasGroup(groupId) {
+  state.activeAtlasGroupId = groupId;
+  renderAtlasSidebar();
+  const group = MUSCLE_GROUPS.find(g => g.id === groupId) || MUSCLE_GROUPS[0];
+  const plate = GRAYS_PLATES[group.plateId];
+  const container = document.getElementById("atlasDocumentContainer");
+
+  container.style.animation = "none";
+  void container.offsetWidth;
+  container.style.animation = "viewFadeSlide 0.38s var(--spring) forwards";
+
+  const spinalTablesHTML = group.hasSpinalTables ? `
+    <div class="muscle-detail-card" style="background:var(--card-bg); border:1.5px solid var(--accent-soft);">
+      <h4>📊 Erector Spinae &amp; Transversospinalis Spinal Levels</h4>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">Exact spinal level distributions from your PDF reference tables:</p>
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Erector Spinae Muscle</th>
+            <th>Capitis</th>
+            <th>Cervical</th>
+            <th>Thoracic</th>
+            <th>Lumbar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Iliocostalis</td><td>—</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td></tr>
+          <tr><td>Longissimus</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td><td>—</td></tr>
+          <tr><td>Spinalis</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <table class="tech-table" style="margin-top:16px;">
+        <thead>
+          <tr>
+            <th>Transversospinalis Muscle</th>
+            <th>Capitis</th>
+            <th>Cervical</th>
+            <th>Thoracic</th>
+            <th>Lumbar</th>
+            <th>Sacrum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Semispinalis (5–6 segments)</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td><td>—</td><td>—</td></tr>
+          <tr><td>Multifidi (3–4 segments)</td><td>—</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td></tr>
+          <tr><td>Rotatores (1–2 segments)</td><td>—</td><td><strong>X</strong></td><td><strong>X</strong></td><td><strong>X</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  ` : "";
+
+  container.innerHTML = `
+    <div class="sheet-doc-header">
+      <div>
+        <h2>${group.title}</h2>
+        <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Complete Origins, Insertions &amp; Actions · ${group.muscles.length} Entries</div>
+      </div>
+      <button type="button" class="primary-flip-btn" style="padding:10px 20px; font-size:13.5px;" onclick="practiceGroupDeck('${group.id}')">
+        🗂️ Study ${group.id} Cards
+      </button>
+    </div>
+
+    ${plate ? `
+      <div class="region-plate-banner">
+        <div class="region-plate-thumb" onclick="openPlateLightbox('${plate.id}')">
+          <img src="${plate.url}" data-fallback="${plate.fallbackUrl}" alt="${plate.title}" loading="lazy" onerror="handleImgError(this)">
+        </div>
+        <div>
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--plate-text); margin-bottom:4px;">
+            🏛️ Featured Gray's Anatomy (1918) Engraving · ${plate.number}
+          </div>
+          <h3 style="font-size:17px; font-weight:700; margin-bottom:6px;">${plate.title}</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">${plate.description}</p>
+          <button type="button" class="link-action" onclick="openPlateLightbox('${plate.id}')">Inspect Full-Resolution Engraving →</button>
+        </div>
+      </div>
+    ` : ""}
+
+    ${spinalTablesHTML}
+
+    <div>
+      ${group.muscles.map(m => {
+        const mPlate = GRAYS_PLATES[m.plateId];
+        return `
+          <div class="muscle-detail-card">
+            <h4>
+              <span>${m.name}</span>
+              ${mPlate ? `<button type="button" class="link-action" style="font-size:12px;" onclick="openPlateLightbox('${mPlate.id}')">🏛️ ${mPlate.number}</button>` : ""}
+            </h4>
+            <div class="oia-box-stack">
+              <div class="oia-item" style="background:var(--card-bg);">
+                <span class="oia-label oia-o">Origin (O)</span>
+                <div class="oia-val">${m.o}</div>
+              </div>
+              <div class="oia-item" style="background:var(--card-bg);">
+                <span class="oia-label oia-i">Insertion (I)</span>
+                <div class="oia-val">${m.i}</div>
+              </div>
+              <div class="oia-item" style="background:var(--card-bg);">
+                <span class="oia-label oia-a">Action (A)</span>
+                <div class="oia-val">${m.a}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function openRegionInAtlas(groupId) {
+  const targetId = groupId || MUSCLE_GROUPS[0].id;
+  switchView("atlas");
+  selectAtlasGroup(targetId);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function practiceGroupDeck(groupId) {
+  setGroupFilter(groupId);
+  switchView("flashcards");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 8. ROUTER, THEME & KEYBOARD SHORTCUTS
+// ============================================================================
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewName);
+  });
+  document.querySelectorAll(".view-section").forEach(sec => {
+    sec.classList.toggle("active", sec.id === `view-${viewName}`);
+  });
+}
+
+function toggleTheme() {
+  const isDark = document.body.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.body.removeAttribute("data-theme");
+    document.getElementById("themeToggle").textContent = "🌙 Dark";
+  } else {
+    document.body.setAttribute("data-theme", "dark");
+    document.getElementById("themeToggle").textContent = "☀️ Light";
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeLightbox();
+    return;
+  }
+  if (document.getElementById("plateLightbox").classList.contains("open")) return;
+  if (state.view !== "flashcards") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+  if (e.code === "Space" || e.key === " ") {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    flipCard(!state.isFlipped);
+  } else if (e.code === "ArrowRight") {
+    navigateCard(1);
+  } else if (e.code === "ArrowLeft") {
+    navigateCard(-1);
+  } else if (state.isFlipped && ["Digit1", "Digit2", "Digit3", "Digit4"].includes(e.code)) {
+    const rating = parseInt(e.code.replace("Digit", ""), 10);
+    rateCard(rating);
+  }
+});
+
+// Initialize
+renderCard();
+renderPlatesGallery();
+renderAtlasSidebar();
+selectAtlasGroup(MUSCLE_GROUPS[0].id);
+</script>
+</body>
+</html>
