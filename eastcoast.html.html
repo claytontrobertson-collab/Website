@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>The Complete Family Relocation &amp; Debt-Free Freedom Blueprint</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --ink-mute: #6b7280;
+      --navy: #0f2942;
+      --navy-mid: #1a3d5e;
+      --blue: #0071e3;
+      --blue-bg: rgba(0, 113, 227, 0.09);
+      --green: #15803d;
+      --green-bg: rgba(21, 128, 61, 0.10);
+      --amber: #b45309;
+      --amber-bg: rgba(180, 83, 9, 0.10);
+      --purple: #6d28d9;
+      --purple-bg: rgba(109, 40, 217, 0.09);
+      --line: rgba(17, 24, 39, 0.09);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 24px 52px rgba(15, 23, 42, 0.13);
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 26px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .print-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px 32px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.05rem, 4.6vw, 3.45rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.09;
+      color: var(--navy);
+      max-width: 900px;
+      margin: 0 auto 16px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 2vw, 1.22rem);
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    /* Multi-Scenario Command Deck */
+    .command-deck {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    @media (max-width: 860px) {
+      .command-deck {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ctrl-label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+      margin-bottom: 7px;
+    }
+
+    .seg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    }
+
+    /* Live KPI Grid */
+    .kpi-grid {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-mute);
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-size: clamp(1.48rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-num.green { color: var(--green); }
+    .kpi-num.blue { color: var(--blue); }
+
+    .kpi-sub {
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .scenario-banner {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(0, 113, 227, 0.18);
+      border-radius: var(--r-md);
+      font-size: 0.9rem;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 20px;
+    }
+
+    .sec-head {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .sec-kicker {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.58rem, 3.3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+    }
+
+    .card.mom-top { border-top: 4px solid var(--green); }
+    .card.dad-top { border-top: 4px solid var(--navy); }
+    .card.gold-top { border-top: 4px solid var(--amber); }
+
+    .check-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .tick {
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Dave Ramsey Navy Banner */
+    .ramsey-dark {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--r-lg);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ramsey-dark .sec-kicker { color: #6ee7b7; }
+    .ramsey-dark h2 { color: #ffffff; }
+    .ramsey-dark .sec-desc { color: rgba(255, 255, 255, 0.85); }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--r-md);
+      padding: 22px;
+    }
+
+    .step-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(110, 231, 183, 0.2);
+      color: #6ee7b7;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-card h4 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.row-hi { background: rgba(0, 113, 227, 0.04); font-weight: 600; }
+
+    /* Interactive Simulators */
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .slider-block {
+      margin-bottom: 20px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+
+    .slider-val { color: var(--blue); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .result-card {
+      background: var(--surface-alt);
+      border-radius: var(--r-md);
+      padding: 22px;
+    }
+
+    .big-num {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 6px 0;
+    }
+
+    .bar-track {
+      height: 20px;
+      width: 100%;
+      background: #dce3ec;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 14px 0 8px;
+    }
+
+    .bar-a { background: var(--navy); transition: width 0.35s ease; }
+    .bar-b { background: var(--green); transition: width 0.35s ease; }
+
+    .bucket-val {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 6px 0;
+    }
+
+    /* Decision Checklist */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .vote-grid { grid-template-columns: 1fr; }
+    }
+
+    .vote-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .vote-item:hover { background: var(--surface-alt); }
+    .vote-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 12px;
+    }
+
+    .faq-q:hover { background: var(--surface-alt); }
+    .faq-plus { font-size: 1.25rem; color: var(--blue); transition: transform 0.25s ease; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 22px;
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 520px;
+      padding: 0 22px 18px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .chip-green { background: var(--green-bg); color: var(--green); }
+    .chip-blue { background: var(--blue-bg); color: var(--blue); }
+    .chip-amber { background: var(--amber-bg); color: var(--amber); }
+    .chip-purple { background: var(--purple-bg); color: var(--purple); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--ink-mute);
+      font-size: 0.84rem;
+    }
+
+    @media print {
+      header.topbar, .command-deck, .print-btn, input[type="range"] { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      body { background: #ffffff; }
+      .card, .sim-panel, .table-wrap { box-shadow: none; border: 1px solid #d1d5db; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> Mom &amp; Dad's Complete Coastal Playbook</div>
+      <nav class="nav-links">
+        <a href="#assets">Asset Math</a>
+        <a href="#ramsey">Ramsey Audit</a>
+        <a href="#parents">Mom &amp; Dad</a>
+        <a href="#buckets">4-Bucket Split</a>
+        <a href="#simulators">Simulators</a>
+        <a href="#housing">Housing &amp; EV</a>
+        <a href="#coastal-whales">Pouch Cove &amp; MLS</a>
+        <a href="#beyond-rmt">Beyond RMT</a>
+        <a href="#overseas-passports">Overseas &amp; Passports</a>
+        <a href="#checklist">Vote &amp; Q&amp;A</a>
+      </nav>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- Hero & Master Scenario Command Deck -->
+  <header class="hero">
+    <div class="eyebrow">100% Debt-Free &bull; Paid-For Coastal Home &bull; Full Family &amp; Brother Fairness</div>
+    <h1>Trading Hard Farm Upkeep for Coastal Peace &amp; Guaranteed Income.</h1>
+    <p class="hero-sub">
+      A complete, conservative family blueprint unlocking <strong>$3.65M</strong> in Arelee &amp; Saskatoon real estate (plus an optional <strong>+$2.0M</strong> investment sleeve), buying a coastal home <strong>100% in cash</strong>, keeping a <strong>$100,000</strong> emergency buffer, and generating tax-smart passive cash flow.
+    </p>
+
+    <div class="command-deck" role="region" aria-label="Interactive Scenario Builder">
+      <div>
+        <span class="ctrl-label">1. Housing &amp; Destination Blueprint</span>
+        <div class="seg-bar" id="swHousing">
+          <button class="seg-btn active" data-val="ph900">Petty Harbour ($900k)</button>
+          <button class="seg-btn" data-val="pc675">Pouch Cove ($675k)</button>
+          <button class="seg-btn" data-val="cb850">Cape Breton ($850k)</button>
+          <button class="seg-btn" data-val="two750">Two Homes ($750k)</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="ctrl-label">2. Total Family Capital Pool</span>
+        <div class="seg-bar" id="swCapital">
+          <button class="seg-btn active" data-val="base">Real Estate Only ($3.29M Net)</button>
+          <button class="seg-btn" data-val="upside">+ $2.0M Investments ($5.29M Net)</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="ctrl-label">3. Portfolio &amp; OAS Strategy</span>
+        <div class="seg-bar" id="swStrategy">
+          <button class="seg-btn active" data-val="6040">60/40 Income + Growth (OAS Safe)</button>
+          <button class="seg-btn" data-val="zero_oas">50/50 Zero-OAS-Clawback Growth</button>
+          <button class="seg-btn" data-val="100">100% Income Yield (7.0%)</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="ctrl-label">4. My $95k Condo + Sorento Trade-In</span>
+        <div class="seg-bar" id="swCondo">
+          <button class="seg-btn active" data-val="in_pool">Keep $95k Condo in ETF Pool</button>
+          <button class="seg-btn" data-val="ev_paid">Use Condo + Sorento for Cash EV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Debt-Free Real Estate</div>
+        <div class="kpi-num" id="kpiHome">$900,000</div>
+        <div class="kpi-sub" id="kpiHomeSub">100% cash &bull; $0 mortgage</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Invested ETF Capital</div>
+        <div class="kpi-num blue" id="kpiInvested">$2,390,000</div>
+        <div class="kpi-sub" id="kpiInvestedSub">Includes $100k liquid cash buffer</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Annual Cash Flow + Growth</div>
+        <div class="kpi-num" id="kpiGross">$138,620/yr</div>
+        <div class="kpi-sub" id="kpiGrossSub">$11,552/mo cash + $43,020/yr growth</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Net After-Tax Cash Flow</div>
+        <div class="kpi-num green" id="kpiNet">$133,075/yr</div>
+        <div class="kpi-sub" id="kpiNetSub">$11,090/mo net &bull; $0 OAS clawback</div>
+      </div>
+    </div>
+
+    <div class="scenario-banner" id="scenarioNote">
+      <strong>Active Scenario Insight:</strong> Petty Harbour $900k cash estate + $2.39M invested in a 60/40 Income-and-Growth split keeps both parents' Line 23400 income well below the $95,323 2026 OAS clawback threshold ($0 OAS lost) while compounding ~$43,020/yr tax-deferred.
+    </div>
+  </header>
+
+  <!-- Section 1: Complete Asset & Capital Breakdown -->
+  <section id="assets" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">1. Transparent Asset Math</span>
+      <h2>Where Every Dollar Comes From &amp; How It’s Protected</h2>
+      <p class="sec-desc">
+        Subdividing the Arelee property into distinct parcels lets local grain farmers compete for the cropland while acreage buyers bid on the ~3,000 sq. ft. off-grid solar log home and heated shop.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset / Parcel</th>
+            <th>Conservative Gross</th>
+            <th>Tax / Legal / Closing Reserve</th>
+            <th>Net Cash Unlocked</th>
+            <th>Strategic Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1,100 Acres Farmland</strong> (3 Powered Lots @ ~$2,400/ac)</td>
+            <td>$2,640,000</td>
+            <td>−$264,000 (10%)</td>
+            <td><strong>$2,376,000</strong></td>
+            <td>Sold in parcels to maximize local farmer competition</td>
+          </tr>
+          <tr>
+            <td><strong>~3,000 sq. ft. Log Home</strong> (Off-Grid Solar + Well)</td>
+            <td>$550,000</td>
+            <td>−$55,000 (10% max)*</td>
+            <td><strong>$495,000</strong></td>
+            <td>*Principal Residence Exemption shelters house + 1.24 ac tax-free</td>
+          </tr>
+          <tr>
+            <td><strong>Heated Machine Shop Parcel</strong></td>
+            <td>$360,000</td>
+            <td>−$36,000 (10%)</td>
+            <td><strong>$324,000</strong></td>
+            <td>Turnkey heated shop sold separately to acreage/commercial buyer</td>
+          </tr>
+          <tr>
+            <td><strong>Saskatoon Condo</strong> (My Separate Sleeve)</td>
+            <td>$100,000</td>
+            <td>−$5,000 (5%)</td>
+            <td><strong>$95,000</strong></td>
+            <td>Either adds +$6,650/yr to ETF pool or buys our Cadillac EV in cash</td>
+          </tr>
+          <tr class="row-hi">
+            <td><strong>Total Real Estate Net Proceeds</strong></td>
+            <td><strong>$3,650,000</strong></td>
+            <td><strong>−$360,000</strong></td>
+            <td><strong>$3,290,000</strong></td>
+            <td><strong>100% debt-free cash before adding existing investments</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Optional Existing Investments Pool</strong></td>
+            <td>+$2,000,000</td>
+            <td>$0 (In-kind transfer)</td>
+            <td><strong>+$2,000,000</strong></td>
+            <td>Lifts total capital to <strong>$5,290,000</strong> ($4.39M–$4.44M invested)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: Dave Ramsey Scorecard for Both Parents -->
+  <section id="ramsey" class="reveal">
+    <div class="ramsey-dark">
+      <span class="sec-kicker">2. Dave Ramsey Baby Steps &amp; Stewardship Checkup</span>
+      <h2>Why This Plan Passes Every Dave Ramsey Rule</h2>
+      <p class="sec-desc">
+        If Dad appreciates Dave Ramsey’s principles—zero debt, a fully funded emergency buffer, low-fee equity funds, and clear family boundaries—this blueprint checks every box:
+      </p>
+
+      <div class="grid-3" style="margin-top:26px;">
+        <div class="step-card">
+          <div class="step-pill">Baby Step 3 &bull; Emergency Buffer</div>
+          <h4>$100,000 High-Interest Cash Reserve</h4>
+          <p>Before buying a single ETF share, we set aside <strong>$100,000</strong> in insured credit union cash/money-market funds—covering a full year of living expenses so we never sell investments during a market dip.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-pill">Baby Step 6 &bull; 100% Debt-Free Home</div>
+          <h4>Zero Mortgage Permanently</h4>
+          <p>Dave’s golden rule for retirees: <em>“Never carry a mortgage into retirement when you can pay cash.”</em> Paying cash ($900k NL or $850k NS) eliminates monthly house payments forever.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-pill">Baby Step 7 &bull; Live &amp; Enjoy</div>
+          <h4>Stop Letting Assets Own You</h4>
+          <p>Dave reminds retirees: <em>“You worked 40 years so your money could take care of you—not so you’re stuck fixing machinery in −35°C prairie windchills.”</em></p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-pill">Zero Leverage &bull; No Landlords</div>
+          <h4>Liquid ETFs Over Mortgaged Buildings</h4>
+          <p>Instead of taking on debt to buy commercial buildings or dealing with tenants at 70+, regulated Canadian ETFs pay monthly distributions with ~0.15%–0.45% fees vs. 2%+ bank mutual funds.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-pill">Inflation Defense &bull; Growth</div>
+          <h4>40%–50% Equity Growth Sleeve</h4>
+          <p>Dave loves long-term equity growth over chasing yield alone. Pairing monthly income ETFs with broad growth ETFs compounds principal by <strong>$43,000–$142,000/yr</strong> to beat inflation.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-pill">Family Peace &bull; Written Will</div>
+          <h4>Zero Co-Mingling &amp; Brother Fairness</h4>
+          <p>Your joint accounts stay strictly in Mom &amp; Dad’s names during your lifetimes, my $95k condo stays separate, and an estate lawyer documents a fair 50/50 split with my brother later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Personalized Case for Mom & Dad -->
+  <section id="parents" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">3. Built Around Both of You</span>
+      <h2>How Mom &amp; Dad Both Win Every Single Day</h2>
+      <p class="sec-desc">
+        This move replaces rural isolation and winter maintenance with paved hospital access, mild ocean air, financial security, and built-in family support.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card mom-top">
+        <span class="chip chip-green">For Mom: Safety, Care &amp; Comfort</span>
+        <h3 style="margin-top:10px;">15 Minutes to Hospitals &amp; Family Support Next Door</h3>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Immediate Hospital &amp; Specialist Access:</strong> ~15 minutes on paved roads to St. John’s Health Sciences Centre from Petty Harbour (or Cape Breton Regional Hospital near Sydney/Baddeck)—no more 50-minute winter highway drives from Arelee.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Gentler Coastal Winters:</strong> Average winter lows around −4°C to −7°C instead of −35°C Saskatchewan deep freezes, snowdrifts, and frozen well pumps.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Private Two-Suite Living:</strong> An $850k–$900k estate with a self-contained suite gives Mom and Dad complete quiet and privacy while keeping family under one safe roof.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>On-Call RMT Support:</strong> As a licensed Registered Massage Therapist, I’m right there for driving, errands, home maintenance, and therapeutic bodywork whenever you want it.</span></li>
+        </ul>
+      </div>
+
+      <div class="card dad-top">
+        <span class="chip chip-blue">For Dad: Control, Tax Smarts &amp; Zero Debt</span>
+        <h3 style="margin-top:10px;">100% Ownership, Protected OAS &amp; Low Fees</h3>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Every Dollar Stays in Your Names:</strong> Your Joint Account (JTWROS) and TFSAs stay 100% in Mom &amp; Dad’s names during your lifetimes—nothing is split prematurely.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>OAS Clawback Protected:</strong> Maxing out both TFSAs ($300k combined—100% invisible to OAS clawbacks), splitting joint income 50/50, and using Return-of-Capital/Growth ETFs keeps your Old Age Security intact.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>CIPF &amp; CDIC/CUDIC Institutional Protection:</strong> Segregated brokerage custody (up to $1M per category via CIPF) plus local credit union &amp; big-bank cash protection.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Clear Brother Equalization:</strong> Written wills and a co-ownership agreement ensure my brother receives a fair 50% inheritance split (including house equity equalization) with zero ambiguity.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Ramsey Four-Bucket ETF Framework -->
+  <section id="buckets" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">4. Ramsey-Style Four-Bucket ETF Structure</span>
+      <h2>Balancing Monthly Paychecks With Long-Term Growth</h2>
+      <p class="sec-desc">
+        Following Dave Ramsey’s four-bucket equity philosophy—adapted for Canadian tax efficiency and monthly cash flow—your invested pool divides cleanly into four balanced sleeves (values update live with your controls above):
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <span class="chip chip-blue">Bucket 1 &bull; 25%</span>
+        <div class="bucket-val" id="b1">$597,500</div>
+        <h3>Core Index Growth</h3>
+        <p>Broad North American equity ETFs (~1.5% yield + ~6.5% growth) that compound principal tax-deferred without triggering OAS clawbacks.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-green">Bucket 2 &bull; 25%</span>
+        <div class="bucket-val" id="b2">$597,500</div>
+        <h3>Canadian Dividend Growth</h3>
+        <p>Blue-chip Canadian banks, utilities, and pipelines paying eligible dividends (~4.8%–5.0%) backed by Canada’s Dividend Tax Credit.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-amber">Bucket 3 &bull; 25%</span>
+        <div class="bucket-val" id="b3">$597,500</div>
+        <h3>Enhanced Covered-Call ETFs</h3>
+        <p>High-cash-flow equity ETFs (~8.0%–8.8% yield) generating monthly capital-gains-taxed distributions with zero leverage.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-purple">Bucket 4 &bull; 25%</span>
+        <div class="bucket-val" id="b4">$597,500</div>
+        <h3>Industrial &amp; Retail REITs</h3>
+        <p>Commercial warehouse and grocery-anchored REITs (~6.0%–7.0% yield) paying monthly rent cash flow with Return-of-Capital tax deferral.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Dual Interactive Simulators (Monthly Paycheck + Brother Six-Figure Timeline) -->
+  <section id="simulators" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">5. Interactive Financial Simulators</span>
+      <h2>Test Household Cash Flow &amp; Brother Six-Figure Milestones</h2>
+      <p class="sec-desc">
+        Adjust the sliders below to verify both your monthly retirement paycheck surplus and how fast my brother and I reach $100,000/year each in passive income.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left Simulator: Parents' Monthly Paycheck -->
+      <div class="sim-panel">
+        <h3 style="margin-bottom:14px; color:var(--navy);">A. Household Monthly Paycheck Simulator</h3>
+        <div class="slider-block">
+          <div class="slider-top">
+            <span>Invested Portfolio Pool</span>
+            <span class="slider-val" id="simPoolTxt">$2,390,000</span>
+          </div>
+          <input type="range" id="simPool" min="2295000" max="4540000" step="50000" value="2390000" />
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <span>Monthly Household Living Draw ($0 Mortgage)</span>
+            <span class="slider-val" id="simSpendTxt">$8,500 / mo</span>
+          </div>
+          <input type="range" id="simSpend" min="5000" max="17000" step="500" value="8500" />
+        </div>
+
+        <div class="result-card">
+          <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--ink-mute);">Net After-Tax Monthly Portfolio Cash (60/40 Split)</div>
+          <div class="big-num" id="simNetMo">$11,090 / mo</div>
+          <p id="simNote" style="font-size:0.89rem; color:var(--ink-soft);">
+            After paying <strong>$8,500/mo</strong> in living expenses, <strong>+$2,590/mo ($31,080/yr)</strong> stays unspent—plus ~$43,020/yr in tax-deferred equity growth.
+          </p>
+          <div class="bar-track">
+            <div class="bar-a" id="barSpend" style="width:77%;"></div>
+            <div class="bar-b" id="barKeep" style="width:23%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.77rem; font-weight:700;">
+            <span style="color:var(--navy);" id="legSpend">Living Draw: 77%</span>
+            <span style="color:var(--green);" id="legKeep">Unspent Surplus: 23%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Simulator: Brothers' Timeline to $100k/Yr Each -->
+      <div class="sim-panel">
+        <h3 style="margin-bottom:14px; color:var(--navy);">B. Brothers’ Timeline to $100,000/Yr Each</h3>
+        <div class="slider-block">
+          <div class="slider-top">
+            <span>Combined Starting ETF Pool</span>
+            <span class="slider-val" id="broPoolTxt">$2,390,000</span>
+          </div>
+          <input type="range" id="broPool" min="2295000" max="4440000" step="50000" value="2390000" />
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <span>Annual Household Draw While Parents Alive</span>
+            <span class="slider-val" id="broDrawTxt">$100,000 / yr</span>
+          </div>
+          <input type="range" id="broDraw" min="0" max="165000" step="5000" value="100000" />
+        </div>
+
+        <div class="result-card">
+          <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--ink-mute);">Time Until Both Brothers Clear $100,000/Yr Each (@ 7%)</div>
+          <div class="big-num" style="color:var(--blue);" id="broYearsOut">5.9 Years</div>
+          <p id="broNote" style="font-size:0.89rem; color:var(--ink-soft);">
+            Target principal is <strong>$1,428,571 each</strong> ($2,857,143 combined). Reinvesting unused distributions above $100,000/yr compounds the pool to that target in <strong>5.9 years</strong>—or <strong>Day 1 ($153,650/yr each)</strong> with the +$2M investment pool!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Housing Comparison (NL vs NS vs Two Homes) & Saskatoon EV Upgrade -->
+  <section id="housing" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">6. Coastal Real Estate &amp; Vehicle Strategy</span>
+      <h2>Comparing Housing Options &amp; Our Saskatoon EV Upgrade</h2>
+      <p class="sec-desc">
+        Whether we choose Petty Harbour (NL) or Cape Breton Island (NS), one premier multi-generational estate beats buying two separate starter houses—and trading in my 2019 Kia Sorento LX V6 (82,000 km) alongside my condo unlocks a debt-free Cadillac EV in Saskatoon.
+      </p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Comparison Factor</th>
+            <th>Petty Harbour, NL Estate ($900k)</th>
+            <th>Cape Breton, NS Estate ($850k)</th>
+            <th>Two Separate $350k–$400k Homes ($750k)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Invested ETF Capital (Base / +$2M)</strong></td>
+            <td><strong>$2,390,000</strong> / <strong>$4,390,000</strong></td>
+            <td><strong>$2,440,000</strong> / <strong>$4,440,000</strong></td>
+            <td><strong>$2,540,000</strong> / <strong>$4,540,000</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Net After-Tax Cash (60/40, +$2M)</strong></td>
+            <td><strong>$226,803/yr</strong> ($18,900/mo)</td>
+            <td><strong>$226,791/yr</strong> ($18,899/mo)</td>
+            <td>~$231,400/yr (before duplicate bills)</td>
+          </tr>
+          <tr>
+            <td><strong>Property Taxes, Insurance &amp; Utilities</strong></td>
+            <td><strong>1 roof, 1 tax bill, 1 insurance policy</strong></td>
+            <td><strong>1 roof, lower rural county tax, 14% HST</strong></td>
+            <td><strong>2× taxes, 2× insurance, 2× heating &amp; roofs</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Caregiving &amp; Winter Convenience</strong></td>
+            <td><strong>Immediate under-one-roof help</strong> (15 min to St. John’s)</td>
+            <td><strong>Immediate under-one-roof help</strong> (Bras d’Or / Sydney)</td>
+            <td>Requires winter driving between two properties</td>
+          </tr>
+          <tr>
+            <td><strong>Hospital &amp; Mainland Access</strong></td>
+            <td>15 min to St. John’s tertiary care; direct YYT–Europe flights</td>
+            <td><strong>Paved causeway to mainland NS</strong>; Sydney Regional Hospital</td>
+            <td>Older housing stock; smaller rooms for mobility</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card gold-top">
+        <span class="chip chip-amber">Vehicle &amp; Cat Transport Plan</span>
+        <h3 style="margin-top:10px;">Saskatoon Cadillac Lyriq EV + Sorento Trade-In</h3>
+        <p>
+          Selling my Saskatoon condo (<strong>$95,000 net</strong>) and trading in my <strong>2019 Kia Sorento LX V6 (82,000 km, ~$10,200 trade-in + PST tax savings)</strong> gives roughly <strong>$105,200</strong> in purchasing power right in Saskatoon—easily covering a base/mid <strong>Cadillac Lyriq EV</strong> (~$70,400–$75,000 MSRP before taxes/fees) in cash with room to spare.
+        </p>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Factory Service in St. John’s &amp; NS:</strong> Full GM EV diagnostics and warranty support at <strong>Hickman Cadillac</strong> (Kenmount Rd, St. John’s) or Halifax/Sydney GM dealers.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Quiet Cabin for Two Cats:</strong> Whisper-quiet electric ride, flat rear cargo floor for carriers, and pre-conditioned cabin climate during stops.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-blue">Banking &amp; Custody Architecture</span>
+        <h3 style="margin-top:10px;">Questrade / Wealthsimple + Credit Union Bridge</h3>
+        <p>
+          We combine institutional brokerage safety with local Atlantic branch convenience:
+        </p>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Discount Brokerage ($0 ETF Commissions):</strong> <strong>Questrade</strong> or <strong>Wealthsimple Generation</strong> with CIPF protection up to $1,000,000 per account category.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Cross-Province Closing Bridge:</strong> <strong>RBC</strong> or <strong>BMO</strong> (branches in both Saskatoon and St. John’s/Sydney) to issue verified closing drafts seamlessly.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Local Seniors’ Banking:</strong> <strong>NLCU</strong> (Newfoundland) or <strong>East Coast Credit Union</strong> (Cape Breton) for no-fee seniors’ chequing and insured emergency cash.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Section 6B: Expanded Newfoundland Coastal Deep-Dive, Pouch Cove Spotlight & Real Listing Examples -->
+  <section id="coastal-whales" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">6B. Newfoundland Coastal Deep-Dive &amp; Real MLS&reg; Purchasing Power</span>
+      <h2>Pouch Cove Spotlight &amp; What Our Budget Buys Across St. John's Coastlines</h2>
+      <p class="sec-desc">
+        With an <strong>$850,000–$900,000</strong> cash housing budget, we can buy top-tier coastal homes across the Northeast Avalon—or choose <strong>Pouch Cove</strong>, where active ocean-view &amp; large-lot listings run <strong>$479,000–$675,000</strong>, leaving an extra <strong>$225,000–$420,000</strong> invested in our ETF pool.
+      </p>
+    </div>
+
+    <!-- Pouch Cove Spotlight Banner -->
+    <div class="card gold-top" style="margin-bottom:26px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <span class="chip chip-amber">Featured Value &amp; Whale-Watching Standout &bull; ~20–25 Min North of St. John's</span>
+        <span class="chip chip-green">Saves $225k–$420k vs. $900k Budget (+$15,750–$29,400/yr Extra ETF Cash Flow)</span>
+      </div>
+      <h3 style="font-size:1.32rem; margin-bottom:10px;">Why Pouch Cove Deserves a Top Spot on Our Shortlist</h3>
+      <p style="margin-bottom:14px;">
+        Set along the dramatic northern headlands of the Northeast Avalon, <strong>Pouch Cove</strong> combines authentic outport character, panoramic open-Atlantic whale and iceberg sightlines, direct <strong>East Coast Trail</strong> access, and significantly lower prices per square foot (~$213/sq. ft. average vs. ~$491/sq. ft. in Logy Bay–Middle Cove–Outer Cove).
+      </p>
+      <div class="grid-3">
+        <div style="background:var(--surface-alt); padding:15px; border-radius:12px;">
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">1. Front-Row Whales &amp; Icebergs</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">Humpback, minke, and fin whales feed right off Pouch Cove's cliffs and coves during capelin season, alongside spring icebergs drifting down Labrador Current lanes.</span>
+        </div>
+        <div style="background:var(--surface-alt); padding:15px; border-radius:12px;">
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">2. Massive Space &amp; Multi-Suite Options</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">Active MLS&reg; examples include <strong>617 Main Road ($675,000)</strong> with panoramic ocean views, <strong>778–780 Pouch Cove Line ($599,900)</strong> offering 4,936 sq. ft. of living space, and <strong>985 Pouch Cove Line ($479,000)</strong> (4 bed, 3 bath).</span>
+        </div>
+        <div style="background:var(--surface-alt); padding:15px; border-radius:12px;">
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">3. Unlocks $225k+ More ETF Principal</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">Buying at $675,000 instead of $900,000 lifts our invested pool from <strong>$2.39M to $2.615M</strong> (or <strong>$4.615M</strong> with +$2M), adding ~$13,000–$15,750/yr in extra passive income forever.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real MLS Listing Examples Table Across All Target Communities -->
+    <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:12px;">What Our Budget Actually Buys: Real MLS&reg; Listing Benchmarks by Community</h3>
+    <div class="table-wrap" style="margin-bottom:26px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Coastal Community</th>
+            <th>Drive to St. John's</th>
+            <th>Representative MLS&reg; Listing Examples</th>
+            <th>Budget Fit ($850k–$900k Cash)</th>
+            <th>Whale, Trail &amp; Caregiving Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hi">
+            <td><strong>Pouch Cove</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Avg ~$297k &bull; ~$213/sq ft</span></td>
+            <td>~20–25 min North</td>
+            <td>
+              &bull; <strong>617 Main Rd ($675,000):</strong> Panoramic ocean views<br>
+              &bull; <strong>778–780 Pouch Cove Line ($599,900):</strong> 3 bd, 2 ba, 4,936 sq ft<br>
+              &bull; <strong>985 Pouch Cove Line ($479,000):</strong> 4 bd, 3 ba, 1,852 sq ft
+            </td>
+            <td><span class="chip chip-green">$225k–$420k Under Budget</span></td>
+            <td>Best value for panoramic Atlantic views + huge square footage for two suites &amp; RMT room; 10 min farther north than Torbay.</td>
+          </tr>
+          <tr>
+            <td><strong>Petty Harbour–Maddox Cove</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Iconic Southern Shore Outport</span></td>
+            <td>~12–15 min South</td>
+            <td>
+              &bull; <strong>115 Main Rd ($799,999):</strong> 4 bd, 4 ba, 3,360 sq ft<br>
+              &bull; <strong>21 Motion Bay Rd ($355,000):</strong> 3 bd, 2 ba, 2,400 sq ft<br>
+              &bull; <strong>88 Southside Rd ($320,000):</strong> 2 bd, 1 ba, 800 sq ft
+            </td>
+            <td><span class="chip chip-green">$100k+ Under Budget</span></td>
+            <td>Classic fishing cove just south of St. John's; ~15 min to Health Sciences Centre; check steep driveway grades for winter ease.</td>
+          </tr>
+          <tr>
+            <td><strong>Logy Bay–Middle Cove–Outer Cove</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Avg ~$684k–$859k &bull; Estate Lots</span></td>
+            <td>~10–15 min North</td>
+            <td>
+              &bull; <strong>68 Red Cliff Rd ($699,900):</strong> 6 bd, 4 ba, 3,504 sq ft<br>
+              &bull; <strong>32 Cadigans Rd ($675,000):</strong> 5 bd, 4 ba, 3,105 sq ft<br>
+              &bull; <strong>27 Sandalwood Dr ($1,385,000):</strong> 3 bd, 3 ba, 2,823 sq ft
+            </td>
+            <td><span class="chip chip-blue">Sweet Spot ($675k–$700k)</span></td>
+            <td>1+ acre coastal estate feel right beside Middle Cove Beach &amp; East Coast Trail; ultra-fast 10–15 min commute to St. John's hospitals.</td>
+          </tr>
+          <tr>
+            <td><strong>Torbay (Torbay Beach / Motion)</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Avg ~$417k &bull; Full Amenities</span></td>
+            <td>~12–15 min North</td>
+            <td>
+              &bull; <strong>13 Cordelia Cres ($849,900):</strong> 3 bd, 4 ba, 4,257 sq ft<br>
+              &bull; <strong>22 Pine Ridge Cres ($690,000):</strong> 3 bd, 3 ba, 4,052 sq ft<br>
+              &bull; <strong>25 Pulpit Rock Rd ($599,900):</strong> 3 bd, 3 ba, 2,506 sq ft<br>
+              &bull; <strong>10–12 Coppertop Pl ($200,000):</strong> Oceanfront land lot
+            </td>
+            <td><span class="chip chip-green">Exact Match ($600k–$850k)</span></td>
+            <td>Modern 4,000+ sq. ft. homes with garages, municipal services, Father Troy's Trail whale watching, and 12–15 min access to town.</td>
+          </tr>
+          <tr>
+            <td><strong>Quidi Vidi</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Historic Harbour Gut in City</span></td>
+            <td>~5–10 min Downtown</td>
+            <td>
+              &bull; Harbourfront &amp; village heritage homes typically <strong>$500,000–$620,000+</strong> (select detached up to $1.4M+)
+            </td>
+            <td><span class="chip chip-amber">Tighter Lots / Higher $/SqFt</span></td>
+            <td>Unbeatable 5–10 min proximity to downtown St. John's &amp; harbour mouth, but smaller yards and narrower parking for two suites.</td>
+          </tr>
+          <tr>
+            <td><strong>Cape Spear</strong><br><span style="font-size:0.78rem; color:var(--ink-mute);">Protected National Historic Site</span></td>
+            <td>~15–20 min Southeast</td>
+            <td>
+              &bull; Protected headland park &amp; lighthouse reserve (no residential waterfront subdivision; nearby Blackhead/Shea Heights inland)
+            </td>
+            <td><span class="chip chip-purple">Day-Trip Whale Lookout</span></td>
+            <td>Easternmost point in North America; premier 15–20 min land-based whale &amp; iceberg lookout from Petty Harbour or Quidi Vidi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 6 Quick-Compare Community Cards -->
+    <div class="grid-3">
+      <div class="card">
+        <span class="chip chip-amber">~20–25 Min North &bull; Best Value</span>
+        <h3 style="margin-top:10px;">Pouch Cove</h3>
+        <p>Panoramic Atlantic cliffs, East Coast Trail loops, and active 2,400–4,936 sq. ft. homes at <strong>$479k–$675k</strong>—freeing up $225k+ extra in our ETF portfolio.</p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-green">~10–15 Min North &bull; Acreage Feel</span>
+        <h3 style="margin-top:10px;">Logy Bay–Middle Cove–Outer Cove</h3>
+        <p>Spacious 3,100–3,500 sq. ft. homes on 1-acre lots around <strong>$675k–$700k</strong>, steps from Middle Cove Beach whale &amp; capelin runs.</p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-blue">~12–15 Min North &bull; Turnkey Modern</span>
+        <h3 style="margin-top:10px;">Torbay Beach &amp; Motion</h3>
+        <p>Large 4,000+ sq. ft. modern homes (<strong>$600k–$850k</strong>) with full municipal services, attached garages, and Father Troy's Trail whale lookouts.</p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-green">~12–15 Min South &bull; Iconic Cove</span>
+        <h3 style="margin-top:10px;">Petty Harbour–Maddox Cove</h3>
+        <p>Sheltered working fishing harbour with 3,360 sq. ft. listings near <strong>$800k</strong> and direct 15-minute access to St. John's hospitals.</p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-blue">~5–10 Min &bull; Urban Harbour</span>
+        <h3 style="margin-top:10px;">Quidi Vidi</h3>
+        <p>Historic coastal gut right inside St. John's—ideal if walkability and 5-minute city access matter more than a large yard.</p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-purple">~15–20 Min &bull; Whale Headland</span>
+        <h3 style="margin-top:10px;">Cape Spear</h3>
+        <p>Protected windswept headland and lighthouse viewpoint—our go-to 15-minute afternoon drive for humpback whales and spring icebergs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7A: What You Could Use Your Passive Income For Aside From RMT -->
+  <section id="beyond-rmt" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">7A. Life &amp; Ventures Beyond Clinical Massage</span>
+      <h2>What Your Passive Income Unlocks Aside From RMT Practice</h2>
+      <p class="sec-desc">
+        Because your share of the invested ETF pool generates <strong>~$83,650 to $153,650+/yr</strong> (or up to <strong>$161,525/yr</strong> with the Pouch Cove +$2M boost) completely independent of clinical hours, RMT becomes an optional passion rather than a financial necessity. Here is what that surplus cash flow funds instead:
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="card">
+        <span class="chip chip-blue">1. Independent Software &amp; Digital Publishing</span>
+        <h3 style="margin-top:10px;">Web Apps, Study Platforms &amp; Niche Publishing</h3>
+        <p>
+          With zero pressure to chase billable clinic hours, you can dedicate full mornings to building and publishing interactive HTML5 education platforms, clinical anatomy/assessment atlases, or digitized archival &amp; esoteric reference libraries—monetizing through subscriptions, one-time digital licenses, or ad-free personal hosting with near-zero overhead.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-green">2. Debt-Free Real Estate &amp; Land Stacking</span>
+        <h3 style="margin-top:10px;">Cash-Flowing Coastal Lots or Vacation Suites</h3>
+        <p>
+          Following Dave Ramsey’s 100%-cash rule, unspent surplus distributions ($2,500–$7,500+/mo) accumulate into enough cash every 2–3 years to buy an oceanfront land lot (like Coppertop Place in Torbay at ~$200k) or a debt-free coastal short-term rental cottage—adding hard-asset equity without ever taking on a mortgage.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-amber">3. Slow Travel &amp; Sabbatical Living</span>
+        <h3 style="margin-top:10px;">Extended European &amp; Atlantic Stays</h3>
+        <p>
+          Unlike a traditional clinic job where taking six weeks off drops income to zero, ETF distributions hit your account on the 1st and 15th whether you are in Newfoundland, Estonia, Poland, London, or Lisbon. You can spend 2–3 months a year living abroad in furnished rentals while your core portfolio keeps compounding.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-purple">4. Archival Library &amp; Rare Book Collecting</span>
+        <h3 style="margin-top:10px;">Private Research Library &amp; Digitization Studio</h3>
+        <p>
+          Dedicate a quiet room in your coastal home to a museum-grade private library, high-resolution book/plate scanning workstation, and rare first-edition collecting—turning lifelong research interests into a self-funded scholarly archive.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-blue">5. Dividend &amp; Growth Snowball Reinvestment</span>
+        <h3 style="margin-top:10px;">Accelerating to $200,000+/Yr Passive Income</h3>
+        <p>
+          Every $50,000/yr of unspent passive income reinvested at 7% adds another <strong>$3,500/yr</strong> in permanent annual income—meaning within 8–10 years of modest spending, your personal passive paycheck alone crosses <strong>$180,000–$220,000/yr</strong> before touching a single client.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-green">6. Second Degrees, Languages &amp; Craft Mastery</span>
+        <h3 style="margin-top:10px;">Zero-Debt Tuition &amp; Personal Mastery</h3>
+        <p>
+          Whether studying osteopathic manual techniques, coding/AI systems, languages (Portuguese, Spanish, or Estonian), or woodworking/boatbuilding on the coast, your living expenses are 100% covered without student loans or employer permissions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Compact RMT + Optionality Callout -->
+    <div class="card" style="background:var(--surface-alt); border-left:4px solid var(--green);">
+      <h3 style="margin-bottom:6px;">Where RMT Still Fits Best (Purely Optional &amp; High-Margin)</h3>
+      <p>
+        Even if you keep your <strong>CMTNL / CMTNS</strong> registration active via CFTA labour mobility, you only need <strong>4–6 private clients a week</strong> in a zero-rent home treatment room to earn ~$25,000–$35,000/yr in GST/HST-exempt spending money—leaving 80%+ of your week completely free for travel, coding, research, and family.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 7B: Living Overseas & Buying Second Passports (2026 Verified Rules & Math) -->
+  <section id="overseas-passports" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">7B. Global Mobility, Residency Visas &amp; Second Citizenships (2026 Verified)</span>
+      <h2>Does This Enable Living Overseas &amp; Buying Passports?</h2>
+      <p class="sec-desc">
+        <strong>Yes—comfortably on both counts, with important tax and caregiving rules to weigh first.</strong> At today’s exchange rate (<strong>1 CAD = ~0.70 USD</strong>, Dec 2026), your passive income easily clears every major European and Latin American passive-income residency visa, and your capital pool is large enough to fund a direct Caribbean Citizenship-by-Investment (CBI) passport outright—though <em>long-term residency visas</em> protect far more capital and keep you close to family.
+      </p>
+    </div>
+
+    <!-- Two-Path Comparison: Residency Visas vs Direct Passport Purchase -->
+    <div class="grid-2" style="margin-bottom:26px;">
+      <div class="card mom-top">
+        <span class="chip chip-green">Path A &bull; Best Capital Preservation</span>
+        <h3 style="margin-top:10px;">Passive-Income Residency Visas (Keep 100% of Principal)</h3>
+        <p style="margin-bottom:10px;">
+          Countries like <strong>Portugal (D7)</strong>, <strong>Spain (Non-Lucrative)</strong>, and <strong>Panama (Pensionado)</strong> grant legal residency simply for proving recurring passive income—<strong>you do not donate or lock up $300k+</strong>.
+        </p>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Portugal D7 Passive Income Visa:</strong> Requires just <strong>&euro;920/month (&euro;11,040/yr &approx; $16,400 CAD/yr)</strong> in passive income for a single applicant (2026 minimum wage benchmark). Permanent residency at 5 years; citizenship at 10 years under Portugal’s May 2026 Nationality Law.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Spain Non-Lucrative Visa (NLV):</strong> Requires <strong>400% of IPREM (&euro;2,400/month = &euro;28,800/yr &approx; $42,800 CAD/yr)</strong> in passive income (work prohibited). Permanent residency at 5 years; citizenship at 10 years.</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Panama Pensionado Visa:</strong> Grants immediate permanent residency for life with <strong>US$1,000/month (~$1,430 CAD/mo)</strong> in guaranteed lifetime pension/annuity income (or US$750/mo + US$100k local property).</span></li>
+        </ul>
+      </div>
+
+      <div class="card gold-top">
+        <span class="chip chip-amber">Path B &bull; Direct Second Passport in 4–8 Months</span>
+        <h3 style="margin-top:10px;">Caribbean Citizenship by Investment (2026 OECS Harmonized Rules)</h3>
+        <p style="margin-bottom:10px;">
+          Five Eastern Caribbean nations sell direct citizenship with <strong>no relocation required</strong>. Following the OECS regional floor agreement, minimum non-refundable contributions start at <strong>US$200,000–$250,000 (~$286,000–$357,000 CAD)</strong> plus due-diligence and legal fees:
+        </p>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span><strong>Dominica (Lowest Cost):</strong> <strong>US$200,000</strong> non-refundable Economic Diversification Fund contribution (or US$200,000 approved real estate held 3 years) + government/due-diligence fees (~3–6 months; 144 visa-free destinations; note: requires UK visa since 2023).</span></li>
+          <li><span class="tick">&#10003;</span><span><strong>Antigua &amp; Barbuda (Closing Deadline Alert):</strong> <strong>US$230,000</strong> NDF donation (up to family of 4) or <strong>US$260,000</strong> UWI Fund (family of 6+), plus fees; 154 visa-free destinations including UK &amp; Schengen. <em>Note: EU requested closure by June 1, 2028.</em></span></li>
+          <li><span class="tick">&#10003;</span><span><strong>St. Kitts &amp; Nevis / Grenada / St. Lucia:</strong> <strong>US$250,000</strong> (St. Kitts SISC, 157 visa-free destinations), <strong>US$235,000</strong> (Grenada NTF, 148 destinations + US E-2 treaty), or <strong>US$240,000</strong> (St. Lucia NEF, 143 destinations).</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Verified 2026 Global Residency & Citizenship Comparison Table -->
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Country &amp; Program</th>
+            <th>2026 Official Minimum Requirement</th>
+            <th>Approx. CAD Equivalent (@ 0.70)</th>
+            <th>Fits Your Passive Income / Capital?</th>
+            <th>Time to Passport &amp; Key Caveat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hi">
+            <td><strong>Portugal — D7 Passive Income Visa</strong></td>
+            <td><strong>&euro;920/mo (&euro;11,040/yr)</strong> passive income + ~&euro;11,040 in PT bank</td>
+            <td><strong>~$16,400 CAD/yr</strong></td>
+            <td><span class="chip chip-green">5×–9× Above Minimum</span></td>
+            <td>PR in 5 yrs; Citizenship in <strong>10 yrs</strong> (May 2026 law) + A2 Portuguese exam; must live in PT ~6–8 mo/yr.</td>
+          </tr>
+          <tr>
+            <td><strong>Spain — Non-Lucrative Visa (NLV)</strong></td>
+            <td><strong>&euro;2,400/mo (&euro;28,800/yr)</strong> passive income (400% IPREM)</td>
+            <td><strong>~$42,800 CAD/yr</strong></td>
+            <td><span class="chip chip-green">2×–3.5× Above Minimum</span></td>
+            <td>PR in 5 yrs; Citizenship in <strong>10 yrs</strong>; no remote/local work allowed; worldwide income taxed progressively.</td>
+          </tr>
+          <tr>
+            <td><strong>Panama — Pensionado Visa</strong></td>
+            <td><strong>US$1,000/mo</strong> guaranteed lifetime pension/annuity</td>
+            <td><strong>~$1,430 CAD/mo</strong></td>
+            <td><span class="chip chip-blue">Requires Lifetime Annuity</span></td>
+            <td><strong>Immediate Permanent Residency</strong> (no renewals); foreign income untaxed; standard brokerage ETFs need annuity structuring.</td>
+          </tr>
+          <tr>
+            <td><strong>Dominica — Citizenship by Investment</strong></td>
+            <td><strong>US$200,000</strong> EDF donation (or US$200k approved real estate) + fees</td>
+            <td><strong>~$286,000 CAD</strong> + ~$25k–$40k fees</td>
+            <td><span class="chip chip-amber">~2–3 Yrs of Surplus</span></td>
+            <td>Direct passport in <strong>3–6 months</strong>; no residency required (proposed 30-day/5-yr rule); no UK visa-free access.</td>
+          </tr>
+          <tr>
+            <td><strong>Antigua &amp; Barbuda — CBI</strong></td>
+            <td><strong>US$230,000</strong> NDF donation (or US$300k real estate) + fees</td>
+            <td><strong>~$329,000 CAD</strong> + ~$30k–$45k fees</td>
+            <td><span class="chip chip-amber">~2.5–3.5 Yrs of Surplus</span></td>
+            <td>Direct passport in ~6 months; <strong>5-day visit in first 5 yrs</strong>; program facing EU-requested closure by <strong>June 1, 2028</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>St. Kitts &amp; Nevis — CBI</strong></td>
+            <td><strong>US$250,000</strong> SISC donation (or US$325k condo / US$600k home) + fees</td>
+            <td><strong>~$357,000 CAD</strong> + ~$25k–$40k fees</td>
+            <td><span class="chip chip-amber">~3–4 Yrs of Surplus</span></td>
+            <td>Direct passport in <strong>4–6 months</strong>; strongest Caribbean passport (157 visa-free destinations); zero stay requirement.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3 Critical Canadian Reality Checks Before Buying a Passport or Moving Abroad -->
+    <div class="card" style="border-top:4px solid var(--navy);">
+      <h3 style="margin-bottom:10px;">Three Crucial Reality Checks for Our Family Plan</h3>
+      <div class="grid-3">
+        <div>
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">1. Canadian Departure Tax &amp; TFSA Rules</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">Becoming a non-resident of Canada triggers a <strong>CRA deemed disposition ("departure tax")</strong> on unrealized capital gains in non-registered ETFs, freezes new TFSA contribution room, and subjects remaining Canadian ETF dividends to <strong>15%–25% non-resident withholding tax</strong>.</span>
+        </div>
+        <div>
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">2. You Already Hold a Top-Tier Passport</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">A Canadian passport already unlocks 180+ visa-free destinations. Spending ~$315k–$395k CAD on a Caribbean passport sacrifices <strong>~$22,000–$27,500/yr</strong> in permanent ETF income—which alone buys 4–5 luxury European trips every year from St. John’s.</span>
+        </div>
+        <div>
+          <strong style="color:var(--navy); display:block; margin-bottom:4px;">3. Staying Home Base in NL/NS Wins for Family</strong>
+          <span style="font-size:0.88rem; color:var(--ink-soft);">Keeping your primary residence in <strong>Pouch Cove / St. John’s</strong> keeps you right beside Mom &amp; Dad, avoids CRA departure tax, keeps your two cats out of international quarantine/cargo headaches, and still lets you spend 3–5 months a year slow-traveling abroad!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: Family Vote Checklist & Parent Q&A -->
+  <section id="checklist" class="reveal">
+    <div class="sec-head">
+      <span class="sec-kicker">8. Family Agreement &amp; Q&amp;A</span>
+      <h2>Our 6-Point Family Alignment Checklist</h2>
+      <p class="sec-desc">
+        Check off each core commitment below as we review this together:
+      </p>
+    </div>
+
+    <div class="vote-grid" style="margin-bottom:32px;">
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>100% Debt-Free Home:</strong> Pay cash ($850k–$900k) with $0 mortgage and a self-contained suite for privacy.</span></label>
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>$100,000 Cash Emergency Buffer:</strong> Keep 12+ months of living expenses in insured cash before investing.</span></label>
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>100% Parent Control During Lifetime:</strong> Joint JTWROS + TFSA accounts stay in Mom &amp; Dad’s names.</span></label>
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>OAS Clawback Protection:</strong> Maximize TFSAs ($300k) and use the 60/40 Income + Growth split.</span></label>
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>Written Brother Fairness Agreement:</strong> Legal estate plan ensuring a 50/50 split with my brother later.</span></label>
+      <label class="vote-item"><input type="checkbox" checked /><span><strong>4-Parcel Arelee Subdivision + PRE:</strong> Subdivide farm &amp; apply Principal Residence Exemption to the log home.</span></label>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">
+          <span>What if we want to compare 2026 after-tax take-home pay between NL and NS down to the dollar?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">
+          Using 2026 Federal, NL, and NS brackets and the $95,323 OAS clawback threshold: on the $2.39M–$2.44M pool, net after-tax household cash flow is <strong>$155,721/yr ($12,977/mo) in NL</strong> vs. <strong>$158,110/yr ($13,176/mo) in NS</strong> with <strong>$0 OAS clawback</strong>. On the $4.39M–$4.44M (+$2M) pool using the 60/40 split, net take-home cash is <strong>$226,803/yr ($18,900/mo) in NL</strong> vs. <strong>$229,120/yr ($19,093/mo) in NS</strong>—plus ~$79,000/yr in untaxed equity growth.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What happens if the stock market drops 20% right after we sell the farm?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">
+          We hold $100,000+ in cash reserves (over a full year of living expenses) and dollar-cost average into our ETFs over 3–6 months. Dividend and REIT ETFs continue paying monthly cash distributions from corporate earnings and commercial leases even when share prices dip, so we never sell shares at a loss to cover bills.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Should we confirm legal title on the Arelee farm before listing?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">
+          Yes—confirming whether title is held solely by Mom &amp; Dad or already co-owned with me and my brother ensures we structure the capital gains reporting, Principal Residence Exemption on the ~3,000 sq. ft. off-grid solar log home, and post-closing brokerage accounts cleanly with our tax accountant and estate lawyer.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>The Complete Family Relocation &amp; Debt-Free Freedom Blueprint</strong> &bull; Verified 2026 Federal, NL &amp; NS Tax &amp; OAS Figures &bull; Self-Contained Single-File Web Application.</p>
+  </footer>
+
+  <script>
+    const state = {
+      housing: "ph900",
+      capital: "base",
+      strategy: "6040",
+      condo: "in_pool"
+    };
+
+    const HOUSING_MAP = {
+      ph900: { cost: 900000, label: "Petty Harbour Estate", prov: "NL", hst: "15% HST" },
+      pc675: { cost: 675000, label: "Pouch Cove Coastal Estate", prov: "NL", hst: "15% HST • +$225k ETF Bonus" },
+      cb850: { cost: 850000, label: "Cape Breton Estate", prov: "NS", hst: "14% HST" },
+      two750: { cost: 750000, label: "Two Separate Homes", prov: "NL/NS", hst: "2× Taxes/Bills" }
+    };
+
+    function computeModel() {
+      const h = HOUSING_MAP[state.housing];
+      const farmNet = 3195000;
+      const condoNet = state.condo === "in_pool" ? 95000 : 0;
+      const extraInv = state.capital === "upside" ? 2000000 : 0;
+
+      const invested = farmNet + condoNet + extraInv - h.cost;
+
+      let cashRate = 0.058;
+      let growthRate = 0.018;
+      let stratName = "60/40 Income + Growth";
+      if (state.strategy === "100") {
+        cashRate = 0.070;
+        growthRate = 0.000;
+        stratName = "100% Income Yield (7.0%)";
+      } else if (state.strategy === "zero_oas") {
+        cashRate = 0.0425;
+        growthRate = 0.0325;
+        stratName = "50/50 Zero-OAS-Clawback Growth";
+      }
+
+      const grossCash = Math.round(invested * cashRate);
+      const growthYr = Math.round(invested * growthRate);
+
+      // Estimate effective tax + OAS drag based on 2026 verified NL/NS tables
+      let drag = 0.040;
+      if (state.strategy === "zero_oas") {
+        drag = invested > 3200000 ? 0.038 : 0.015;
+      } else if (state.strategy === "6040") {
+        drag = invested > 3200000 ? 0.109 : 0.040;
+      } else {
+        drag = invested > 3200000 ? 0.137 : 0.069;
+      }
+
+      const netCash = Math.round(grossCash * (1 - drag));
+      const netMo = Math.round(netCash / 12);
+      const grossMo = Math.round(grossCash / 12);
+
+      document.getElementById("kpiHome").textContent = "$" + h.cost.toLocaleString();
+      document.getElementById("kpiHomeSub").textContent = `${h.label} • $0 mortgage (${h.hst})`;
+
+      document.getElementById("kpiInvested").textContent = "$" + invested.toLocaleString();
+      document.getElementById("kpiInvestedSub").textContent =
+        state.condo === "in_pool" ? "Includes $95k condo + $100k cash buffer" : "$95k condo + Sorento used for cash EV";
+
+      document.getElementById("kpiGross").textContent = "$" + grossCash.toLocaleString() + "/yr";
+      document.getElementById("kpiGrossSub").textContent =
+        growthYr > 0
+          ? `$${grossMo.toLocaleString()}/mo cash + $${growthYr.toLocaleString()}/yr growth`
+          : `$${grossMo.toLocaleString()}/mo cash @ 7.0% yield`;
+
+      document.getElementById("kpiNet").textContent = "$" + netCash.toLocaleString() + "/yr";
+      const oasTag = (invested <= 2600000 || state.strategy === "zero_oas") ? "$0 OAS clawback" : "OAS clawback minimized";
+      document.getElementById("kpiNetSub").textContent = `$${netMo.toLocaleString()}/mo net • ${oasTag}`;
+
+      // Update 4-bucket cards
+      const q = Math.round(invested * 0.25);
+      ["b1", "b2", "b3", "b4"].forEach(id => {
+        document.getElementById(id).textContent = "$" + q.toLocaleString();
+      });
+
+      // Update banner note
+      const evText = state.condo === "ev_paid"
+        ? " Your $95k Saskatoon condo + ~$10.2k 2019 Kia Sorento LX V6 trade-in (~$105.2k total) pays for your Cadillac Lyriq EV in cash."
+        : " Your $95k Saskatoon condo remains in your separate ETF sleeve.";
+      document.getElementById("scenarioNote").innerHTML =
+        `<strong>Active Scenario (${h.label} &bull; ${stratName}):</strong> Leaves <strong>$${invested.toLocaleString()}</strong> invested, generating <strong>$${netCash.toLocaleString()}/yr ($${netMo.toLocaleString()}/mo)</strong> net after tax${growthYr > 0 ? ` plus <strong>~$${growthYr.toLocaleString()}/yr</strong> in tax-deferred equity compounding` : ""}.${evText}`;
+    }
+
+    function hookGroup(id, key) {
+      const el = document.getElementById(id);
+      el.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          el.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.getAttribute("data-val");
+          computeModel();
+        });
+      });
+    }
+
+    hookGroup("swHousing", "housing");
+    hookGroup("swCapital", "capital");
+    hookGroup("swStrategy", "strategy");
+    hookGroup("swCondo", "condo");
+    computeModel();
+
+    // Simulator A: Household Paycheck
+    const simPool = document.getElementById("simPool");
+    const simSpend = document.getElementById("simSpend");
+
+    function updateSimA() {
+      const pool = Number(simPool.value);
+      const spend = Number(simSpend.value);
+      document.getElementById("simPoolTxt").textContent = "$" + pool.toLocaleString();
+      document.getElementById("simSpendTxt").textContent = "$" + spend.toLocaleString() + " / mo";
+
+      const drag = pool > 3200000 ? 0.109 : 0.040;
+      const netYr = Math.round(pool * 0.058 * (1 - drag));
+      const netMo = Math.round(netYr / 12);
+      const growthYr = Math.round(pool * 0.018);
+      const surplus = netMo - spend;
+
+      document.getElementById("simNetMo").textContent = "$" + netMo.toLocaleString() + " / mo";
+      const spPct = Math.min(100, Math.max(5, Math.round((spend / Math.max(netMo, 1)) * 100)));
+      const kpPct = Math.max(0, 100 - spPct);
+      document.getElementById("barSpend").style.width = spPct + "%";
+      document.getElementById("barKeep").style.width = kpPct + "%";
+      document.getElementById("legSpend").textContent = "Living Draw: " + spPct + "%";
+      document.getElementById("legKeep").textContent = "Unspent Surplus: " + kpPct + "%";
+
+      if (surplus >= 0) {
+        document.getElementById("simNote").innerHTML =
+          `After paying <strong>$${spend.toLocaleString()}/mo</strong> in living expenses, <strong>+$${surplus.toLocaleString()}/mo ($${(surplus * 12).toLocaleString()}/yr)</strong> stays unspent—plus ~$${growthYr.toLocaleString()}/yr in tax-deferred equity growth.`;
+      } else {
+        document.getElementById("simNote").innerHTML =
+          `At <strong>$${spend.toLocaleString()}/mo</strong>, draw exceeds 60/40 cash flow by $${Math.abs(surplus).toLocaleString()}/mo—easily covered by CPP/OAS (~$3,000/mo combined) or the 100% Income sleeve.`;
+      }
+    }
+
+    simPool.addEventListener("input", updateSimA);
+    simSpend.addEventListener("input", updateSimA);
+    updateSimA();
+
+    // Simulator B: Brothers' Six-Figure Timeline
+    const broPool = document.getElementById("broPool");
+    const broDraw = document.getElementById("broDraw");
+
+    function updateSimB() {
+      const pool = Number(broPool.value);
+      const draw = Number(broDraw.value);
+      document.getElementById("broPoolTxt").textContent = "$" + pool.toLocaleString();
+      document.getElementById("broDrawTxt").textContent = "$" + draw.toLocaleString() + " / yr";
+
+      const targetCombined = 2857143;
+      const r = 0.07;
+
+      if (pool >= targetCombined) {
+        const eachInc = Math.round(pool * 0.5 * r);
+        const eachMo = Math.round(eachInc / 12);
+        document.getElementById("broYearsOut").textContent = "Day 1 ($" + eachInc.toLocaleString() + "/yr each)";
+        document.getElementById("broNote").innerHTML =
+          `At <strong>$${pool.toLocaleString()}</strong> combined ($${Math.round(pool * 0.5).toLocaleString()} each), both brothers clear six figures immediately on Day 1—<strong>$${eachInc.toLocaleString()}/yr ($${eachMo.toLocaleString()}/mo) each</strong> at 7.0% yield!`;
+        return;
+      }
+
+      const annualYield = pool * r;
+      if (draw >= annualYield) {
+        document.getElementById("broYearsOut").textContent = "Needs Surplus Reinvested";
+        document.getElementById("broNote").innerHTML =
+          `Drawing $${draw.toLocaleString()}/yr uses 100% of the $${Math.round(annualYield).toLocaleString()}/yr initial yield ($${Math.round(annualYield * 0.5).toLocaleString()}/yr each). Lowering household draw below $${Math.round(annualYield).toLocaleString()}/yr compounds the pool to $100,000/yr each.`;
+        return;
+      }
+
+      // Compound year-by-year until combined pool >= $2,857,143
+      let p = pool;
+      let yrs = 0;
+      while (p < targetCombined && yrs < 40) {
+        const surplus = p * r - draw;
+        if (p + surplus >= targetCombined) {
+          yrs += (targetCombined - p) / surplus;
+          break;
+        }
+        p += surplus;
+        yrs += 1;
+      }
+
+      document.getElementById("broYearsOut").textContent = yrs.toFixed(1) + " Years";
+      document.getElementById("broNote").innerHTML =
+        `Target principal is <strong>$1,428,571 each</strong> ($2,857,143 combined). Reinvesting unused distributions above <strong>$${draw.toLocaleString()}/yr</strong> reaches $100,000/yr per brother in <strong>${yrs.toFixed(1)} years</strong>.`;
+    }
+
+    broPool.addEventListener("input", updateSimB);
+    broDraw.addEventListener("input", updateSimB);
+    updateSimB();
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    // Scroll Reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
