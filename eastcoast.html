@@ -1,1340 +1,1965 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portfolio, 4% Withdrawal Rate &amp; Economic Disaster Stress-Test Simulator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robertson Master Relocation, Wealth &amp; Crisis-Resilience Blueprint (2026–2040)</title>
 <style>
   :root {
     --bg: #f5f5f7;
-    --card: #ffffff;
-    --card-border: rgba(0, 0, 0, 0.08);
-    --text-primary: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --accent: #0071e3;
-    --accent-hover: #0077ed;
-    --green: #28a745;
-    --amber: #d97706;
-    --purple: #7c3aed;
-    --red: #dc2626;
-    --teal: #0d9488;
-    --track: #e5e5ea;
-    --pill-bg: #f2f2f7;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    --radius-lg: 20px;
-    --radius-md: 14px;
+    --surface: #ffffff;
+    --surface-alt: #fbfbfd;
+    --ink: #1d1d1f;
+    --ink-secondary: #515154;
+    --ink-muted: #86868b;
+    --accent: #0066cc;
+    --accent-soft: #e8f2ff;
+    --accent-hover: #004499;
+    --success: #1b873f;
+    --success-soft: #e6f6ec;
+    --warning: #b25900;
+    --warning-soft: #fff4e5;
+    --danger: #c92a2a;
+    --danger-soft: #ffe8e8;
+    --border: #d2d2d7;
+    --border-light: #e8e8ed;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.09);
     --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   * {
     box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
   }
 
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text-primary);
-    line-height: 1.5;
-    padding: 24px 16px 64px;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .container {
-    max-width: 1160px;
+  /* Layout Shell */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar Navigation */
+  .sidebar {
+    width: 290px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border-light);
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    padding: 0 10px 20px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 18px;
+  }
+
+  .brand-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .search-box {
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 9px 12px 9px 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .nav-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 12px 10px 6px;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .nav-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.25);
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(0,0,0,0.06);
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .nav-btn.active .nav-badge {
+    background: rgba(255,255,255,0.22);
+  }
+
+  .sidebar-footer {
+    margin-top: 22px;
+    padding: 14px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  /* Main Content Area */
+  .main-content {
+    flex: 1;
+    padding: 32px 40px 80px;
+    max-width: 1380px;
     margin: 0 auto;
   }
 
-  header {
-    margin-bottom: 24px;
+  .topbar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-light);
   }
 
-  .title-block h1 {
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: var(--bg);
+    border-color: var(--ink-muted);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  /* Sections / Views */
+  .view-section {
+    display: none;
+    animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #1d1d1f 0%, #2c3e50 100%);
+    color: #ffffff;
+    padding: 32px 36px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-banner .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64b5f6;
+    margin-bottom: 8px;
+  }
+
+  .hero-banner h1 {
     font-size: 28px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 6px;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
   }
 
-  .title-block p {
-    margin: 0;
-    color: var(--text-secondary);
+  .hero-banner p {
     font-size: 15px;
+    color: #d2d2d7;
+    max-width: 860px;
   }
 
-  .preset-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: #e9e9ee;
-    padding: 5px;
-    border-radius: 14px;
-  }
-
-  .preset-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .preset-btn:hover {
-    color: var(--text-primary);
-  }
-
-  .preset-btn.active {
-    background: var(--card);
-    color: var(--text-primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  }
-
-  .grid-main {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-
-  @media (max-width: 920px) {
-    .grid-main {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    box-shadow: var(--shadow);
-  }
-
-  .card-title {
-    font-size: 17px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .control-group {
-    margin-bottom: 18px;
-  }
-
-  .control-group:last-child {
-    margin-bottom: 0;
-  }
-
-  .control-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 7px;
-    gap: 8px;
-  }
-
-  .control-label {
-    font-size: 13px;
-    font-weight: 550;
-    color: var(--text-primary);
-  }
-
-  .control-value {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-  }
-
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--track);
-    outline: none;
-    cursor: pointer;
-  }
-
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 2px solid var(--accent);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-    transition: transform 0.12s ease;
-  }
-
-  input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.08);
-  }
-
-  .mode-toggle {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: var(--pill-bg);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-  }
-
-  .mode-btn {
-    border: none;
-    background: transparent;
-    padding: 8px 10px;
-    border-radius: 9px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .mode-btn.active {
-    background: #ffffff;
-    color: var(--text-primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-
+  /* Cards & Grids */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  @media (max-width: 720px) {
-    .kpi-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
   }
 
   .kpi-card {
-    background: var(--pill-bg);
+    background: var(--surface);
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    padding: 14px 16px;
-    transition: transform 0.2s ease;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   .kpi-label {
     font-size: 12px;
-    font-weight: 550;
-    color: var(--text-secondary);
-    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
   }
 
-  .kpi-val {
-    font-size: 20px;
+  .kpi-value {
+    font-size: 26px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+    color: var(--ink);
   }
 
+  .kpi-value.positive { color: var(--success); }
+  .kpi-value.accent { color: var(--accent); }
+  .kpi-value.warning { color: var(--warning); }
+  .kpi-value.danger { color: var(--danger); }
+
   .kpi-sub {
-    font-size: 11.5px;
-    color: var(--text-secondary);
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin-top: 6px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .card-subtitle {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
     margin-top: 3px;
   }
 
-  .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 650;
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
   }
 
-  .badge-safe { background: rgba(40, 167, 69, 0.14); color: #1e7e34; }
-  .badge-mod { background: rgba(217, 119, 6, 0.14); color: #b45309; }
-  .badge-high { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 12px;
-    font-size: 12.5px;
-    color: var(--text-secondary);
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
   }
 
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-weight: 550;
-  }
-
-  .swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .chart-wrap {
-    position: relative;
-    width: 100%;
-    height: 320px;
-  }
-
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .tooltip {
-    position: absolute;
-    pointer-events: none;
-    background: rgba(29, 29, 31, 0.94);
-    color: #fff;
-    padding: 10px 13px;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.5;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    opacity: 0;
-    transition: opacity 0.12s ease;
-    z-index: 10;
-    min-width: 215px;
-  }
-
+  /* Tables */
   .table-wrap {
-    margin-top: 20px;
     overflow-x: auto;
+    margin: 12px 0;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
   }
 
   th, td {
-    text-align: right;
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  }
-
-  th:first-child, td:first-child {
+    padding: 12px 14px;
     text-align: left;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
   }
 
   th {
-    font-weight: 650;
-    color: var(--text-secondary);
+    background: var(--surface-alt);
+    font-weight: 600;
+    color: var(--ink-secondary);
     font-size: 12px;
-    background: #fafafa;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   tr:hover td {
-    background: #f9f9fb;
+    background: #fafafc;
   }
 
-  .footer-note {
-    margin-top: 14px;
-    font-size: 12px;
-    color: var(--text-secondary);
+  .num {
+    font-family: var(--font-mono);
+    text-align: right;
+    white-space: nowrap;
   }
 
-  .divider {
-    height: 1px;
-    background: rgba(0, 0, 0, 0.07);
-    margin: 16px 0;
-  }
-
-  /* Economic Disaster Section Styling */
-  .disaster-section {
-    margin-top: 32px;
-  }
-
-  .section-header-banner {
-    background: linear-gradient(135deg, #1d1d1f 0%, #2c2c30 100%);
-    color: #ffffff;
-    border-radius: var(--radius-lg);
-    padding: 26px 28px;
-    margin-bottom: 20px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .section-header-banner h2 {
-    margin: 0 0 6px;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .section-header-banner p {
-    margin: 0;
-    color: #d1d1d6;
-    font-size: 14.5px;
-    max-width: 720px;
-  }
-
-  .crisis-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .crisis-tab {
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: var(--card);
-    color: var(--text-primary);
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-  }
-
-  .crisis-tab:hover {
-    border-color: var(--accent);
-  }
-
-  .crisis-tab.active {
-    background: var(--text-primary);
-    color: #ffffff;
-    border-color: var(--text-primary);
-  }
-
-  .crisis-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-
-  @media (max-width: 860px) {
-    .crisis-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .impact-box {
-    background: var(--pill-bg);
-    border-radius: var(--radius-md);
-    padding: 16px 18px;
-    margin-bottom: 12px;
-    border-left: 4px solid var(--accent);
-  }
-
-  .impact-box.warn { border-left-color: var(--amber); }
-  .impact-box.danger { border-left-color: var(--red); }
-  .impact-box.safe { border-left-color: var(--green); }
-
-  .impact-box h4 {
-    margin: 0 0 5px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .impact-box p {
-    margin: 0;
-    font-size: 13px;
-    color: #3a3a3c;
-  }
-
-  .playbook-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 20px;
-  }
-
-  @media (max-width: 900px) {
-    .playbook-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .playbook-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
-
-  .playbook-step {
+  /* Pills & Tags */
+  .pill {
     display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    background: rgba(0, 113, 227, 0.1);
     padding: 3px 9px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
   }
 
-  .playbook-card h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 700;
+  .pill-blue { background: var(--accent-soft); color: var(--accent); }
+  .pill-green { background: var(--success-soft); color: var(--success); }
+  .pill-amber { background: var(--warning-soft); color: var(--warning); }
+  .pill-red { background: var(--danger-soft); color: var(--danger); }
+
+  /* Interactive Sliders & Form Controls */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    background: var(--surface-alt);
+    padding: 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    margin-bottom: 20px;
   }
 
-  .playbook-list {
-    margin: 0;
-    padding-left: 18px;
+  .control-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .control-item span.val {
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
     font-size: 13.5px;
-    color: #3a3a3c;
+    background: var(--surface);
   }
 
-  .playbook-list li {
-    margin-bottom: 8px;
+  /* SVG Chart Container */
+  .chart-container {
+    width: 100%;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin: 14px 0;
   }
 
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12.5px;
+    margin-top: 10px;
+    color: var(--ink-secondary);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    font-size: 13.8px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .callout.success { border-left-color: var(--success); background: var(--success-soft); }
+  .callout.warning { border-left-color: var(--warning); background: var(--warning-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* Interactive Checklists */
   .checklist-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: var(--pill-bg);
-    border-radius: 10px;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
     margin-bottom: 8px;
+    background: var(--surface);
+    transition: background 0.15s ease;
     cursor: pointer;
-    font-size: 13.5px;
+  }
+
+  .checklist-item:hover {
+    background: var(--surface-alt);
   }
 
   .checklist-item input[type="checkbox"] {
-    margin-top: 3px;
-    width: 16px;
-    height: 16px;
-    accent-color: var(--green);
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--success);
     cursor: pointer;
   }
 
-  .checklist-item.checked span {
+  .checklist-item.done .chk-title {
     text-decoration: line-through;
-    color: var(--text-secondary);
+    color: var(--ink-muted);
+  }
+
+  .chk-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .chk-meta {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  /* Decision Matrix Scorebars */
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border-light);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  /* Accordion */
+  details {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: var(--surface-alt);
+  }
+
+  summary {
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  details[open] summary {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* Print Styles */
+  @media print {
+    .sidebar, .topbar-actions, .controls-grid { display: none !important; }
+    .main-content { padding: 0; max-width: 100%; }
+    .view-section { display: block !important; page-break-after: always; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 960px) {
+    .app-shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .main-content { padding: 20px; }
+    .grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="title-block">
-      <h1>Per-Brother Income &amp; 4% Withdrawal Rate Simulator</h1>
-      <p>50/50 split comparison across fixed living draws, 4.0% safe withdrawal rule, and full DRIP compounding</p>
+
+<div class="app-shell">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-eyebrow">Master Strategic Dossier</div>
+      <div class="brand-title">Robertson Relocation, Wealth &amp; Resilience Blueprint</div>
+      <div class="brand-sub">Saskatoon / Arelee, SK &rarr; St. John&rsquo;s / Avalon, NL (2026&ndash;2040)</div>
     </div>
-    <div class="preset-bar" role="group" aria-label="Scenario Presets">
-      <button class="preset-btn active" data-preset="baseline">Baseline ($2.39M)</button>
-      <button class="preset-btn" data-preset="swr4">4% Rule Focus ($2.39M)</button>
-      <button class="preset-btn" data-preset="expanded">Expanded (+$2M → $4.39M)</button>
+
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="globalSearch" placeholder="Filter sections, tax rules, ETFs, towns..." oninput="filterContent(this.value)">
     </div>
-  </header>
 
-  <div class="grid-main">
-    <!-- Controls Panel -->
-    <section class="card" aria-label="Simulation Parameters">
-      <div class="card-title">
-        <span>Assumptions &amp; Draw Rule</span>
+    <div class="nav-group-label">Core Strategy Modules</div>
+    <button class="nav-btn active" onclick="switchView('exec', this)">
+      <span>&#127968;</span> Executive Master Plan
+      <span class="nav-badge">Overview</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('capital', this)">
+      <span>&#128200;</span> Capital &amp; ETF Simulator
+      <span class="nav-badge">Live Calc</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('disaster', this)">
+      <span>&#128737;&#65039;</span> Economic Disaster &amp; Resilience
+      <span class="nav-badge">Stress Test</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('tax', this)">
+      <span>&#128176;</span> 2026 Tax, OAS &amp; Estate Split
+      <span class="nav-badge">SK vs NL</span>
+    </button>
+
+    <div class="nav-group-label">Relocation &amp; Operations</div>
+    <button class="nav-btn" onclick="switchView('geo', this)">
+      <span>&#127754;</span> Geography, Real Estate &amp; Matrix
+      <span class="nav-badge">7 Options</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('rmt', this)">
+      <span>&#129658;</span> RMT Licensing &amp; Clinic Economics
+      <span class="nav-badge">CMTNL</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('healthcare', this)">
+      <span>&#129504;</span> Healthcare &amp; Psychiatric Access
+      <span class="nav-badge">St. John&rsquo;s</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('logistics', this)">
+      <span>&#128008;</span> Two-Cat Travel, Transit &amp; Ops
+      <span class="nav-badge">4,600 km</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('roadmap', this)">
+      <span>&#9989;</span> Master Execution Checklist
+      <span class="nav-badge" id="checklistBadge">0%</span>
+    </button>
+
+    <div class="sidebar-footer">
+      <strong>Offline Self-Contained Engine</strong><br>
+      All calculators, state persistence (<code>localStorage</code>), and scenario models run 100% locally in your browser with zero external dependencies.
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <span class="pill pill-blue">Verified 2026 Tax &amp; Regulatory Baseline</span>
+        <span class="pill pill-green">Debt-Free Cash Acquisition Architecture</span>
+        <span class="pill pill-amber">Severe Crisis Stress-Tested</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" onclick="exportStateJSON()">&#128190; Export Custom Parameters</button>
+        <button class="btn" onclick="resetAllState()">&#8634; Reset Defaults</button>
+        <button class="btn btn-primary" onclick="window.print()">&#128424; Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: EXECUTIVE MASTER PLAN                                       -->
+    <!-- =================================================================== -->
+    <section id="view-exec" class="view-section active">
+      <div class="hero-banner">
+        <div class="eyebrow">Integrated Multi-Generational Transition Blueprint</div>
+        <h1>From 1,100-Acre Prairie Landholding to a Debt-Free Coastal Estate &amp; Six-Figure ETF Engine</h1>
+        <p>This master operating document consolidates the equal division and monetization of the Arelee, Saskatchewan agricultural property (1,100 acres, three power-serviced sites, log farmhouse, heated Quonset shop) and Saskatoon condo equity into a debt-free residential and clinical footprint on Newfoundland&rsquo;s Avalon Peninsula (St. John&rsquo;s / Quidi Vidi / adjacent coastal coves), engineered for $100,000+/yr per-brother passive income, Registered Massage Therapist (RMT) clinical practice, two-cat relocation logistics, and sovereign-grade resilience during severe macroeconomic or systemic crises.</p>
       </div>
 
-      <div class="mode-toggle" role="group" aria-label="Primary Draw Mode">
-        <button class="mode-btn active" id="modeDollarBtn" type="button">Fixed Dollar Draw</button>
-        <button class="mode-btn" id="modePercentBtn" type="button">4.0% Rule (Custom %)</button>
-      </div>
-
-      <div class="control-group">
-        <div class="control-header">
-          <label class="control-label" for="capitalSlider">Combined Starting Pool</label>
-          <span class="control-value" id="capitalVal">$2,390,000</span>
-        </div>
-        <input type="range" id="capitalSlider" min="1500000" max="6500000" step="50000" value="2390000" />
-      </div>
-
-      <div class="control-group" id="dollarControlGroup">
-        <div class="control-header">
-          <label class="control-label" for="drawSlider">Combined Annual Household Draw</label>
-          <span class="control-value" id="drawVal">$100,000 / yr</span>
-        </div>
-        <input type="range" id="drawSlider" min="0" max="320000" step="5000" value="100000" />
-      </div>
-
-      <div class="control-group" id="percentControlGroup">
-        <div class="control-header">
-          <label class="control-label" for="swrSlider">Target Withdrawal Rate (%)</label>
-          <span class="control-value" id="swrVal">4.00%</span>
-        </div>
-        <input type="range" id="swrSlider" min="2.5" max="8.5" step="0.25" value="4.0" />
-      </div>
-
-      <div class="control-group">
-        <div class="control-header">
-          <label class="control-label" for="yieldSlider">Enhanced ETF Yield (%)</label>
-          <span class="control-value" id="yieldVal">7.00%</span>
-        </div>
-        <input type="range" id="yieldSlider" min="4.5" max="9.5" step="0.25" value="7.0" />
-      </div>
-
-      <div class="control-group">
-        <div class="control-header">
-          <label class="control-label" for="yearsSlider">Projection Horizon</label>
-          <span class="control-value" id="yearsVal">15 Years</span>
-        </div>
-        <input type="range" id="yearsSlider" min="5" max="25" step="1" value="15" />
-      </div>
-
-      <div class="divider"></div>
-      <div style="font-size: 12.5px; color: var(--text-secondary);">
-        <strong>4% Rule Benchmark:</strong> Drawing 4.0% of the active portfolio each year retains excess yield whenever ETF yield exceeds 4.0%, growing both principal and each brother's annual payout steadily over time.
-      </div>
-    </section>
-
-    <!-- Visualization & Metrics Panel -->
-    <section class="card">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Day 1 Draw Each (4% Rule)</div>
-          <div class="kpi-val" id="kpi4PctEach">$47,800</div>
-          <div class="kpi-sub" id="kpi4PctCombined">$95,600 combined/yr</div>
+          <div class="kpi-label">Base Combined ETF Pool</div>
+          <div class="kpi-value accent">$2,390,000</div>
+          <div class="kpi-sub">$1,195,000 per brother (50/50 split) after debt-free NL real estate purchase</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Effective Fixed Draw Rate</div>
-          <div class="kpi-val" id="kpiEffRate">4.18%</div>
-          <div class="kpi-sub" id="kpiRateBadge"><span class="badge badge-safe">≤ 4.25% Safe Zone</span></div>
+          <div class="kpi-label">Expanded Pool Scenario (+$2M)</div>
+          <div class="kpi-value positive">$4,390,000</div>
+          <div class="kpi-sub">$2,195,000 each &rarr; $153,650/yr per brother at 7.0% yield from Day 1</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label" id="kpiEnd4Label">Year 15 Draw Each (4.0% Rule)</div>
-          <div class="kpi-val" id="kpiEnd4Val">$74,471</div>
-          <div class="kpi-sub" id="kpiEnd4Pool">Pool: $3,723,542</div>
+          <div class="kpi-label">Time to $100k/Yr Each (Base)</div>
+          <div class="kpi-value">~5.2 Years</div>
+          <div class="kpi-sub">With $100k/yr household draw &amp; surplus DRIP; ~2.7 yrs at 100% DRIP</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label" id="kpiEndFixedLabel">Year 15 Yield Each (Fixed Draw)</div>
-          <div class="kpi-val" id="kpiEndFixedVal">$105,693</div>
-          <div class="kpi-sub" id="kpiSixFigYear">Hits $100k each: Year 14</div>
+          <div class="kpi-label">2026 SK vs NL Top Tax Spread</div>
+          <div class="kpi-value warning">+7.30% in NL</div>
+          <div class="kpi-sub">47.50% SK vs 54.80% NL ordinary; mitigated via TFSA, ROC &amp; Corp HoldCo</div>
         </div>
       </div>
 
-      <div class="legend">
-        <div class="legend-item"><span class="swatch" style="background:#0071e3;"></span>Fixed Dollar Draw Strategy (Per Brother)</div>
-        <div class="legend-item"><span class="swatch" style="background:#28a745;"></span>4.0% Withdrawal Rate Strategy (Per Brother)</div>
-        <div class="legend-item"><span class="swatch" style="background:#7c3aed;"></span>100% DRIP / $0 Draw (Per Brother)</div>
-        <div class="legend-item"><span class="swatch" style="background:#d97706;"></span>$100,000/Yr Six-Figure Benchmark</div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Strategic Architecture: The Five Pillars of the Relocation</div>
+            <div class="card-subtitle">How land liquidation, passive income engineering, clinical RMT mobility, and crisis resilience interlock</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Pillar 1 &bull; Asset Conversion</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Arelee Land &amp; Saskatoon Liquidity</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Execute an equal 50/50 division and sale of the 1,100-acre Arelee agricultural property (three power-serviced sites, log farmhouse, heated Quonset shop) alongside Saskatoon condo liquidation. Use the <strong>Qualified Farm Property (QFP) Lifetime Capital Gains Exemption ($1,250,000 per individual)</strong> where eligible to shelter land appreciation tax-free before deploying net cash into income-generating ETFs.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Pillar 2 &bull; Debt-Free Coastal Base</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">St. John&rsquo;s / Avalon Acquisition</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Purchase a detached home or oceanfront property in St. John&rsquo;s, Quidi Vidi, Torbay, Logy Bay-Middle Cove-Outer Cove, or Portugal Cove-St. Philip&rsquo;s <strong>100% in cash ($0 mortgage)</strong>. Eliminating debt service insulates household cash flow against interest-rate spikes, banking freezes, and deflationary or stagflationary shocks.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-amber" style="margin-bottom:8px;">Pillar 3 &bull; Six-Figure Cash Flow</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Enhanced-Yield ETF Engine</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Deploy the $2,390,000 base pool (or $4,390,000 expanded pool) at a blended ~7.0% yield. Reinvesting surplus distributions above living expenses scales the combined principal past the <strong>$2,857,143 threshold</strong> ($1,428,571 each), locking in $100,000+/yr per brother with zero reliance on active labor.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Pillar 4 &bull; Clinical Portability</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">RMT Career &amp; CMTNL Pathway</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Complete Axiom Career College RMT training in Saskatoon, then register with the <strong>College of Massage Therapists of Newfoundland and Labrador (CMTNL)</strong>. Because Saskatchewan is unregulated while NL is regulated, plan early for CMTNL initial registration requirements (recognized diploma verification, CMTNL exams, Jurisprudence exam, NLMTA membership, and $3M+ liability insurance).</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-red" style="margin-bottom:8px;">Pillar 5 &bull; Crisis &amp; Disaster Fortification</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Systemic Collapse &amp; Grid Resilience</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Address the specific trade-offs between an isolated Saskatchewan farm and a coastal Avalon property during a severe global economic disaster: island ferry/supply-chain bottlenecks vs. marine protein access, woodstove/heat-pump + generator/solar hybrid microgrids, low violent/gang density, and multi-currency/hard-asset liquidity buffers.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Pillar 6 &bull; Healthcare &amp; Two-Cat Ops</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Specialist Care &amp; Feline Transit</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Leverage St. John&rsquo;s higher psychiatrist-per-capita concentration, the new Mental Health and Addictions Centre tertiary beds, and Memorial University pipelines, while executing a stress-minimized two-cat relocation protocol (Air Canada/PAL cabin vs. climate-controlled overland + Marine Atlantic North Sydney&ndash;Argentia ferry).</p>
+          </div>
+        </div>
       </div>
 
-      <div class="chart-wrap">
-        <canvas id="trajectoryChart"></canvas>
-        <div class="tooltip" id="chartTooltip"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Master Comparison: Status Quo (SK) vs. Core Plan (St. John&rsquo;s / Avalon) vs. Hybrid Hold Strategy</div>
+            <div class="card-subtitle">Evaluating full liquidation against retaining partial Saskatchewan farmland or phased relocation</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategic Dimension</th>
+                <th>Option A: Full Liquidation &rarr; St. John&rsquo;s / Avalon (Recommended)</th>
+                <th>Option B: Hybrid (Sell Condo + Partial Land, Keep 1 Arelee Site)</th>
+                <th>Option C: Alternative Coastal (Cape Breton / NS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Liquid ETF Capital Pool</strong></td>
+                <td class="num"><strong>$2,390,000 &ndash; $4,390,000</strong></td>
+                <td class="num">$1,450,000 &ndash; $2,100,000</td>
+                <td class="num">$2,450,000 &ndash; $4,450,000</td>
+              </tr>
+              <tr>
+                <td><strong>Years to $100k/Yr Each (@ 7%)</strong></td>
+                <td><strong>0 to 5.2 years</strong> (Immediate if +$2M added)</td>
+                <td>9.5 to 14.0 years (slower compounding)</td>
+                <td>0 to 4.8 years</td>
+              </tr>
+              <tr>
+                <td><strong>Housing &amp; Debt Profile</strong></td>
+                <td>100% Cash purchase ($0 mortgage); detached or oceanfront Avalon</td>
+                <td>Two properties to maintain, insure, heat &amp; secure across 4,600 km</td>
+                <td>100% Cash purchase; lower entry price, higher property tax %</td>
+              </tr>
+              <tr>
+                <td><strong>RMT Regulation &amp; Demand</strong></td>
+                <td><strong>Regulated (CMTNL)</strong>; strong private-insurance direct billing in St. John&rsquo;s metro (pop. ~225k)</td>
+                <td>Split licensing/practice; seasonal disruption if commuting</td>
+                <td>Unregulated in NS (MTANS voluntary); lower population density in Cape Breton</td>
+              </tr>
+              <tr>
+                <td><strong>Psychiatric &amp; Tertiary Healthcare</strong></td>
+                <td><strong>Superior:</strong> St. John&rsquo;s tertiary hub, MUN Faculty of Medicine, higher psychiatrist/100k ratio</td>
+                <td>Split provincial health cards (MCP vs SK Health) creates continuity friction</td>
+                <td>Limited specialist access in Cape Breton; 4.5-hr drive to Halifax tertiary care</td>
+              </tr>
+              <tr>
+                <td><strong>Economic Disaster Resilience</strong></td>
+                <td>High social cohesion, low gang/violent crime, ocean food access; requires 90-day pantry + backup heat/power</td>
+                <td>Dual-base redundancy (prairie grain/well + coastal ocean), but high vulnerability to travel/fuel lockups</td>
+                <td>Similar maritime isolation to NL, slightly closer road link to mainland</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th>Combined Pool (Fixed Draw)</th>
-              <th>Fixed Draw / Brother</th>
-              <th>Combined Pool (4% Rule)</th>
-              <th>4% Rule Draw / Brother</th>
-              <th>100% DRIP Yield / Brother</th>
-            </tr>
-          </thead>
-          <tbody id="scheduleBody"></tbody>
-        </table>
-      </div>
-
-      <p class="footer-note">
-        *All figures reflect a 50/50 split between brothers before personal income taxes. Under the 4% rule, annual withdrawals equal the selected withdrawal rate multiplied by that year's starting combined balance, with any remaining ETF yield reinvested.
-      </p>
     </section>
-  </div>
 
-  <!-- ECONOMIC DISASTER & SEVERE DOWNTURN STRESS-TEST SECTION -->
-  <section class="disaster-section" aria-label="Economic Disaster Stress-Test and Contingency Plan">
-    <div class="section-header-banner">
-      <div>
-        <h2>Economic Disaster &amp; Systemic Shock Stress-Test</h2>
-        <p>How severe market crashes, prolonged stagflation, ETF distribution cuts, or currency/banking shocks affect a 50/50 shared capital pool—and concrete guardrails to survive intact.</p>
-      </div>
-      <div>
-        <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;font-size:12px;padding:6px 12px;">Interactive Crisis Simulator + Action Playbook</span>
-      </div>
-    </div>
-
-    <!-- Crisis Scenario Selector -->
-    <div class="crisis-tabs" role="group" aria-label="Economic Disaster Scenarios">
-      <button class="crisis-tab active" data-crisis="crash2008" type="button">1. 2008-Style Crash (-45% Equity / -25% Yield)</button>
-      <button class="crisis-tab" data-crisis="stagflation" type="button">2. 1970s Stagflation (9% Inflation + Flat Markets)</button>
-      <button class="crisis-tab" data-crisis="depression" type="button">3. Prolonged Depression (-55% Drop, 5-Yr Freeze)</button>
-      <button class="crisis-tab" data-crisis="cadShock" type="button">4. Canadian Banking / CAD Liquidity Freeze</button>
-    </div>
-
-    <div class="crisis-grid">
-      <!-- Crisis Interactive Chart & KPIs -->
+    <!-- =================================================================== -->
+    <!-- VIEW 2: INTERACTIVE CAPITAL & ETF SIMULATOR                         -->
+    <!-- =================================================================== -->
+    <section id="view-capital" class="view-section">
       <div class="card">
-        <div class="card-title">
-          <span id="crisisTitle">Scenario 1: 2008-Style Systemic Crash</span>
-          <span class="badge badge-high" id="crisisSeverityBadge">Severe Sequence Shock</span>
-        </div>
-        <p id="crisisSummary" style="font-size:13.5px;color:var(--text-secondary);margin-top:0;">
-          Models a sudden 45% portfolio drawdown in Year 1–2 paired with a 25% cut in enhanced ETF distributions (from 7.0% to 5.25%), followed by a gradual 4-year recovery.
-        </p>
-
-        <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
-          <div class="kpi-card">
-            <div class="kpi-label">Trough Pool Value (Worst Year)</div>
-            <div class="kpi-val" id="crisisTroughPool">$1,314,500</div>
-            <div class="kpi-sub" id="crisisTroughEach">$657,250 per brother</div>
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Per-Brother Passive Income &amp; Compounding Simulator</div>
+            <div class="card-subtitle">Model the $2,390,000 base pool, the $4,390,000 (+$2M) expanded pool, or any custom capital, yield, draw, and inflation trajectory</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Trough Annual Income Each (4% Guardrail)</div>
-            <div class="kpi-val" id="crisisTroughDraw">$32,863</div>
-            <div class="kpi-sub" id="crisisVsFixed">vs. $50,000 fixed draw (forced principal sale)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="applyPreset('base')">Preset: $2.39M Base</button>
+            <button class="btn" onclick="applyPreset('expanded')">Preset: $4.39M (+$2M)</button>
+            <button class="btn" onclick="applyPreset('crisis')">Preset: Crisis Stagflation (5.25%)</button>
           </div>
         </div>
 
-        <div class="legend">
-          <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span>Fixed $100k/yr Draw Pool (Erodes Principal)</div>
-          <div class="legend-item"><span class="swatch" style="background:#28a745;"></span>4% Dynamic Guardrail Pool (Preserves Recovery)</div>
-          <div class="legend-item"><span class="swatch" style="background:#0d9488;"></span>4% Guardrail + 2-Yr Cash Buffer Pool</div>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Combined Starting Pool <span class="val" id="lblCapital">$2,390,000</span></label>
+            <input type="range" id="simCapital" min="1500000" max="6500000" step="50000" value="2390000" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Household Annual Draw <span class="val" id="lblDraw">$100,000</span></label>
+            <input type="range" id="simDraw" min="0" max="300000" step="5000" value="100000" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Enhanced ETF Yield (%) <span class="val" id="lblRate">7.00%</span></label>
+            <input type="range" id="simRate" min="4.0" max="10.0" step="0.25" value="7.0" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Projection Horizon (Years) <span class="val" id="lblYears">12 yrs</span></label>
+            <input type="range" id="simYears" min="5" max="25" step="1" value="12" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Annual Draw Inflation (%) <span class="val" id="lblInf">2.0%</span></label>
+            <input type="range" id="simInf" min="0" max="6.0" step="0.5" value="2.0" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>RMT Net Income Supplement (/yr) <span class="val" id="lblRmt">$0</span></label>
+            <input type="range" id="simRmt" min="0" max="120000" step="5000" value="0" oninput="updateSim()">
+          </div>
         </div>
 
-        <div class="chart-wrap" style="height: 250px;">
-          <canvas id="crisisChart"></canvas>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Day 1 Income Each (50% Split)</div>
+            <div class="kpi-value accent" id="outDay1">$83,650</div>
+            <div class="kpi-sub" id="outDay1Sub">$167,300 combined gross distribution</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Crossing $100k/Yr Each</div>
+            <div class="kpi-value positive" id="outCrossYear">Year 5.2</div>
+            <div class="kpi-sub" id="outTargetCap">Target pool: $2,857,143 ($1,428,571 each)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Year-N Income Each (With Draw)</div>
+            <div class="kpi-value" id="outEndPartial">$128,410</div>
+            <div class="kpi-sub" id="outEndPool">Ending combined pool: $3,668,850</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Year-N Income Each (100% DRIP)</div>
+            <div class="kpi-value positive" id="outEndFull">$188,396</div>
+            <div class="kpi-sub" id="outEndFullPool">Full DRIP pool: $5,382,740</div>
+          </div>
         </div>
-        <p class="footer-note" id="crisisChartNote">
-          *Notice how continuing a rigid $100,000/yr combined draw during a 45% crash forces selling ETF shares at bottom prices (7.6% effective withdrawal rate), permanently crippling recovery compared to a 4% rule + cash buffer.
-        </p>
+
+        <div class="chart-container">
+          <svg id="simChart" viewBox="0 0 900 320" style="width:100%; height:auto; display:block;"></svg>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#0066cc;"></i>Your Strategy (Household Draw + Reinvest Surplus, Per Brother)</span>
+            <span><i class="legend-dot" style="background:#1b873f;"></i>Full Reinvestment (100% DRIP, $0 Draw, Per Brother)</span>
+            <span><i class="legend-dot" style="background:#c92a2a;"></i>Six-Figure Target ($100,000/Yr Per Brother)</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="simTable">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Starting Pool</th>
+                <th class="num">Gross Yield</th>
+                <th class="num">Net Household Draw</th>
+                <th class="num">Surplus Reinvested</th>
+                <th class="num">Ending Pool</th>
+                <th class="num">Income Per Brother</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Detailed Mechanics of How It Affects You -->
+      <!-- Portfolio Architecture -->
       <div class="card">
-        <div class="card-title">
-          <span>How an Economic Disaster Hits Your Specific Setup</span>
+        <div class="card-header">
+          <div>
+            <div class="card-title">Enhanced-Yield ETF Portfolio Architecture (~7.0% Target Blended Yield)</div>
+            <div class="card-subtitle">Balancing Canadian eligible dividends, return-of-capital (ROC) tax deferral, covered-call income, and crisis-resistant real assets</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sleeve / Bucket</th>
+                <th>Target Weight</th>
+                <th>Representative Canadian ETFs</th>
+                <th>Est. Yield</th>
+                <th>Tax &amp; Crisis Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Canadian Dividend &amp; Infrastructure Core</strong></td>
+                <td class="num">35%</td>
+                <td>XEI, VDY, ZWU (Utilities/Pipelines), XUT</td>
+                <td class="num">5.2% &ndash; 6.4%</td>
+                <td>Eligible Canadian Dividend Tax Credit; regulated monopolies (hydro, telecom, pipelines) retain pricing power in inflation.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Enhanced Covered-Call Equity &amp; Financials</strong></td>
+                <td class="num">35%</td>
+                <td>HDIV, HYLD, ZWB, BKCL / HMAX</td>
+                <td class="num">8.5% &ndash; 10.5%</td>
+                <td>Monetizes market volatility into monthly cash distributions; high Return of Capital (ROC) component lowers current-year taxable income &amp; protects OAS.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Short-Duration Fixed Income &amp; Cash T-Bills</strong></td>
+                <td class="num">15%</td>
+                <td>CBIL, CASH.TO, ZST, XSB</td>
+                <td class="num">3.5% &ndash; 4.5%</td>
+                <td>Zero-duration dry powder (2+ years of living expenses) so equities/covered-call units are never sold during a 40% market crash.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Real Assets, Gold &amp; Energy Hedge</strong></td>
+                <td class="num">15%</td>
+                <td>CGL.C / PHYS (Physical Gold), XEG, PRA</td>
+                <td class="num">2.5% &ndash; 4.5%</td>
+                <td>Protects purchasing power against sovereign currency debasement, stagflation, and geopolitical supply shocks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ECONOMIC DISASTER & RESILIENCE STRESS TEST                  -->
+    <!-- =================================================================== -->
+    <section id="view-disaster" class="view-section">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #2b1d1d 0%, #4a2525 100%);">
+        <div class="eyebrow" style="color:#ff8a80;">Severe Macroeconomic &amp; Systemic Crisis Analysis</div>
+        <h1>Arelee, Saskatchewan Farm vs. Avalon Peninsula Oceanfront: Stress-Testing a Severe Global Economic Disaster</h1>
+        <p>A comprehensive comparative evaluation across physical security, social/gang tensions, caloric and water self-sufficiency, electrical and heating continuity, supply-chain bottlenecks, and financial/banking survival during a prolonged depression, currency crisis, or grid disruption.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Side-by-Side Crisis Vulnerability &amp; Viability Matrix</div>
+            <div class="card-subtitle">Comparing the 1,100-acre Arelee rural farm against an oceanfront/coastal property on Newfoundland&rsquo;s Avalon Peninsula</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Resilience Domain</th>
+                <th style="width:41%;">Arelee, SK Rural Farm (1,100 Acres, Log House, Quonset)</th>
+                <th style="width:41%;">Avalon Peninsula Oceanfront (St. John&rsquo;s / Quidi Vidi / Coastal Cove)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Physical Security &amp; Social / Gang Tensions</strong></td>
+                <td>
+                  <span class="pill pill-amber">Mixed / Isolated Exposure</span><br>
+                  <strong>Pros:</strong> Low population density; clear sightlines across prairie terrain.<br>
+                  <strong>Risks:</strong> Located ~55 km west of Saskatoon, which experiences significantly higher violent crime, property theft, and gang/methamphetamine spillover along rural highway corridors. An isolated 1,100-acre yard with a heated Quonset shop, fuel tanks, and machinery is a high-value target for organized rural theft rings when policing thins out.
+                </td>
+                <td>
+                  <span class="pill pill-green">Superior Social Cohesion</span><br>
+                  <strong>Pros:</strong> Newfoundland &amp; Labrador has among the lowest gang activity and violent crime rates in Canada, coupled with exceptionally tight-knit, mutual-aid coastal community norms. Geographic isolation naturally blocks transient highway crime.<br>
+                  <strong>Risks:</strong> Concentrated urban petty property crime in downtown St. John&rsquo;s core; mitigated by choosing a coastal cove (Logy Bay, Torbay, Portugal Cove, Quidi Vidi) 10&ndash;15 minutes outside the core.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Food Supply &amp; Caloric Self-Sufficiency</strong></td>
+                <td>
+                  <span class="pill pill-green">High Caloric / Grain Potential</span><br>
+                  <strong>Pros:</strong> 1,100 acres of arable/pasture land capable of bulk grain, pulse, root-vegetable, and livestock production; huge cold-storage capacity in the Quonset.<br>
+                  <strong>Risks:</strong> Modern commercial farming depends heavily on diesel, fertilizer, and seed supply chains. Short frost-free growing season (~105&ndash;115 days) and severe winter cold limit year-round fresh produce without heated greenhouses.
+                </td>
+                <td>
+                  <span class="pill pill-amber">Marine Abundant / Freight Dependent</span><br>
+                  <strong>Pros:</strong> Direct shoreline access to unlimited wild marine protein (cod, mackerel, capelin, mussels, lobster, kelp) plus abundant moose/rabbit hunting and wild berries. Milder winter temperatures extend cold-frame/root-cellar gardening.<br>
+                  <strong>Risks:</strong> <strong>Critical Bottleneck:</strong> ~75%&ndash;85% of NL grocery store calories arrive via Marine Atlantic ferries (Port aux Basques) or Oceanex container ships (St. John&rsquo;s). A 14-day port/ferry strike or financial freeze empties supermarket shelves within 72 hours.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Electricity, Heating &amp; Microgrid Continuity</strong></td>
+                <td>
+                  <span class="pill pill-amber">High Thermal Load</span><br>
+                  <strong>Pros:</strong> Three power-serviced sites; abundant sunshine hours (2,300+/yr) ideal for solar PV; log home has strong thermal mass.<br>
+                  <strong>Risks:</strong> Extreme -40&deg;C winter cold makes heating failure life-threatening within hours. Heating both a log farmhouse and a large Quonset shop requires massive propane, natural gas, or seasoned hardwood reserves.
+                </td>
+                <td>
+                  <span class="pill pill-green">Hydro-Rich / Wood + Wind Ready</span><br>
+                  <strong>Pros:</strong> NL grid is &gt;95% hydroelectric (Churchill Falls / Muskrat Falls), insulating power rates from fossil-fuel hyperinflation. Milder maritime winters (-5&deg;C to -12&deg;C) reduce peak heating BTU requirements by ~45% vs. Saskatchewan.<br>
+                  <strong>Risks:</strong> Freezing rain, wet snow, and North Atlantic gales cause periodic multi-day line outages. Requires an EPA woodstove + 5-cord dry hardwood stack + dual-fuel inverter generator / LFP battery bank.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. Water Security</strong></td>
+                <td>
+                  <span class="pill pill-green">Subsurface Well Independence</span><br>
+                  Private deep wells on site; requires 240V solar/generator pump backup so power loss does not cut water pressure.
+                </td>
+                <td>
+                  <span class="pill pill-green">High Precipitation &amp; Bedrock Wells</span><br>
+                  ~1,500 mm annual precipitation; coastal acreage outside municipal water utilizes drilled bedrock wells + gravity-fed rainwater cisterns with ceramic/UV filtration.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5. Economic Depression &amp; Banking Resilience</strong></td>
+                <td>
+                  <span class="pill pill-amber">Illiquid Land / Property Tax Drag</span><br>
+                  During a severe credit freeze, 1,100 acres of farmland becomes highly illiquid (buyers cannot get farm mortgages), while RM property taxes and equipment upkeep continue.
+                </td>
+                <td>
+                  <span class="pill pill-green">Debt-Free + Liquid Multi-Asset Pool</span><br>
+                  Owning a cash-paid coastal home ($0 mortgage) + holding liquid T-bills, gold, and dividend ETFs eliminates foreclosure risk while preserving immediate purchasing power and barter/clinical income (RMT services).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Preparedness Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Avalon Peninsula Crisis-Fortification Budget &amp; Readiness Calculator</div>
+            <div class="card-subtitle">Capital allocation out of the relocation reserve to make the St. John&rsquo;s / Avalon property 100% autonomous for 6&ndash;12 months</div>
+          </div>
         </div>
 
-        <div class="impact-box danger">
-          <h4>1. Covered-Call &amp; Enhanced ETF "Whipsaw" Risk</h4>
-          <p>Enhanced-yield ETFs (7.0%+ yield) typically rely on covered calls or modest leverage (1.25x). In a sharp crash, they fall almost as much as the broader market—but when markets rebound violently, call writing caps upside recovery. Drawing a rigid dollar amount during the trough permanently locks in share losses.</p>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Household Size (Adults) <span class="val" id="lblAdults">3 Adults</span></label>
+            <input type="range" id="prepAdults" min="2" max="5" step="1" value="3" oninput="updatePrep()">
+          </div>
+          <div class="control-item">
+            <label>Pantry &amp; Cat Supply Runway <span class="val" id="lblMonths">6 Months</span></label>
+            <input type="range" id="prepMonths" min="3" max="12" step="1" value="6" oninput="updatePrep()">
+          </div>
+          <div class="control-item">
+            <label>Energy Tier <span class="val" id="lblEnergyTier">Tier 2: Wood + LFP + Gen</span></label>
+            <select id="prepEnergy" onchange="updatePrep()">
+              <option value="1">Tier 1: EPA Woodstove + 7kW Inverter Generator ($11,500)</option>
+              <option value="2" selected>Tier 2: Woodstove + 15kWh LFP Battery + Dual-Fuel Gen ($24,000)</option>
+              <option value="3">Tier 3: Full Off-Grid Solar/Wind + 30kWh LFP + Wood + Diesel ($46,000)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Physical Bullion / Cash Reserve <span class="val" id="lblBullion">$35,000</span></label>
+            <input type="range" id="prepBullion" min="10000" max="100000" step="5000" value="35000" oninput="updatePrep()">
+          </div>
         </div>
 
-        <div class="impact-box warn">
-          <h4>2. Sequence-of-Returns Risk on a 50/50 Shared Pool</h4>
-          <p>If a major crash occurs in Years 1–3 before surplus yield builds a buffer, a fixed $100,000 combined draw jumps from <strong>4.18%</strong> of capital to <strong>7.6%–9.0%</strong> of the depressed balance. Conversely, a strict 4.0% rule cuts each brother's cash payout from $47,800 down to ~$26,000–$33,000 right when living costs may still be sticky.</p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Fortification CapEx</div>
+            <div class="kpi-value accent" id="outPrepTotal">$69,800</div>
+            <div class="kpi-sub">One-time allocation from land sale proceeds (~2.9% of base pool)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dry Pantry &amp; Freeze-Dried</div>
+            <div class="kpi-value" id="outPrepFood">$6,300</div>
+            <div class="kpi-sub" id="outPrepFoodSub">2,200 kcal/day/adult + 2-cat food/litter reserve</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Marine &amp; Foraging Kit</div>
+            <div class="kpi-value positive">$4,500</div>
+            <div class="kpi-sub">14-ft aluminum skiff/kayak, cod jiggers, traps, vacuum sealer, chest freezer</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sovereign Liquidity Buffer</div>
+            <div class="kpi-value warning" id="outPrepLiquid">$35,000</div>
+            <div class="kpi-sub">CAD/USD physical cash + 1-oz Canadian Gold/Silver Maple Leafs</div>
+          </div>
         </div>
 
-        <div class="impact-box">
-          <h4>3. Inflation &amp; Regional Cost Divergence (SK vs. NL)</h4>
-          <p>In a stagflationary crisis, nominal ETF payouts may stay flat while essentials (groceries, electricity, heating oil/furnace fuel, property taxes, and coastal freight to Newfoundland) surge 8%–12%/yr. In St. John's/Avalon, imported food and marine shipping costs amplify inflation spikes compared to Saskatchewan's agricultural heartland.</p>
-        </div>
-
-        <div class="impact-box safe">
-          <h4>4. Real Assets &amp; Land Co-Ownership Dynamics</h4>
-          <p>During a credit freeze, illiquid rural land (like the Arelee farm acreage) or coastal real estate becomes slow to sell without steep discounts, while liquid ETFs remain tradable daily. Keeping farmland debt-free or leased for cash rent provides an uncorrelated inflation hedge.</p>
+        <div class="callout danger">
+          <strong>Critical Island Supply-Chain Rule (Newfoundland Specific):</strong>
+          Never allow household staples, prescription medications, or specialty cat food/litter to fall below a <strong>90-day rolling buffer</strong>. Winter North Atlantic storms and Marine Atlantic ferry suspensions routinely delay mainland restocking by 10&ndash;21 days even in normal years; in a sovereign debt or banking crisis, port delays could extend 60&ndash;90 days.
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Three-Pillar Contingency Playbook -->
-    <div class="playbook-grid">
-      <div class="playbook-card">
-        <span class="playbook-step">Pillar 1 • Liquidity &amp; Guardrails</span>
-        <h3>The "2-Year Cash Tent" + Floor/Ceiling Rule</h3>
-        <ul class="playbook-list">
-          <li><strong>Hold 24 Months of Living Expenses in Cash/T-Bills:</strong> Carve out <strong>$200,000</strong> ($100,000 per brother) into high-interest savings, money market ETFs (e.g., CBIL/CASH.TO), or short-term GIC ladders before deploying the rest into 7% yield ETFs.</li>
-          <li><strong>Never Sell Equity/Covered-Call ETFs in a Red Year:</strong> When the portfolio is down &gt;15%, pause ETF share sales and draw living expenses from the 2-year cash bucket while letting ETF distributions reinvest at depressed prices.</li>
-          <li><strong>Collar Your 4% Withdrawal Rate:</strong> Cap annual payout increases at +10% in boom years and set a hard spending floor (e.g., 3.5%–4.0% or $40,000/brother) during crashes.</li>
-        </ul>
+    <!-- =================================================================== -->
+    <!-- VIEW 4: 2026 TAX, OAS & ESTATE DIVISION                             -->
+    <!-- =================================================================== -->
+    <section id="view-tax" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2026 Federal &amp; Provincial Tax Comparison: Saskatchewan vs. Newfoundland &amp; Labrador</div>
+            <div class="card-subtitle">Verified 2026 CRA, Saskatchewan Finance, and NL Department of Finance brackets &amp; dividend tax credit rates</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:15px; margin-bottom:8px;">2026 Federal Brackets (Both Provinces)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>2026 Taxable Income</th><th class="num">Rate</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Up to $58,523</td><td class="num">14.00%</td></tr>
+                  <tr><td>$58,523.01 to $117,045</td><td class="num">20.50%</td></tr>
+                  <tr><td>$117,045.01 to $181,440</td><td class="num">26.00%</td></tr>
+                  <tr><td>$181,440.01 to $258,482</td><td class="num">29.00%</td></tr>
+                  <tr><td>Over $258,482</td><td class="num">33.00%</td></tr>
+                  <tr><td><strong>Federal Basic Personal Amount</strong></td><td class="num"><strong>$16,452</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:15px; margin-bottom:8px;">2026 Top Combined Marginal Rates by Income Type</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Income Character</th><th class="num">Saskatchewan</th><th class="num">Newfoundland &amp; Lab.</th><th class="num">NL Spread</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ordinary Income (Interest / RMT)</td><td class="num">47.50%</td><td class="num">54.80%</td><td class="num" style="color:var(--danger);">+7.30%</td></tr>
+                  <tr><td>Capital Gains (50% Inclusion)</td><td class="num">23.75%</td><td class="num">27.40%</td><td class="num" style="color:var(--warning);">+3.65%</td></tr>
+                  <tr><td>Canadian Eligible Dividends</td><td class="num">29.64%</td><td class="num">46.20%</td><td class="num" style="color:var(--danger);">+16.56%</td></tr>
+                  <tr><td>Non-Eligible Dividends</td><td class="num">41.34%</td><td class="num">48.96%</td><td class="num" style="color:var(--warning);">+7.62%</td></tr>
+                  <tr><td><strong>Provincial Basic Personal Amt</strong></td><td class="num"><strong>$20,381</strong></td><td class="num"><strong>$15,000</strong></td><td class="num">-$5,381</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <strong>Crucial Tax-Timing Strategy Before Changing Residency:</strong>
+          Provincial income tax for the entire calendar year is determined by your <strong>province of residence on December 31</strong>. If you trigger taxable capital gains on the Arelee land sale (beyond the $1.25M Qualified Farm Property exemption) or Saskatoon condo sale, completing the sale and closing in a calendar year where you remain resident in Saskatchewan on December 31 saves <strong>3.65% on taxable capital gains</strong> and up to <strong>7.30% on ordinary income</strong> compared to closing after moving to Newfoundland.
+        </div>
+
+        <h3 style="font-size:16px; margin: 18px 0 10px;">Five Structural Mechanisms to Neutralize NL&rsquo;s Higher Tax Rate &amp; Protect OAS</h3>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>1. Return of Capital (ROC) Covered-Call ETFs</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Covered-call ETFs (e.g., HDIV, HYLD, ZWB) distribute option premiums largely classified as <strong>Return of Capital (ROC)</strong>. ROC is <strong>not included in Line 23600 Net Income</strong>—meaning $0 current tax and $0 impact on Old Age Security (OAS) clawback thresholds—until your Adjusted Cost Base (ACB) reaches zero, after which distributions are taxed as capital gains (27.40% top NL rate vs. 46.20% eligible dividend rate).</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>2. Maxed TFSA Shelters ($109,000+ Cumulative Room Each)</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Sheltering the highest-yielding ETF units inside each brother&rsquo;s and parent&rsquo;s TFSA generates completely tax-free monthly cash flow (~$7,500&ndash;$10,000/yr per account) with zero OAS recovery impact.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>3. Qualified Farm Property (QFP) LCGE &amp; Inter-Generational Rollover</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Verify with a Saskatchewan agricultural CPA whether the 1,100-acre Arelee parcel qualifies under CRA rules for the <strong>$1,250,000 Lifetime Capital Gains Exemption</strong> per owner (or spousal/parental rollover prior to third-party sale), potentially shielding $2.5M+ of land gain from federal and provincial tax.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>4. Equal 50/50 Brother Co-Ownership &amp; Joint Tenancy Agreement</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Execute a formal Co-Ownership &amp; Shotgun/Buy-Sell Agreement before purchasing the NL estate. Splitting investment income 50/50 across two individual returns keeps both brothers in lower marginal brackets (~30%&ndash;38% effective combined rate rather than the 54.80% top bracket).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: GEOGRAPHY, REAL ESTATE & WEIGHTED DECISION MATRIX           -->
+    <!-- =================================================================== -->
+    <section id="view-geo" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Destination &amp; Neighborhood Weighting Matrix</div>
+            <div class="card-subtitle">Adjust your personal priority weights (1&ndash;10) to dynamically re-rank St. John&rsquo;s neighborhoods, Avalon coastal towns, and alternative destinations</div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Oceanfront / Scenic Proximity <span class="val" id="wOceanVal">9</span></label>
+            <input type="range" id="wOcean" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>RMT Clinic Market &amp; Income <span class="val" id="wRmtVal">9</span></label>
+            <input type="range" id="wRmt" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Crisis / Disaster Self-Sufficiency <span class="val" id="wCrisisVal">8</span></label>
+            <input type="range" id="wCrisis" min="1" max="10" value="8" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Tertiary Healthcare &amp; Psych Access <span class="val" id="wHealthVal">9</span></label>
+            <input type="range" id="wHealth" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Low Crime &amp; Quiet Privacy <span class="val" id="wSafetyVal">8</span></label>
+            <input type="range" id="wSafety" min="1" max="10" value="8" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Purchase Price Efficiency (Cash) <span class="val" id="wPriceVal">7</span></label>
+            <input type="range" id="wPrice" min="1" max="10" value="7" oninput="updateMatrix()">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="matrixTable">
+            <thead>
+              <tr>
+                <th>Rank &amp; Location</th>
+                <th>Typical Cash Budget</th>
+                <th>Property &amp; Lifestyle Profile</th>
+                <th style="width:180px;">Weighted Fit Score</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="playbook-card">
-        <span class="playbook-step">Pillar 2 • Portfolio Resilience</span>
-        <h3>Diversifying Beyond Single-Strategy Yield</h3>
-        <ul class="playbook-list">
-          <li><strong>Barbell Structure (70% Yield / 30% Uncapped Core):</strong> Pair high-yield covered-call/dividend ETFs with uncapped broad-market equities and short-term government bonds so a post-crash rebound isn't capped by option ceilings.</li>
-          <li><strong>Multi-Currency &amp; Institution Split:</strong> Split custody across two major Canadian Schedule I institutions (or a Schedule I bank brokerage + independent custodian) and hold a 20%–30% USD-denominated allocation to hedge against a CAD commodity slump.</li>
-          <li><strong>Stress-Test Leverage Exposure:</strong> Avoid 1.25x–1.5x leveraged yield ETFs for core retirement capital, as volatility decay during prolonged chop erodes NAV permanently.</li>
-        </ul>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Avalon Peninsula Micro-Market &amp; Infrastructure Due Diligence</div>
+            <div class="card-subtitle">Essential local checks before submitting an all-cash offer in St. John&rsquo;s or surrounding coastal municipalities</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h4 style="font-size:15px; margin-bottom:6px;">High-Speed Internet &amp; Connectivity</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:12px;">Bell Aliant FibreOP (up to 1.5&ndash;3 Gbps symmetrical FTTH) covers virtually all of St. John&rsquo;s, Quidi Vidi, Torbay, Paradise, and Portugal Cove-St. Philip&rsquo;s. Rogers Ignite cable serves as secondary terrestrial failover, with Starlink Roam/Residential providing total off-grid satellite redundancy.</p>
+
+            <h4 style="font-size:15px; margin-bottom:6px;">Coastal Building Envelope &amp; Salt-Spray Inspection</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">North Atlantic wind-driven rain requires architectural fiberglass shingles (or standing-seam metal roof), fiber-cement or vinyl siding with rain-screen air gaps, triple-pane casement windows (superior wind seal over sliders), and a ducted or multi-head cold-climate heat pump backed by a woodstove.</p>
+          </div>
+          <div>
+            <h4 style="font-size:15px; margin-bottom:6px;">2026 NL Vehicle &amp; Municipal Tax Advantages</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:12px;">The 2026 Newfoundland and Labrador Budget reduced passenger vehicle and light-truck registration fees by <strong>50%</strong> and permanently lowered the provincial gas tax to <strong>7.5&cent;/L</strong> (gasoline) and <strong>9.5&cent;/L</strong> (diesel). Furthermore, NL has <strong>no provincial land transfer tax</strong> (only modest deed/mortgage registration fees, which are minimal on a $0-mortgage cash purchase).</p>
+
+            <h4 style="font-size:15px; margin-bottom:6px;">Home-Based RMT Clinic Zoning</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">St. John&rsquo;s, Torbay, and Portugal Cove-St. Philip&rsquo;s permit <strong>Home Occupations</strong> (one-room health/massage clinic with off-street client parking) in most residential zones upon municipal approval, allowing you to write off a proportional share of property taxes, utilities, insurance, and maintenance against RMT clinical income.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: RMT LICENSING & CLINIC ECONOMICS                            -->
+    <!-- =================================================================== -->
+    <section id="view-rmt" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">RMT Interprovincial Licensing: Saskatchewan (Axiom Career College) &rarr; Newfoundland (CMTNL)</div>
+            <div class="card-subtitle">Verified 2026-2027 regulatory pathway for graduates from an unregulated province entering a regulated province</div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <strong>Regulatory Reality Check (Unregulated SK &rarr; Regulated NL):</strong>
+          Because Saskatchewan does not have a statutory regulatory college for massage therapy, you cannot use the streamlined "Transfer Registration (Labour Mobility)" form reserved for registrants of regulated colleges (CMTO, CMTBC, CMTNB, CMTPEI). Instead, you apply via <strong>CMTNL Initial Registration</strong> upon completing your Axiom Career College diploma.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>CMTNL Requirement (2026&ndash;2027 Rules)</th>
+                <th>Action &amp; Timeline</th>
+                <th class="num">Est. Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><strong>Educational Credential Verification</strong></td>
+                <td>Submit official transcripts and diploma from Axiom Career College (Saskatoon) verifying completion of an approved 2,200-hour competency-aligned massage therapy program.</td>
+                <td class="num">$0 &ndash; $50</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><strong>CMTNL Certification Examinations</strong></td>
+                <td>Pass the CMTNL written multiple-choice theory exam and practical OSCE clinical evaluation (or recognized equivalent entry-to-practice exam).</td>
+                <td class="num">~$650 &ndash; $900</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><strong>CMTNL Online Jurisprudence Exam</strong></td>
+                <td>Complete the mandatory online self-study exam covering the NL <em>Massage Therapy Act</em>, Regulations, Standards of Practice, and Code of Ethics.</td>
+                <td class="num">Included</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><strong>NLMTA Membership &amp; Malpractice Insurance</strong></td>
+                <td>Join the Newfoundland and Labrador Massage Therapists&rsquo; Association (NLMTA) and secure mandatory professional liability insurance (&ge;$3,000,000 per occurrence).</td>
+                <td class="num">~$350 &ndash; $450</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><strong>Police Check, First Aid &amp; CMTNL Dues</strong></td>
+                <td>Provide RCMP/police Criminal Record + Vulnerable Sector Check (&lt;6 months old), valid Standard First Aid/CPR-C, and pay CMTNL annual registration ($450/yr, prorated by $35/month across the April 1&ndash;March 31 fiscal year).</td>
+                <td class="num">$450 (prorated)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="playbook-card">
-        <span class="playbook-step">Pillar 3 • Governance &amp; Physical Readiness</span>
-        <h3>Brother Agreement &amp; Cost-Base Flexibility</h3>
-        <ul class="playbook-list">
-          <li><strong>Written Sibling Draw Protocol:</strong> Agree in advance on the exact trigger (e.g., "If combined pool drops below $2.0M, both brothers automatically step down to a 4.0% draw or pause discretionary spending") to prevent resentment or asymmetric withdrawals.</li>
-          <li><strong>Portable Income Skillset:</strong> Maintaining active RMT clinical credentials in Saskatchewan or Newfoundland &amp; Labrador provides an inflation-adjusted cash-flow valve—even working 1–2 days/week generates $25,000–$40,000/yr, letting the portfolio compound untouched during downturns.</li>
-          <li><strong>Low Fixed Overhead:</strong> Keep housing mortgage-free (or minimal debt) and maintain deep pantry/energy resilience so fixed monthly obligations stay under $3,000/month per household.</li>
-        </ul>
-      </div>
-    </div>
+      <!-- RMT Clinical Economics Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">St. John&rsquo;s RMT Practice Income &amp; Direct-Billing Estimator</div>
+            <div class="card-subtitle">Model your clinical revenue across home-studio ($0 rent) vs. multidisciplinary clinic split (70/30)</div>
+          </div>
+        </div>
 
-    <!-- Interactive Disaster Readiness Checklist -->
-    <div class="card" style="margin-top: 20px;">
-      <div class="card-title">
-        <span>Interactive Crisis-Readiness Action Checklist</span>
-        <span id="checklistProgress" style="font-size:13px;color:var(--green);font-weight:700;">0 / 6 Completed</span>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Treatments Per Week <span class="val" id="lblRmtClients">15 clients/wk</span></label>
+            <input type="range" id="rmtClients" min="5" max="30" step="1" value="15" oninput="updateRmtCalc()">
+          </div>
+          <div class="control-item">
+            <label>60-Min Session Fee (St. John&rsquo;s) <span class="val" id="lblRmtFee">$115</span></label>
+            <input type="range" id="rmtFee" min="95" max="140" step="5" value="115" oninput="updateRmtCalc()">
+          </div>
+          <div class="control-item">
+            <label>Working Weeks Per Year <span class="val" id="lblRmtWeeks">46 wks</span></label>
+            <input type="range" id="rmtWeeks" min="36" max="50" step="1" value="46" oninput="updateRmtWeeks()">
+          </div>
+          <div class="control-item">
+            <label>Practice Model <span class="val" id="lblRmtModel">Home Studio (100%)</span></label>
+            <select id="rmtModel" onchange="updateRmtCalc()">
+              <option value="1.0" selected>Home Studio / Oceanfront Suite (100% gross, ~$4.5k overhead)</option>
+              <option value="0.70">Multidisciplinary Clinic Split (70% therapist / 30% clinic)</option>
+              <option value="0.75">Room Rental Co-Op (75% net equivalent)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Annual Gross Billings</div>
+            <div class="kpi-value" id="outRmtGross">$79,350</div>
+            <div class="kpi-sub">Eligible for Blue Cross, Sun Life, Manulife, Canada Life direct billing</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Pre-Tax Clinical Income</div>
+            <div class="kpi-value positive" id="outRmtNet">$74,850</div>
+            <div class="kpi-sub">After clinic split / supplies, JaneApp software &amp; CMTNL/NLMTA dues</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Combined Brother Income (Yr 1)</div>
+            <div class="kpi-value accent" id="outRmtCombined">$158,500</div>
+            <div class="kpi-sub">Your 50% ETF share ($83,650) + RMT clinical net income</div>
+          </div>
+        </div>
       </div>
-      <div id="checklistContainer">
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Establish a $200,000 (2-Year) T-Bill / Money Market Liquidity Buffer</strong> separate from high-yield ETFs so neither brother ever sells depressed shares in a crash.</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Sign a Co-Ownership &amp; Withdrawal Governance Memo</strong> defining the 4.0% withdrawal ceiling, emergency drawdown triggers, and buyout/split terms.</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Cap Leveraged / Covered-Call Concentration</strong> by keeping at least 25%–30% in uncapped core equities, short-duration bonds, or physical/real assets.</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Split Brokerage Custody &amp; Currency Exposure</strong> across two Canadian institutions (within CIPF limits) with 20%+ USD asset exposure.</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Ring-Fence Tax Reserves</strong> in a dedicated high-interest sub-account for annual Canadian dividend/distribution tax installments so tax bills never force distress selling.</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" class="prep-check" />
-          <span><strong>Maintain Debt-Free Housing &amp; Active Clinical Earning Capacity</strong> (part-time RMT practice buffer) to eliminate forced portfolio withdrawals during multi-year stagflation.</span>
-        </label>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 7: HEALTHCARE & PSYCHIATRIC ACCESS                             -->
+    <!-- =================================================================== -->
+    <section id="view-healthcare" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Psychiatric, Mental Health &amp; Tertiary Medical Access: St. John&rsquo;s vs. Saskatoon</div>
+            <div class="card-subtitle">Comparative capacity across specialist supply ratios, inpatient facilities, academic pipelines, and referral-free entry</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Healthcare Metric</th>
+                <th>St. John&rsquo;s, NL (NL Health Services &ndash; Eastern Zone)</th>
+                <th>Saskatoon, SK (Saskatchewan Health Authority)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Psychiatrist Supply per 100k</strong></td>
+                <td><strong>Higher per-capita concentration (~13&ndash;15 per 100k provincially, heavily concentrated in St. John&rsquo;s metro)</strong> due to centralized tertiary care for the entire province.</td>
+                <td>Lower per-capita ratio (~9&ndash;10 per 100k), strained by wide geographic catchment across central and northern Saskatchewan.</td>
+              </tr>
+              <tr>
+                <td><strong>Flagship Tertiary Psychiatric Facility</strong></td>
+                <td><strong>New Adult Mental Health and Addictions Centre</strong> (adjacent to Health Sciences Centre, St. John&rsquo;s) replacing Waterford Hospital with modern private inpatient rooms, psychiatric ICU, and outpatient clinics.</td>
+                <td><strong>Irene &amp; Leslie Dub&eacute; Centre for Mental Health</strong> (Royal University Hospital campus, 64 inpatient beds).</td>
+              </tr>
+              <tr>
+                <td><strong>Academic &amp; Residency Pipeline</strong></td>
+                <td><strong>Memorial University (MUN) Faculty of Medicine</strong> (Discipline of Psychiatry) &mdash; retains a high proportion of graduates locally in St. John&rsquo;s.</td>
+                <td><strong>University of Saskatchewan College of Medicine</strong> &mdash; higher out-migration of specialists to larger western centers.</td>
+              </tr>
+              <tr>
+                <td><strong>Referral-Free Entry &amp; Crisis Access</strong></td>
+                <td><strong>DoorWays Walk-In Counselling</strong> (single-session, zero referral/waitlist across St. John&rsquo;s), 811 Mental Health &amp; Addictions, and Psychiatric Assessment Unit (PAU) at Health Sciences Centre.</td>
+                <td>Mental Health &amp; Addiction Services Centralized Intake (306-655-7777), Brief &amp; Social Detox, and RUH Emergency Psychiatric team.</td>
+              </tr>
+              <tr>
+                <td><strong>Provincial Health Card Transition</strong></td>
+                <td><strong>NL Medical Care Plan (MCP):</strong> Apply immediately upon establishing residency; SK Health covers you for the 3-month interprovincial waiting period under the Canada Health Act portability rules.</td>
+                <td>Maintain active SK Health card until MCP card arrives; request full electronic medical record (EMR) &amp; prescription transfer 60 days prior to departure.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 8: TWO-CAT TRAVEL, TRANSIT & OPERATIONS                        -->
+    <!-- =================================================================== -->
+    <section id="view-logistics" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">4,600 km Two-Cat Relocation Protocol: Saskatoon &rarr; St. John&rsquo;s</div>
+            <div class="card-subtitle">Comparing single-day air transit vs. overland + Marine Atlantic ferry options for two adult cats</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Recommended &bull; 1-Day Air Transit</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Option 1: Air Canada In-Cabin (2 Travelers = 2 Cats)</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:10px;">Total door-to-door transit time is <strong>~9 to 11 hours</strong> (YXE &rarr; YYZ or YUL &rarr; YYT) vs. 6+ days of driving and ferry crossings.</p>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Cabin Quota Rule:</strong> Air Canada allows <strong>1 in-cabin cat carrier per ticketed passenger</strong>. With you and your brother traveling together, both cats ride in-cabin under your seats ($50&ndash;$59 CAD fee per direction per pet).</li>
+              <li><strong>Soft-Sided Carrier Specs:</strong> Max dimensions ~27 cm H &times; 40 cm W &times; 55 cm L (e.g., Sherpa Original Deluxe Medium/Large).</li>
+              <li><strong>Pre-Flight Vet Protocol:</strong> Obtain a pre-flight wellness check in Saskatoon 14 days prior and test a trial dose of <strong>gabapentin</strong> (50&ndash;100 mg per cat as prescribed by your vet) 5 days before flying to confirm calm sedation without paradoxical agitation.</li>
+              <li><strong>Security Screening:</strong> Request a <strong>private screening room</strong> at YXE and YYZ/YUL CATSA checkpoints so cats are never removed from carriers in an open terminal.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Alternative &bull; Vehicle + Household Move</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Option 2: Overland SUV + Marine Atlantic Ferry</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:10px;">Ideal if driving a primary vehicle filled with high-value electronics, books, and feline gear while shipping household furniture via container.</p>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Route:</strong> Saskatoon &rarr; Trans-Canada Hwy 1/17 through Northern Ontario &rarr; North Sydney, NS (~4,450 km, 5 driving days at 850&ndash;900 km/day).</li>
+              <li><strong>Ferry Crossing:</strong> Book <strong>Marine Atlantic North Sydney &rarr; Argentia</strong> (seasonal mid-June to late September; 16-hr overnight crossing landing just 90 minutes from St. John&rsquo;s) or <strong>North Sydney &rarr; Port aux Basques</strong> (year-round, 6&ndash;7 hrs + 905 km Trans-Canada drive across NL).</li>
+              <li><strong>Ferry Pet Policy:</strong> Reserve a <strong>Pet-Friendly Cabin</strong> 4&ndash;6 months in advance so both cats remain with you in a private, climate-controlled stateroom rather than on the vehicle car deck.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 9: MASTER EXECUTION CHECKLIST (PERSISTENT)                     -->
+    <!-- =================================================================== -->
+    <section id="view-roadmap" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Phased Master Execution Checklist (Interactive &amp; Saved Locally)</div>
+            <div class="card-subtitle">Track progress across Estate Division, Tax Structuring, RMT Licensing, Property Acquisition, Two-Cat Transit, and Crisis Prep</div>
+          </div>
+          <div>
+            <span class="pill pill-green" id="checklistProgressText">0 of 18 Completed</span>
+          </div>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+  </main>
 </div>
 
 <script>
-(function() {
-  const capitalSlider = document.getElementById('capitalSlider');
-  const drawSlider = document.getElementById('drawSlider');
-  const swrSlider = document.getElementById('swrSlider');
-  const yieldSlider = document.getElementById('yieldSlider');
-  const yearsSlider = document.getElementById('yearsSlider');
+// =========================================================================
+// 1. NAVIGATION & GLOBAL SEARCH FILTER
+// =========================================================================
+function switchView(viewId, btn) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-  const capitalVal = document.getElementById('capitalVal');
-  const drawVal = document.getElementById('drawVal');
-  const swrVal = document.getElementById('swrVal');
-  const yieldVal = document.getElementById('yieldVal');
-  const yearsVal = document.getElementById('yearsVal');
-
-  const modeDollarBtn = document.getElementById('modeDollarBtn');
-  const modePercentBtn = document.getElementById('modePercentBtn');
-  const presetBtns = document.querySelectorAll('.preset-btn');
-
-  const canvas = document.getElementById('trajectoryChart');
-  const ctx = canvas.getContext('2d');
-  const tooltip = document.getElementById('chartTooltip');
-
-  const crisisCanvas = document.getElementById('crisisChart');
-  const crisisCtx = crisisCanvas.getContext('2d');
-  const crisisTabs = document.querySelectorAll('.crisis-tab');
-
-  let primaryMode = 'dollar';
-  let activeCrisis = 'crash2008';
-  let latestSeries = [];
-  let latestCrisisSeries = [];
-
-  const fmtCurrency = (n) => {
-    if (!isFinite(n)) return '$0';
-    return '$' + Math.round(n).toLocaleString('en-US');
-  };
-
-  const crisisScenarios = {
-    crash2008: {
-      title: 'Scenario 1: 2008-Style Systemic Crash',
-      badge: 'Severe Sequence Shock',
-      summary: 'Models a sudden 45% portfolio drawdown across Years 1–2 paired with a 25% cut in ETF distributions (7.0% → 5.25%), followed by a 4-year recovery.',
-      note: '*Notice how continuing a rigid $100,000/yr combined draw during a 45% crash forces selling ETF shares at bottom prices (7.6% effective withdrawal rate), permanently crippling recovery compared to a 4% rule + cash buffer.',
-      returns: [-0.30, -0.21, 0.14, 0.12, 0.10, 0.08, 0.07, 0.07, 0.07, 0.07],
-      yields:  [0.060, 0.0525, 0.055, 0.062, 0.068, 0.070, 0.070, 0.070, 0.070, 0.070]
-    },
-    stagflation: {
-      title: 'Scenario 2: 1970s Stagflation (9% Inflation + Flat Real Markets)',
-      badge: 'Purchasing Power Erosion',
-      summary: 'Models 5 years of stagnant nominal asset prices with 8%–9% annual cost-of-living inflation, forcing fixed living draws to escalate rapidly in nominal dollars.',
-      note: '*In stagflation, a fixed real lifestyle draw escalates with 8%–9% inflation and quickly consumes stagnant principal, whereas a 4% rule preserves real capital base.',
-      returns: [-0.04, 0.01, -0.02, 0.03, 0.04, 0.07, 0.08, 0.07, 0.07, 0.07],
-      yields:  [0.065, 0.065, 0.068, 0.070, 0.072, 0.070, 0.070, 0.070, 0.070, 0.070],
-      inflationEscalate: [1.0, 1.09, 1.18, 1.27, 1.36, 1.44, 1.50, 1.55, 1.60, 1.65]
-    },
-    depression: {
-      title: 'Scenario 3: Prolonged Depression (-55% Drop, 5-Year Freeze)',
-      badge: 'Extreme Tail Event',
-      summary: 'Models a severe multi-year contraction (-55% cumulative drop over 3 years) with dividend/option yields compressed to 4.25% before slow normalization.',
-      note: '*Under a 55% depression drawdown, a fixed $100,000/yr draw consumes nearly half the remaining pool before recovery starts; the 4% rule + 2-year cash buffer keeps capital intact.',
-      returns: [-0.25, -0.25, -0.15, 0.05, 0.08, 0.11, 0.10, 0.08, 0.07, 0.07],
-      yields:  [0.055, 0.045, 0.0425, 0.045, 0.052, 0.060, 0.065, 0.070, 0.070, 0.070]
-    },
-    cadShock: {
-      title: 'Scenario 4: Canadian Banking / CAD Liquidity Freeze',
-      badge: 'Domestic Credit Crunch',
-      summary: 'Models a Canadian housing/credit shock causing a 32% domestic equity/financials drop, temporary distribution suspensions (3.5% yield), and elevated import inflation.',
-      note: '*Holding USD-hedged/global assets and a 2-year T-bill buffer prevents forced liquidation during a domestic Canadian credit crunch.',
-      returns: [-0.22, -0.13, 0.09, 0.11, 0.09, 0.07, 0.07, 0.07, 0.07, 0.07],
-      yields:  [0.045, 0.035, 0.050, 0.062, 0.068, 0.070, 0.070, 0.070, 0.070, 0.070]
-    }
-  };
-
-  function computeSimulation() {
-    const C0 = parseFloat(capitalSlider.value);
-    const D = parseFloat(drawSlider.value);
-    const w = parseFloat(swrSlider.value) / 100;
-    const r = parseFloat(yieldSlider.value) / 100;
-    const T = parseInt(yearsSlider.value, 10);
-
-    capitalVal.textContent = fmtCurrency(C0);
-    drawVal.textContent = fmtCurrency(D) + ' / yr';
-    swrVal.textContent = (w * 100).toFixed(2) + '%';
-    yieldVal.textContent = (r * 100).toFixed(2) + '%';
-    yearsVal.textContent = T + (T === 1 ? ' Year' : ' Years');
-
-    const rows = [];
-    let poolFixed = C0;
-    let poolSwr = C0;
-    let poolDrip = C0;
-    let sixFigYearFixed = null;
-
-    for (let t = 0; t <= T; t++) {
-      const fixedIncomeEach = 0.5 * poolFixed * r;
-      const swrDrawEach = 0.5 * poolSwr * w;
-      const dripIncomeEach = 0.5 * poolDrip * r;
-
-      if (sixFigYearFixed === null && fixedIncomeEach >= 100000) {
-        sixFigYearFixed = t;
-      }
-
-      rows.push({
-        year: t,
-        poolFixed,
-        fixedIncomeEach,
-        poolSwr,
-        swrDrawEach,
-        poolDrip,
-        dripIncomeEach
-      });
-
-      poolFixed = Math.max(0, poolFixed * (1 + r) - D);
-      poolSwr = Math.max(0, poolSwr * (1 + r - w));
-      poolDrip = poolDrip * (1 + r);
-    }
-
-    latestSeries = rows;
-
-    const day1SwrEach = 0.5 * C0 * w;
-    const day1SwrTotal = C0 * w;
-    document.getElementById('kpi4PctEach').textContent = fmtCurrency(day1SwrEach);
-    document.getElementById('kpi4PctCombined').textContent = fmtCurrency(day1SwrTotal) + ' combined (' + (w * 100).toFixed(1) + '%)';
-
-    const effRate = C0 > 0 ? (D / C0) * 100 : 0;
-    document.getElementById('kpiEffRate').textContent = effRate.toFixed(2) + '%';
-    const badgeEl = document.getElementById('kpiRateBadge');
-    if (effRate <= 4.25) {
-      badgeEl.innerHTML = '<span class="badge badge-safe">≤ 4.25% Safe Zone</span>';
-    } else if (effRate <= r * 100) {
-      badgeEl.innerHTML = '<span class="badge badge-mod">Covered by ' + (r * 100).toFixed(1) + '% Yield</span>';
-    } else {
-      badgeEl.innerHTML = '<span class="badge badge-high">Depletes Principal</span>';
-    }
-
-    const last = rows[rows.length - 1];
-    document.getElementById('kpiEnd4Label').textContent = `Year ${T} Draw Each (${(w * 100).toFixed(1)}% Rule)`;
-    document.getElementById('kpiEnd4Val').textContent = fmtCurrency(last.swrDrawEach);
-    document.getElementById('kpiEnd4Pool').textContent = 'Pool: ' + fmtCurrency(last.poolSwr);
-
-    document.getElementById('kpiEndFixedLabel').textContent = `Year ${T} Yield Each (Fixed Draw)`;
-    document.getElementById('kpiEndFixedVal').textContent = fmtCurrency(last.fixedIncomeEach);
-    document.getElementById('kpiSixFigYear').textContent =
-      sixFigYearFixed !== null ? `Hits $100k each: Year ${sixFigYearFixed}` : `Below $100k within ${T} yrs`;
-
-    renderTable(rows);
-    drawChart(rows);
-    computeCrisisSimulation(C0, D, w);
+function filterContent(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    document.querySelectorAll('.card, tr, .checklist-item').forEach(el => el.style.display = '');
+    return;
   }
-
-  function renderTable(rows) {
-    const tbody = document.getElementById('scheduleBody');
-    const step = rows.length > 16 ? 2 : 1;
-    let html = '';
-    for (let i = 0; i < rows.length; i++) {
-      if (i !== 0 && i !== rows.length - 1 && i % step !== 0) continue;
-      const r = rows[i];
-      html += `<tr>
-        <td><strong>Year ${r.year}</strong></td>
-        <td>${fmtCurrency(r.poolFixed)}</td>
-        <td style="color:#0071e3;font-weight:600;">${fmtCurrency(r.fixedIncomeEach)}</td>
-        <td>${fmtCurrency(r.poolSwr)}</td>
-        <td style="color:#28a745;font-weight:600;">${fmtCurrency(r.swrDrawEach)}</td>
-        <td style="color:#7c3aed;">${fmtCurrency(r.dripIncomeEach)}</td>
-      </tr>`;
+  // If user searches while on one tab, switch to first matching tab or highlight matching cards
+  const sections = ['exec', 'capital', 'disaster', 'tax', 'geo', 'rmt', 'healthcare', 'logistics', 'roadmap'];
+  for (const id of sections) {
+    const sec = document.getElementById('view-' + id);
+    if (sec && sec.innerText.toLowerCase().includes(q)) {
+      const btn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(id));
+      switchView(id, btn);
+      break;
     }
-    tbody.innerHTML = html;
   }
+}
 
-  function drawChart(rows) {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+// =========================================================================
+// 2. INTERACTIVE CAPITAL & ETF SIMULATOR + SVG CHART
+// =========================================================================
+const fmtCAD = n => '$' + Math.round(n).toLocaleString('en-CA');
 
-    const w = rect.width;
-    const h = rect.height;
-    const pad = { top: 20, right: 24, bottom: 36, left: 72 };
-    const plotW = w - pad.left - pad.right;
-    const plotH = h - pad.top - pad.bottom;
-
-    ctx.clearRect(0, 0, w, h);
-
-    let maxVal = 110000;
-    rows.forEach(r => {
-      maxVal = Math.max(maxVal, r.fixedIncomeEach, r.swrDrawEach, r.dripIncomeEach);
-    });
-    maxVal = Math.ceil(maxVal / 25000) * 25000;
-
-    const xFor = (idx) => pad.left + (rows.length <= 1 ? 0 : (idx / (rows.length - 1)) * plotW);
-    const yFor = (val) => pad.top + plotH - (val / maxVal) * plotH;
-
-    ctx.strokeStyle = 'rgba(0,0,0,0.06)';
-    ctx.lineWidth = 1;
-    ctx.fillStyle = '#6e6e73';
-    ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-
-    const ticks = 5;
-    for (let i = 0; i <= ticks; i++) {
-      const val = (maxVal / ticks) * i;
-      const y = yFor(val);
-      ctx.beginPath();
-      ctx.moveTo(pad.left, y);
-      ctx.lineTo(w - pad.right, y);
-      ctx.stroke();
-      ctx.fillText('$' + Math.round(val / 1000) + 'k', pad.left - 10, y);
-    }
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    const labelEvery = rows.length > 16 ? 3 : rows.length > 10 ? 2 : 1;
-    rows.forEach((r, idx) => {
-      if (idx % labelEvery === 0 || idx === rows.length - 1) {
-        ctx.fillText('Yr ' + r.year, xFor(idx), pad.top + plotH + 10);
-      }
-    });
-
-    const y100k = yFor(100000);
-    ctx.save();
-    ctx.strokeStyle = '#d97706';
-    ctx.setLineDash([6, 5]);
-    ctx.lineWidth = 1.75;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y100k);
-    ctx.lineTo(w - pad.right, y100k);
-    ctx.stroke();
-    ctx.restore();
-
-    function plotLine(accessor, color, width, dashed = false) {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      if (dashed) ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      rows.forEach((r, idx) => {
-        const x = xFor(idx);
-        const y = yFor(accessor(r));
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-
-      rows.forEach((r, idx) => {
-        const x = xFor(idx);
-        const y = yFor(accessor(r));
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-    }
-
-    plotLine(r => r.dripIncomeEach, '#7c3aed', 2, true);
-    plotLine(r => r.fixedIncomeEach, '#0071e3', primaryMode === 'dollar' ? 3 : 2.2);
-    plotLine(r => r.swrDrawEach, '#28a745', primaryMode === 'percent' ? 3.2 : 2.5);
+function applyPreset(type) {
+  if (type === 'base') {
+    document.getElementById('simCapital').value = 2390000;
+    document.getElementById('simDraw').value = 100000;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 12;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'expanded') {
+    document.getElementById('simCapital').value = 4390000;
+    document.getElementById('simDraw').value = 120000;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'crisis') {
+    document.getElementById('simCapital').value = 2390000;
+    document.getElementById('simDraw').value = 90000;
+    document.getElementById('simRate').value = 5.25;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 4.0;
+    document.getElementById('simRmt').value = 35000;
   }
+  updateSim();
+}
 
-  function computeCrisisSimulation(C0, D, w) {
-    const scen = crisisScenarios[activeCrisis];
-    document.getElementById('crisisTitle').textContent = scen.title;
-    document.getElementById('crisisSeverityBadge').textContent = scen.badge;
-    document.getElementById('crisisSummary').textContent = scen.summary;
-    document.getElementById('crisisChartNote').textContent = scen.note;
+function updateSim() {
+  const capital = parseFloat(document.getElementById('simCapital').value);
+  const draw0 = parseFloat(document.getElementById('simDraw').value);
+  const rate = parseFloat(document.getElementById('simRate').value) / 100;
+  const years = parseInt(document.getElementById('simYears').value, 10);
+  const inf = parseFloat(document.getElementById('simInf').value) / 100;
+  const rmt = parseFloat(document.getElementById('simRmt').value);
 
-    const bufferTarget = Math.min(200000, C0 * 0.10);
-    let poolFixed = C0;
-    let poolSwr = C0;
-    let investedBuffer = C0 - bufferTarget;
-    let cashReserve = bufferTarget;
+  document.getElementById('lblCapital').textContent = fmtCAD(capital);
+  document.getElementById('lblDraw').textContent = fmtCAD(draw0);
+  document.getElementById('lblRate').textContent = (rate * 100).toFixed(2) + '%';
+  document.getElementById('lblYears').textContent = years + ' yrs';
+  document.getElementById('lblInf').textContent = (inf * 100).toFixed(1) + '%';
+  document.getElementById('lblRmt').textContent = fmtCAD(rmt);
 
-    const series = [{
-      year: 0,
-      poolFixed,
-      poolSwr,
-      poolBuffered: investedBuffer + cashReserve
-    }];
+  const day1Each = 0.5 * capital * rate;
+  const targetPool = rate > 0 ? (200000 / rate) : 0;
+  document.getElementById('outDay1').textContent = fmtCAD(day1Each);
+  document.getElementById('outDay1Sub').textContent = fmtCAD(capital * rate) + ' combined gross distribution';
+  document.getElementById('outTargetCap').textContent = 'Target pool: ' + fmtCAD(targetPool) + ' (' + fmtCAD(targetPool / 2) + ' each)';
 
-    let minSwrPool = C0;
+  let poolPartial = capital;
+  let poolFull = capital;
+  let crossYear = null;
+  if (day1Each >= 100000) crossYear = 0;
 
-    for (let t = 0; t < scen.returns.length; t++) {
-      const ret = scen.returns[t];
-      const yld = scen.yields[t];
-      const esc = scen.inflationEscalate ? scen.inflationEscalate[t] : 1.0;
-      const activeFixedDraw = (D > 0 ? D : 100000) * esc;
+  const seriesPartial = [day1Each];
+  const seriesFull = [day1Each];
+  const tbody = document.querySelector('#simTable tbody');
+  tbody.innerHTML = '';
 
-      // 1. Fixed Dollar Draw Pool
-      poolFixed = Math.max(0, poolFixed * (1 + ret) - activeFixedDraw);
+  for (let t = 1; t <= years; t++) {
+    const startP = poolPartial;
+    const grossP = startP * rate;
+    const inflDraw = draw0 * Math.pow(1 + inf, t - 1);
+    const netPortfolioDraw = Math.max(0, inflDraw - rmt);
+    const reinvested = grossP - netPortfolioDraw;
+    poolPartial = Math.max(0, startP + reinvested);
+    poolFull = poolFull * (1 + rate);
 
-      // 2. 4% Dynamic Guardrail Pool
-      const swrWithdrawal = poolSwr * w;
-      poolSwr = Math.max(0, poolSwr * (1 + ret) - swrWithdrawal);
-      if (poolSwr < minSwrPool) minSwrPool = poolSwr;
+    const incPartialEach = 0.5 * poolPartial * rate;
+    const incFullEach = 0.5 * poolFull * rate;
+    seriesPartial.push(incPartialEach);
+    seriesFull.push(incFullEach);
 
-      // 3. 4% Guardrail + 2-Yr Cash Buffer (reinvests distributions during negative return years)
-      const bufferedDraw = (investedBuffer + cashReserve) * w;
-      if (ret < 0 && cashReserve >= bufferedDraw) {
-        cashReserve -= bufferedDraw;
-        investedBuffer = investedBuffer * (1 + ret);
-      } else {
-        investedBuffer = Math.max(0, investedBuffer * (1 + ret) - bufferedDraw);
-        // Replenish cash reserve slowly in positive years
-        if (ret > 0.05 && cashReserve < bufferTarget) {
-          const topUp = Math.min(bufferTarget - cashReserve, investedBuffer * 0.02);
-          investedBuffer -= topUp;
-          cashReserve += topUp;
-        }
-      }
-
-      series.push({
-        year: t + 1,
-        poolFixed,
-        poolSwr,
-        poolBuffered: investedBuffer + cashReserve
-      });
+    if (crossYear === null && incPartialEach >= 100000) {
+      const prev = seriesPartial[t - 1];
+      const frac = (100000 - prev) / Math.max(1, incPartialEach - prev);
+      crossYear = (t - 1 + Math.max(0, Math.min(1, frac))).toFixed(1);
     }
 
-    latestCrisisSeries = series;
-    document.getElementById('crisisTroughPool').textContent = fmtCurrency(minSwrPool);
-    document.getElementById('crisisTroughEach').textContent = fmtCurrency(minSwrPool * 0.5) + ' per brother';
-    document.getElementById('crisisTroughDraw').textContent = fmtCurrency(minSwrPool * 0.5 * w);
-    document.getElementById('crisisVsFixed').textContent =
-      `vs. ${fmtCurrency((D > 0 ? D : 100000) * 0.5)} fixed draw each`;
-
-    drawCrisisChart(series);
-  }
-
-  function drawCrisisChart(series) {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = crisisCanvas.parentElement.getBoundingClientRect();
-    crisisCanvas.width = rect.width * dpr;
-    crisisCanvas.height = rect.height * dpr;
-    crisisCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const w = rect.width;
-    const h = rect.height;
-    const pad = { top: 18, right: 20, bottom: 32, left: 68 };
-    const plotW = w - pad.left - pad.right;
-    const plotH = h - pad.top - pad.bottom;
-
-    crisisCtx.clearRect(0, 0, w, h);
-
-    let maxVal = 1000000;
-    series.forEach(s => {
-      maxVal = Math.max(maxVal, s.poolFixed, s.poolSwr, s.poolBuffered);
-    });
-    maxVal = Math.ceil(maxVal / 500000) * 500000;
-
-    const xFor = (idx) => pad.left + (idx / (series.length - 1)) * plotW;
-    const yFor = (val) => pad.top + plotH - (val / maxVal) * plotH;
-
-    crisisCtx.strokeStyle = 'rgba(0,0,0,0.06)';
-    crisisCtx.lineWidth = 1;
-    crisisCtx.fillStyle = '#6e6e73';
-    crisisCtx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
-    crisisCtx.textAlign = 'right';
-    crisisCtx.textBaseline = 'middle';
-
-    for (let i = 0; i <= 4; i++) {
-      const val = (maxVal / 4) * i;
-      const y = yFor(val);
-      crisisCtx.beginPath();
-      crisisCtx.moveTo(pad.left, y);
-      crisisCtx.lineTo(w - pad.right, y);
-      crisisCtx.stroke();
-      crisisCtx.fillText('$' + (val / 1000000).toFixed(1) + 'M', pad.left - 8, y);
-    }
-
-    crisisCtx.textAlign = 'center';
-    crisisCtx.textBaseline = 'top';
-    series.forEach((s, idx) => {
-      if (idx % 2 === 0 || idx === series.length - 1) {
-        crisisCtx.fillText('Yr ' + s.year, xFor(idx), pad.top + plotH + 8);
-      }
-    });
-
-    function plotCurve(accessor, color, width) {
-      crisisCtx.save();
-      crisisCtx.strokeStyle = color;
-      crisisCtx.lineWidth = width;
-      crisisCtx.beginPath();
-      series.forEach((s, idx) => {
-        const x = xFor(idx);
-        const y = yFor(accessor(s));
-        if (idx === 0) crisisCtx.moveTo(x, y);
-        else crisisCtx.lineTo(x, y);
-      });
-      crisisCtx.stroke();
-      crisisCtx.restore();
-    }
-
-    plotCurve(s => s.poolFixed, '#dc2626', 2.5);
-    plotCurve(s => s.poolSwr, '#28a745', 2.8);
-    plotCurve(s => s.poolBuffered, '#0d9488', 3.0);
-  }
-
-  canvas.addEventListener('mousemove', (e) => {
-    if (!latestSeries.length) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const padLeft = 72;
-    const padRight = 24;
-    const plotW = rect.width - padLeft - padRight;
-    const ratio = Math.max(0, Math.min(1, (x - padLeft) / plotW));
-    const idx = Math.round(ratio * (latestSeries.length - 1));
-    const row = latestSeries[idx];
-
-    tooltip.innerHTML = `
-      <div style="font-weight:700;margin-bottom:4px;">Year ${row.year} Snapshot (Per Brother)</div>
-      <div style="color:#60a5fa;">Fixed Draw Yield: <strong>${fmtCurrency(row.fixedIncomeEach)}</strong></div>
-      <div style="color:#4ade80;">4% Rule Payout: <strong>${fmtCurrency(row.swrDrawEach)}</strong></div>
-      <div style="color:#c084fc;">100% DRIP Yield: <strong>${fmtCurrency(row.dripIncomeEach)}</strong></div>
-      <div style="margin-top:4px;font-size:11px;color:#d1d5db;">4% Rule Pool: ${fmtCurrency(row.poolSwr)}</div>
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>Year ${t}</strong></td>
+      <td class="num">${fmtCAD(startP)}</td>
+      <td class="num">${fmtCAD(grossP)}</td>
+      <td class="num">${fmtCAD(netPortfolioDraw)}</td>
+      <td class="num" style="color:${reinvested >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtCAD(reinvested)}</td>
+      <td class="num"><strong>${fmtCAD(poolPartial)}</strong></td>
+      <td class="num" style="color:${incPartialEach >= 100000 ? 'var(--success)' : 'var(--accent)'};"><strong>${fmtCAD(incPartialEach)}</strong></td>
     `;
-    tooltip.style.opacity = '1';
-    const leftPos = Math.min(rect.width - 225, Math.max(12, x + 12));
-    tooltip.style.left = leftPos + 'px';
-    tooltip.style.top = '16px';
-  });
-
-  canvas.addEventListener('mouseleave', () => {
-    tooltip.style.opacity = '0';
-  });
-
-  modeDollarBtn.addEventListener('click', () => {
-    primaryMode = 'dollar';
-    modeDollarBtn.classList.add('active');
-    modePercentBtn.classList.remove('active');
-    computeSimulation();
-  });
-
-  modePercentBtn.addEventListener('click', () => {
-    primaryMode = 'percent';
-    modePercentBtn.classList.add('active');
-    modeDollarBtn.classList.remove('active');
-    computeSimulation();
-  });
-
-  presetBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      presetBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const preset = btn.dataset.preset;
-      if (preset === 'baseline') {
-        capitalSlider.value = 2390000;
-        drawSlider.value = 100000;
-        swrSlider.value = 4.0;
-        yieldSlider.value = 7.0;
-        yearsSlider.value = 15;
-        modeDollarBtn.click();
-      } else if (preset === 'swr4') {
-        capitalSlider.value = 2390000;
-        drawSlider.value = 95600;
-        swrSlider.value = 4.0;
-        yieldSlider.value = 7.0;
-        yearsSlider.value = 15;
-        modePercentBtn.click();
-      } else if (preset === 'expanded') {
-        capitalSlider.value = 4390000;
-        drawSlider.value = 120000;
-        swrSlider.value = 4.0;
-        yieldSlider.value = 7.0;
-        yearsSlider.value = 15;
-        modePercentBtn.click();
-      }
-    });
-  });
-
-  crisisTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      crisisTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeCrisis = tab.dataset.crisis;
-      computeCrisisSimulation(
-        parseFloat(capitalSlider.value),
-        parseFloat(drawSlider.value),
-        parseFloat(swrSlider.value) / 100
-      );
-    });
-  });
-
-  // Checklist interactivity
-  const checks = document.querySelectorAll('.prep-check');
-  const progressEl = document.getElementById('checklistProgress');
-  function updateChecklist() {
-    let count = 0;
-    checks.forEach(cb => {
-      const parent = cb.closest('.checklist-item');
-      if (cb.checked) {
-        count++;
-        parent.classList.add('checked');
-      } else {
-        parent.classList.remove('checked');
-      }
-    });
-    progressEl.textContent = `${count} / ${checks.length} Completed`;
+    tbody.appendChild(tr);
   }
-  checks.forEach(cb => cb.addEventListener('change', updateChecklist));
 
-  [capitalSlider, drawSlider, swrSlider, yieldSlider, yearsSlider].forEach(el => {
-    el.addEventListener('input', computeSimulation);
+  document.getElementById('outCrossYear').textContent = crossYear === 0 ? 'Day 1 (Achieved)' : (crossYear !== null ? 'Year ' + crossYear : '>' + years + ' Years');
+  document.getElementById('outEndPartial').textContent = fmtCAD(seriesPartial[years]);
+  document.getElementById('outEndPool').textContent = 'Ending combined pool: ' + fmtCAD(poolPartial);
+  document.getElementById('outEndFull').textContent = fmtCAD(seriesFull[years]);
+  document.getElementById('outEndFullPool').textContent = 'Full DRIP pool: ' + fmtCAD(poolFull);
+
+  drawSimSVG(seriesPartial, seriesFull, years);
+  saveUserPrefs();
+}
+
+function drawSimSVG(sPartial, sFull, years) {
+  const svg = document.getElementById('simChart');
+  const W = 900, H = 320, padL = 75, padR = 30, padT = 25, padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxVal = Math.max(120000, ...sFull, ...sPartial) * 1.08;
+  const minVal = 0;
+
+  const xPos = i => padL + (i / years) * plotW;
+  const yPos = v => padT + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
+
+  let gridHTML = '';
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const val = (maxVal / steps) * i;
+    const y = yPos(val);
+    gridHTML += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e2e8" stroke-width="1"/>`;
+    gridHTML += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6e6e73" font-family="monospace">$${Math.round(val / 1000)}k</text>`;
+  }
+
+  for (let t = 0; t <= years; t += Math.max(1, Math.floor(years / 10))) {
+    const x = xPos(t);
+    gridHTML += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#6e6e73">Yr ${t}</text>`;
+  }
+
+  const ptsPartial = sPartial.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+  const ptsFull = sFull.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+  const areaPartial = `${padL},${yPos(0)} ${ptsPartial} ${xPos(years)},${yPos(0)}`;
+  const targetY = yPos(100000);
+
+  svg.innerHTML = `
+    ${gridHTML}
+    <polygon points="${areaPartial}" fill="rgba(0, 102, 204, 0.10)"/>
+    <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6,5"/>
+    <text x="${W - padR - 6}" y="${targetY - 6}" text-anchor="end" font-size="11" font-weight="bold" fill="#c92a2a">$100k/Yr Target</text>
+    <polyline fill="none" stroke="#1b873f" stroke-width="2.5" points="${ptsFull}"/>
+    <polyline fill="none" stroke="#0066cc" stroke-width="3" points="${ptsPartial}"/>
+    ${sPartial.map((v, i) => `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="3.5" fill="#0066cc"/>`).join('')}
+  `;
+}
+
+// =========================================================================
+// 3. CRISIS PREPAREDNESS CALCULATOR
+// =========================================================================
+function updatePrep() {
+  const adults = parseInt(document.getElementById('prepAdults').value, 10);
+  const months = parseInt(document.getElementById('prepMonths').value, 10);
+  const tier = parseInt(document.getElementById('prepEnergy').value, 10);
+  const bullion = parseInt(document.getElementById('prepBullion').value, 10);
+
+  document.getElementById('lblAdults').textContent = adults + ' Adults';
+  document.getElementById('lblMonths').textContent = months + ' Months';
+  const tierLabels = {
+    1: 'Tier 1: Wood + 7kW Gen',
+    2: 'Tier 2: Wood + LFP + Gen',
+    3: 'Tier 3: Full Off-Grid Solar/Wind'
+  };
+  document.getElementById('lblEnergyTier').textContent = tierLabels[tier];
+  document.getElementById('lblBullion').textContent = fmtCAD(bullion);
+
+  const energyCosts = { 1: 11500, 2: 24000, 3: 46000 };
+  const foodCost = adults * months * 320 + months * 110; // $320/adult/mo + $110/mo 2-cat reserve
+  const marineCost = 4500;
+  const total = energyCosts[tier] + foodCost + marineCost + bullion;
+
+  document.getElementById('outPrepTotal').textContent = fmtCAD(total);
+  document.getElementById('outPrepFood').textContent = fmtCAD(foodCost);
+  document.getElementById('outPrepFoodSub').textContent = `${adults} adults + 2 cats for ${months} months`;
+  document.getElementById('outPrepLiquid').textContent = fmtCAD(bullion);
+}
+
+// =========================================================================
+// 4. DESTINATION WEIGHTED DECISION MATRIX
+// =========================================================================
+const destinations = [
+  {
+    name: 'Quidi Vidi Village & East End St. John's',
+    budget: '$625k – $950k CAD',
+    profile: 'Historic harbour cove 5 mins from downtown & Health Sciences Centre; walkable trails, direct Atlantic access, top RMT clinic catchment.',
+    scores: { ocean: 9.5, rmt: 9.5, crisis: 7.5, health: 10.0, safety: 8.5, price: 6.5 }
+  },
+  {
+    name: 'Logy Bay – Middle Cove – Outer Cove (Avalon)',
+    budget: '$650k – $1.15M CAD',
+    profile: 'Dramatic oceanfront cliffs & 1–3 acre lots 12 mins north of St. John's; ideal for woodstove/solar/well autonomy + home RMT suite.',
+    scores: { ocean: 10.0, rmt: 8.5, crisis: 9.2, health: 9.5, safety: 9.8, price: 6.2 }
+  },
+  {
+    name: 'Portugal Cove – St. Philip's (Conception Bay)',
+    budget: '$520k – $850k CAD',
+    profile: 'Sheltered western sunsets facing Bell Island, 15 mins to St. John's; strong value on larger acreage, marina access, quiet residential.',
+    scores: { ocean: 9.2, rmt: 8.5, crisis: 9.0, health: 9.2, safety: 9.5, price: 7.8 }
+  },
+  {
+    name: 'Torbay & Flatrock Coastal Corridor',
+    budget: '$480k – $780k CAD',
+    profile: '15–20 mins north of St. John's; modern detached homes with larger lots, straightforward home-occupation zoning, lower cash outlay.',
+    scores: { ocean: 8.5, rmt: 8.2, crisis: 8.8, health: 9.0, safety: 9.5, price: 8.4 }
+  },
+  {
+    name: 'Southlands / Kilbride / Goulds (St. John's South)',
+    budget: '$450k – $680k CAD',
+    profile: 'Newer energy-efficient construction, 10 mins to urban amenities, maximum leftover capital for ETF pool.',
+    scores: { ocean: 5.5, rmt: 9.0, crisis: 7.8, health: 9.5, safety: 8.8, price: 9.0 }
+  },
+  {
+    name: 'Cape Breton Island, Nova Scotia (Alternative)',
+    budget: '$420k – $750k CAD',
+    profile: 'Scenic coastal acreage & lower home prices, but unregulated RMT market and 4.5-hr distance from Halifax tertiary psychiatric care.',
+    scores: { ocean: 9.2, rmt: 6.2, crisis: 8.5, health: 5.5, safety: 9.0, price: 8.8 }
+  },
+  {
+    name: 'Retain Arelee, SK Farm (Status Quo)',
+    budget: '$0 Acquisition (Existing)',
+    profile: '1,100 acres & Quonset shop; high grain/well capacity, but -40°C heating load, rural crime corridor, and illiquid farmland capital.',
+    scores: { ocean: 1.0, rmt: 6.8, crisis: 7.2, health: 7.5, safety: 6.0, price: 9.5 }
+  }
+];
+
+function updateMatrix() {
+  const w = {
+    ocean: parseInt(document.getElementById('wOcean').value, 10),
+    rmt: parseInt(document.getElementById('wRmt').value, 10),
+    crisis: parseInt(document.getElementById('wCrisis').value, 10),
+    health: parseInt(document.getElementById('wHealth').value, 10),
+    safety: parseInt(document.getElementById('wSafety').value, 10),
+    price: parseInt(document.getElementById('wPrice').value, 10)
+  };
+  document.getElementById('wOceanVal').textContent = w.ocean;
+  document.getElementById('wRmtVal').textContent = w.rmt;
+  document.getElementById('wCrisisVal').textContent = w.crisis;
+  document.getElementById('wHealthVal').textContent = w.health;
+  document.getElementById('wSafetyVal').textContent = w.safety;
+  document.getElementById('wPriceVal').textContent = w.price;
+
+  const totalW = w.ocean + w.rmt + w.crisis + w.health + w.safety + w.price;
+  const ranked = destinations.map(d => {
+    const weighted = (
+      d.scores.ocean * w.ocean +
+      d.scores.rmt * w.rmt +
+      d.scores.crisis * w.crisis +
+      d.scores.health * w.health +
+      d.scores.safety * w.safety +
+      d.scores.price * w.price
+    ) / totalW;
+    return { ...d, score: weighted };
+  }).sort((a, b) => b.score - a.score);
+
+  const tbody = document.querySelector('#matrixTable tbody');
+  tbody.innerHTML = '';
+  ranked.forEach((item, idx) => {
+    const pct = (item.score * 10).toFixed(1);
+    const color = idx === 0 ? 'var(--success)' : (idx <= 2 ? 'var(--accent)' : 'var(--ink-muted)');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="pill ${idx === 0 ? 'pill-green' : 'pill-blue'}">#${idx + 1}</span> <strong>${item.name}</strong></td>
+      <td style="white-space:nowrap;">${item.budget}</td>
+      <td style="font-size:13px; color:var(--ink-secondary);">${item.profile}</td>
+      <td>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;">
+          <span>${item.score.toFixed(2)} / 10</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// =========================================================================
+// 5. PERSISTENT MASTER EXECUTION CHECKLIST
+// =========================================================================
+const checklistData = [
+  { id: 'c1', phase: 'Phase 1: Estate & Tax', title: 'Execute Formal 50/50 Brother Co-Ownership & Division Agreement', meta: 'Legal documentation governing the equal division of Arelee 1,100-acre proceeds and joint NL asset governance.' },
+  { id: 'c2', phase: 'Phase 1: Estate & Tax', title: 'Obtain Farm & Condo Appraisals + CRA Qualified Farm Property (QFP) Audit', meta: 'Confirm eligibility for the $1,250,000 Lifetime Capital Gains Exemption per owner before listing.' },
+  { id: 'c3', phase: 'Phase 1: Estate & Tax', title: 'Coordinate Dec 31 Provincial Tax Residency Cutoff Date', meta: 'Close major capital gains while still SK tax-resident on Dec 31 to save 3.65%–7.30% marginal tax vs. NL.' },
+  { id: 'c4', phase: 'Phase 2: RMT Career', title: 'Complete Axiom Career College RMT Diploma & Clinical Practicum Hours', meta: 'Ensure official transcripts document full 2,200-hour national competency alignment for CMTNL.' },
+  { id: 'c5', phase: 'Phase 2: RMT Career', title: 'Apply to CMTNL Initial Registration & Book Certification Exams', meta: 'Submit transcripts, RCMP Vulnerable Sector Check (<6 mos), Standard First Aid/CPR-C, and complete CMTNL Jurisprudence Exam.' },
+  { id: 'c6', phase: 'Phase 2: RMT Career', title: 'Activate NLMTA Membership & $3M+ Professional Liability Insurance', meta: 'Mandatory prerequisite before CMTNL issues active registration number for direct insurance billing.' },
+  { id: 'c7', phase: 'Phase 3: Capital Deployment', title: 'Max Out TFSAs for All Adult Household Members ($109k+ Room Each)', meta: 'Deploy highest-yielding covered-call/dividend ETFs inside TFSAs for 100% tax-free, OAS-safe cash flow.' },
+  { id: 'c8', phase: 'Phase 3: Capital Deployment', title: 'Deploy $2.39M (or $4.39M) Non-Registered ETF Portfolio', meta: '35% Canadian Dividend/Infra, 35% High-ROC Covered Call, 15% T-Bill Dry Powder, 15% Gold/Real Assets.' },
+  { id: 'c9', phase: 'Phase 3: Capital Deployment', title: 'Establish 24-Month Cash / T-Bill Buffer (CBIL / CASH.TO)', meta: 'Eliminates forced selling during equity bear markets or banking liquidity freezes.' },
+  { id: 'c10', phase: 'Phase 4: Real Estate', title: 'Engage St. John's / Avalon Realtor & Structural Coastal Inspector', meta: 'Target Quidi Vidi, Logy Bay-Middle Cove-Outer Cove, Portugal Cove-St. Philip's, or Torbay for an all-cash ($0 mortgage) closing.' },
+  { id: 'c11', phase: 'Phase 4: Real Estate', title: 'Verify Municipal Home-Occupation Zoning & Bell Aliant FibreOP', meta: 'Confirm single-room RMT studio approval, off-street client parking, and symmetrical fiber internet.' },
+  { id: 'c12', phase: 'Phase 5: Healthcare', title: 'Request Full EMR & Prescription Transfers 60 Days Pre-Move', meta: 'Transition psychiatric/specialist care to St. John's Eastern Zone / Health Sciences Centre and register for NL MCP card.' },
+  { id: 'c13', phase: 'Phase 6: Two-Cat Ops', title: 'Book Air Canada In-Cabin Pet Spots (2 Passengers = 2 Carriers)', meta: 'Schedule vet wellness check + trial gabapentin dose 14 days pre-flight; request CATSA private screening rooms.' },
+  { id: 'c14', phase: 'Phase 7: Crisis Fortification', title: 'Install EPA Woodstove, 5-Cord Dry Hardwood & Dual-Fuel Generator / LFP Bank', meta: 'Protects against North Atlantic ice-storm grid outages and sovereign energy shocks.' },
+  { id: 'c15', phase: 'Phase 7: Crisis Fortification', title: 'Stock 6-Month Rolling Pantry, Water Filtration & Two-Cat Supply Vault', meta: 'Buffers against 14–60 day Marine Atlantic ferry/port disruptions.' },
+  { id: 'c16', phase: 'Phase 7: Crisis Fortification', title: 'Establish Physical Bullion & Multi-Currency Cash Reserve', meta: 'Keep CAD/USD cash + 1-oz Canadian Maple Leaf coins in a bolted fireproof safe.' }
+];
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}');
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = '';
+  let doneCount = 0;
+
+  checklistData.forEach(item => {
+    const isDone = !!saved[item.id];
+    if (isDone) doneCount++;
+    const div = document.createElement('label');
+    div.className = 'checklist-item' + (isDone ? ' done' : '');
+    div.innerHTML = `
+      <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)">
+      <div>
+        <div class="chk-title"><span class="pill pill-blue" style="margin-right:6px;">${item.phase}</span>${item.title}</div>
+        <div class="chk-meta">${item.meta}</div>
+      </div>
+    `;
+    container.appendChild(div);
   });
 
-  window.addEventListener('resize', () => {
-    drawChart(latestSeries);
-    drawCrisisChart(latestCrisisSeries);
-  });
+  const pct = Math.round((doneCount / checklistData.length) * 100);
+  document.getElementById('checklistBadge').textContent = pct + '%';
+  document.getElementById('checklistProgressText').textContent = `${doneCount} of ${checklistData.length} Completed (${pct}%)`;
+}
 
-  computeSimulation();
-})();
+function toggleCheck(id, val) {
+  const saved = JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}');
+  saved[id] = val;
+  localStorage.setItem('robertson_reloc_checks', JSON.stringify(saved));
+  renderChecklist();
+}
+
+// =========================================================================
+// 6. RMT CLINIC CALCULATOR & STATE PERSISTENCE
+// =========================================================================
+function updateRmtCalc() {
+  const clients = parseInt(document.getElementById('rmtClients').value, 10);
+  const fee = parseInt(document.getElementById('rmtFee').value, 10);
+  const weeks = parseInt(document.getElementById('rmtWeeks').value, 10);
+  const split = parseFloat(document.getElementById('rmtModel').value);
+
+  document.getElementById('lblRmtClients').textContent = clients + ' clients/wk';
+  document.getElementById('lblRmtFee').textContent = '$' + fee;
+  document.getElementById('lblRmtWeeks').textContent = weeks + ' wks';
+  document.getElementById('lblRmtModel').textContent = split === 1.0 ? 'Home Studio (100%)' : (split === 0.7 ? '70/30 Clinic Split' : '75% Co-Op');
+
+  const gross = clients * fee * weeks;
+  const net = split === 1.0 ? Math.max(0, gross - 4500) : gross * split;
+  const capital = parseFloat(document.getElementById('simCapital').value);
+  const rate = parseFloat(document.getElementById('simRate').value) / 100;
+  const etfEach = 0.5 * capital * rate;
+
+  document.getElementById('outRmtGross').textContent = fmtCAD(gross);
+  document.getElementById('outRmtNet').textContent = fmtCAD(net);
+  document.getElementById('outRmtCombined').textContent = fmtCAD(etfEach + net);
+}
+
+function saveUserPrefs() {
+  const prefs = {
+    capital: document.getElementById('simCapital').value,
+    draw: document.getElementById('simDraw').value,
+    rate: document.getElementById('simRate').value,
+    years: document.getElementById('simYears').value,
+    inf: document.getElementById('simInf').value,
+    rmt: document.getElementById('simRmt').value
+  };
+  localStorage.setItem('robertson_reloc_prefs', JSON.stringify(prefs));
+}
+
+function loadUserPrefs() {
+  const raw = localStorage.getItem('robertson_reloc_prefs');
+  if (!raw) return;
+  try {
+    const p = JSON.parse(raw);
+    if (p.capital) document.getElementById('simCapital').value = p.capital;
+    if (p.draw) document.getElementById('simDraw').value = p.draw;
+    if (p.rate) document.getElementById('simRate').value = p.rate;
+    if (p.years) document.getElementById('simYears').value = p.years;
+    if (p.inf) document.getElementById('simInf').value = p.inf;
+    if (p.rmt) document.getElementById('simRmt').value = p.rmt;
+  } catch (e) {}
+}
+
+function exportStateJSON() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    simulator: JSON.parse(localStorage.getItem('robertson_reloc_prefs') || '{}'),
+    checklist: JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}')
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'robertson_relocation_state_2026.json';
+  a.click();
+}
+
+function resetAllState() {
+  localStorage.removeItem('robertson_reloc_prefs');
+  localStorage.removeItem('robertson_reloc_checks');
+  applyPreset('base');
+  renderChecklist();
+}
+
+// Boot
+window.addEventListener('DOMContentLoaded', () => {
+  loadUserPrefs();
+  updateSim();
+  updatePrep();
+  updateMatrix();
+  updateRmtCalc();
+  renderChecklist();
+});
 </script>
 </body>
 </html>
