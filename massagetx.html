@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>RMT Clinical Treatment Protocols — Complete Clinical Reference</title>
+<style>
+  :root {
+    --bg-primary: #f2f4f8;
+    --bg-gradient: radial-gradient(circle at 12% 18%, rgba(160, 205, 255, 0.55) 0%, transparent 45%),
+                   radial-gradient(circle at 88% 14%, rgba(212, 185, 255, 0.50) 0%, transparent 48%),
+                   radial-gradient(circle at 52% 85%, rgba(155, 232, 215, 0.45) 0%, transparent 50%),
+                   linear-gradient(135deg, #eef2f7 0%, #e4eaf3 50%, #edf1f8 100%);
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.78);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --glass-border-outer: rgba(15, 23, 42, 0.08);
+    --glass-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.09), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    --glass-inset: inset 0 1.5px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(15, 23, 42, 0.03);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-blue: #007aff;
+    --accent-indigo: #5856d6;
+    --accent-teal: #0d9488;
+    --accent-amber: #d97706;
+    --accent-rose: #e11d48;
+    --danger-bg: rgba(225, 29, 72, 0.09);
+    --danger-border: rgba(225, 29, 72, 0.28);
+    --danger-text: #9f1239;
+    --safe-bg: rgba(13, 148, 136, 0.09);
+    --safe-border: rgba(13, 148, 136, 0.26);
+    --safe-text: #115e59;
+    --pill-active-bg: #ffffff;
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --blur: blur(24px) saturate(180%);
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #090d16;
+    --bg-gradient: radial-gradient(circle at 15% 15%, rgba(28, 78, 148, 0.42) 0%, transparent 48%),
+                   radial-gradient(circle at 85% 20%, rgba(88, 52, 148, 0.36) 0%, transparent 50%),
+                   radial-gradient(circle at 50% 88%, rgba(16, 112, 108, 0.32) 0%, transparent 52%),
+                   linear-gradient(145deg, #070a11 0%, #0d1322 50%, #090e1a 100%);
+    --glass-bg: rgba(24, 33, 52, 0.58);
+    --glass-bg-elevated: rgba(30, 41, 64, 0.74);
+    --glass-bg-subtle: rgba(18, 25, 40, 0.46);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-outer: rgba(0, 0, 0, 0.45);
+    --glass-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+    --glass-inset: inset 0 1px 0.5px rgba(255, 255, 255, 0.16), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-indigo: #818cf8;
+    --accent-teal: #2dd4bf;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+    --danger-bg: rgba(244, 63, 94, 0.14);
+    --danger-border: rgba(251, 113, 133, 0.32);
+    --danger-text: #fda4af;
+    --safe-bg: rgba(45, 212, 191, 0.12);
+    --safe-border: rgba(45, 212, 191, 0.3);
+    --safe-text: #5eead4;
+    --pill-active-bg: rgba(51, 65, 85, 0.85);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.55;
+    padding-bottom: env(safe-area-inset-bottom, 32px);
+    transition: color 0.25s ease;
+  }
+
+  /* Ambient floating orbs for Liquid Glass refraction depth */
+  .ambient-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: 380px;
+    height: 380px;
+    background: rgba(56, 189, 248, 0.28);
+    top: -90px;
+    left: -80px;
+  }
+  .orb-2 {
+    width: 420px;
+    height: 420px;
+    background: rgba(168, 85, 247, 0.22);
+    top: 28%;
+    right: -110px;
+    animation-delay: -7s;
+  }
+  .orb-3 {
+    width: 360px;
+    height: 360px;
+    background: rgba(20, 184, 166, 0.22);
+    bottom: -100px;
+    left: 22%;
+    animation-delay: -14s;
+  }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(28px, -24px, 0) scale(1.07); }
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) 16px 48px;
+  }
+
+  /* Liquid Glass Surface Primitive */
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-inset);
+    border-radius: var(--radius-xl);
+  }
+
+  .glass-card {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), var(--glass-inset);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+
+  /* Sticky Top Header & Navigation */
+  .top-header {
+    position: sticky;
+    top: max(10px, env(safe-area-inset-top));
+    z-index: 40;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 16px rgba(0, 122, 255, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+  }
+
+  .brand-title h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .brand-title p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1;
+    justify-content: flex-end;
+    min-width: 220px;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex-grow: 1;
+    max-width: 340px;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 34px 0 36px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+    transition: all 0.2s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-input:focus {
+    background: var(--glass-bg-elevated);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(148, 163, 184, 0.25);
+    color: var(--text-primary);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    place-items: center;
+    padding: 0;
+  }
+
+  .search-clear.visible {
+    display: grid;
+  }
+
+  .icon-btn {
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: var(--glass-inset);
+    transition: all 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--glass-bg-elevated);
+    transform: translateY(-1px);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Segmented Control Condition Tabs (Scrollable on mobile) */
+  .condition-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px;
+    border-radius: 16px;
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .condition-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-pill {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tab-pill:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .tab-pill.active {
+    background: var(--pill-active-bg);
+    color: var(--text-primary);
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), var(--glass-inset);
+  }
+
+  .tab-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Condition Hero Banner */
+  .condition-view {
+    display: none;
+    animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .condition-view.active {
+    display: block;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-card {
+    padding: 24px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset);
+  }
+
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 78ch;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .meta-chip {
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--glass-inset);
+  }
+
+  .meta-chip-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .meta-chip-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Sub-navigation Jump Pills inside a protocol */
+  .subnav-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .subnav-bar::-webkit-scrollbar { display: none; }
+
+  .subnav-chip {
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--glass-inset);
+    transition: all 0.18s ease;
+  }
+  .subnav-chip:hover {
+    background: var(--glass-bg-elevated);
+    color: var(--accent-blue);
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stack-16 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Card Headings & Typography */
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 122, 255, 0.12);
+    color: var(--accent-blue);
+  }
+
+  .clean-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+  }
+
+  .clean-list li strong {
+    color: var(--text-primary);
+  }
+
+  /* Interactive Checklist Items */
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all 0.18s ease;
+    user-select: none;
+  }
+
+  .check-item:hover {
+    background: var(--glass-bg-elevated);
+  }
+
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent-blue);
+    background: rgba(255, 255, 255, 0.5);
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .check-item input[type="checkbox"]:checked {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+  }
+
+  .check-item input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .check-item.checked span {
+    text-decoration: line-through;
+    opacity: 0.62;
+  }
+
+  /* LORDFICHARO / Subjective Grid */
+  .lord-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .lord-item {
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset);
+  }
+
+  .lord-key {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+
+  .lord-letter {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: rgba(0, 122, 255, 0.14);
+    color: var(--accent-blue);
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .lord-val {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  /* 4 Ts Palpation Pill Grid */
+  .four-ts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .t-box {
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+  }
+
+  .t-box strong {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-indigo);
+    margin-bottom: 3px;
+  }
+
+  .t-box span {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  /* Safety / Contraindication Callout */
+  .callout-danger {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    color: var(--danger-text);
+  }
+
+  .callout-danger h3 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .callout-danger ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.89rem;
+  }
+
+  .callout-safe {
+    background: var(--safe-bg);
+    border: 1px solid var(--safe-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    color: var(--safe-text);
+    font-size: 0.89rem;
+  }
+
+  /* Positional / Phase Timeline Blocks */
+  .phase-block {
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset);
+    overflow: hidden;
+  }
+
+  .phase-header {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: rgba(148, 163, 184, 0.08);
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-family: inherit;
+  }
+
+  .phase-header-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .phase-num {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .phase-title-group h4 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .phase-title-group p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .chevron {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: transform 0.22s ease;
+  }
+
+  .phase-block.collapsed .chevron {
+    transform: rotate(-90deg);
+  }
+
+  .phase-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .phase-block.collapsed .phase-body {
+    display: none;
+  }
+
+  .sub-step {
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sub-step h5 {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* Responsive Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  th {
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.1);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* PIR Step Cards */
+  .pir-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+  }
+
+  .pir-card h4 {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+    color: var(--accent-indigo);
+  }
+
+  .pir-meta {
+    font-size: 0.81rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .pir-steps {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Search Highlight & Empty State */
+  mark.hl {
+    background: rgba(250, 204, 21, 0.45);
+    color: inherit;
+    padding: 0 3px;
+    border-radius: 4px;
+  }
+
+  .search-status {
+    display: none;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-status.visible {
+    display: flex;
+  }
+
+  /* Session Timer Floating Pill */
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inset);
+  }
+
+  .timer-presets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--accent-blue); color: #fff; }
+
+  .timer-display {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--accent-blue);
+    min-width: 64px;
+    text-align: center;
+  }
+
+  @media print {
+    .top-header, .subnav-bar, .timer-bar, .ambient-canvas { display: none !important; }
+    .condition-view { display: block !important; page-break-after: always; }
+    .phase-block.collapsed .phase-body { display: flex !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .glass-panel, .glass-card, .phase-block { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="app-shell">
+  <!-- Sticky Apple Liquid Glass Header -->
+  <header class="top-header glass-panel">
+    <div class="header-top-row">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">RMT</div>
+        <div class="brand-title">
+          <h1>Clinical Treatment Protocols</h1>
+          <p>Assessment, Contraindications, Positioning &amp; Homecare Reference</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="globalSearch" class="search-input" placeholder="Search muscles, tests, PIR, contraindications..." aria-label="Search treatment protocols">
+          <button type="button" id="clearSearch" class="search-clear" title="Clear search" aria-label="Clear search">×</button>
+        </div>
+        <button type="button" id="resetChecksBtn" class="icon-btn" title="Reset session checklists">↺ Reset</button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark Glass">◐ Theme</button>
+      </div>
+    </div>
+
+    <nav class="condition-tabs" role="tablist" aria-label="Treatment Conditions">
+      <button type="button" class="tab-pill active" role="tab" aria-selected="true" data-target="torticollis">
+        <span class="tab-dot" style="background:#007aff"></span>
+        Acute Acquired Torticollis
+      </button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-target="hyperkyphosis">
+        <span class="tab-dot" style="background:#5856d6"></span>
+        Functional Hyperkyphosis
+      </button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-target="sinusitis">
+        <span class="tab-dot" style="background:#0d9488"></span>
+        Sinusitis
+      </button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-target="headache">
+        <span class="tab-dot" style="background:#e11d48"></span>
+        Tension Headaches &amp; Migraine
+      </button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-target="spasm">
+        <span class="tab-dot" style="background:#d97706"></span>
+        Spasm / Cramp (Calf Case)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Quick Clinical Interval Timer -->
+  <div class="timer-bar" aria-label="Clinical Technique Timer">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:0.82rem;color:var(--text-secondary);">⏱ Technique Timer:</strong>
+      <div class="timer-presets">
+        <button type="button" class="preset-btn" data-sec="7">7s PIR Hold</button>
+        <button type="button" class="preset-btn" data-sec="15">15s Stretch</button>
+        <button type="button" class="preset-btn" data-sec="30">30s Temple</button>
+        <button type="button" class="preset-btn" data-sec="300">5m Steam/Heat</button>
+        <button type="button" class="preset-btn" data-sec="600">10m Acute</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span id="timerDisplay" class="timer-display">00:00</span>
+      <button type="button" id="timerStartPause" class="preset-btn">Start</button>
+      <button type="button" id="timerReset" class="preset-btn">Stop</button>
+    </div>
+  </div>
+
+  <div id="searchStatus" class="search-status" role="status">
+    <span id="searchStatusText"></span>
+    <button type="button" id="searchStatusReset" class="preset-btn">Show All</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ACUTE ACQUIRED TORTICOLLIS                                         -->
+  <!-- ===================================================================== -->
+  <section id="torticollis" class="condition-view active" data-title="Acute Acquired Torticollis">
+    <div class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="pill-badge" style="color:var(--accent-blue)">Cervical Acute / Subacute Protocol</span>
+        <span class="pill-badge">Reassess after 3–5 treatments</span>
+      </div>
+      <h2 class="hero-title">Massage Therapy Treatment Plan: Acute Acquired Torticollis</h2>
+      <p class="hero-subtitle">Sudden onset of painful, unilateral neck spasm with head sidebent toward the affected side and rotated away. Severe pain with movement and visible muscle guarding commonly involving the <strong>sternocleidomastoid (SCM), scalenes, levator scapulae, and trapezius</strong> (use assessment to determine primary involvement).</p>
+      <div class="meta-strip">
+        <div class="meta-chip">
+          <div class="meta-chip-label">Treatment Frequency</div>
+          <div class="meta-chip-value">Acute: 2–3×/week · Follow-up: 1×/week as mobility improves</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Primary Positioning</div>
+          <div class="meta-chip-value">Supine (or Sidelying on unaffected side); pillows/bolsters; avoid prone if painful</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Expected Recovery</div>
+          <div class="meta-chip-value">Gradual restoration of full ROM within 1–2 weeks</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav-bar" aria-label="Torticollis Sections">
+      <a href="#tort-goals" class="subnav-chip">Goals &amp; Outcomes</a>
+      <a href="#tort-subj" class="subnav-chip">LORDFICHARO</a>
+      <a href="#tort-obj" class="subnav-chip">Objective &amp; Special Tests</a>
+      <a href="#tort-contra" class="subnav-chip">Contraindications</a>
+      <a href="#tort-flow" class="subnav-chip">Session 1 &amp; Progressive Flow</a>
+      <a href="#tort-home" class="subnav-chip">Homecare</a>
+    </nav>
+
+    <div id="tort-goals" class="grid-2 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Treatment Goals</h3>
+          <span class="card-tag">5 Core Goals</span>
+        </div>
+        <ul class="clean-list">
+          <li>Decrease pain and muscle spasm.</li>
+          <li>Normalize resting tone in affected and compensating muscles.</li>
+          <li>Restore active and passive range of motion (AROM &amp; PROM).</li>
+          <li>Reintroduce proper postural alignment and breathing.</li>
+          <li>Educate client on self-care strategies to reduce recurrence.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">✨ Expected Outcomes</h3>
+          <span class="card-tag">1–2 Weeks</span>
+        </div>
+        <ul class="clean-list">
+          <li>Gradual restoration of full cervical ROM within 1–2 weeks.</li>
+          <li>Marked reduction in pain and tenderness.</li>
+          <li>Ability to maintain head in neutral posture.</li>
+          <li>Improved breathing mechanics and muscle control.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LORDFICHARO -->
+    <div id="tort-subj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">📋 Subjective Assessment — LORDFICHARO</h3>
+        <span class="card-tag">Health History</span>
+      </div>
+      <div class="lord-grid">
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">L</span> Location</div><div class="lord-val">Unilateral lateral neck (typically SCM, scalenes, levator scapulae); may refer to shoulder or head.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Onset</div><div class="lord-val">Sudden onset, often upon waking. May follow poor sleeping posture, cold draft, emotional stress, or overuse.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">D</span> Duration</div><div class="lord-val">Usually acute; lasts from a few days to 1–2 weeks depending on severity and treatment compliance.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Radiation</div><div class="lord-val">Pain typically stays localized but may radiate to jaw, ear, upper back, or across the shoulder.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">F</span> Frequency</div><div class="lord-val">Constant discomfort with episodic sharp pain during movement. May increase with certain head positions or emotional stress.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Intensity</div><div class="lord-val">Moderate to severe: <strong>6–9/10</strong> during active movement; milder at rest.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">C</span> Character</div><div class="lord-val">Sharp, pulling, or cramping pain; often described as “locked” or “stiff.” May have muscle twitching or tension headaches.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">H</span> History</div><div class="lord-val">May follow recent stress, neck strain, poor sleeping posture, or exposure to cold air. No previous injury necessary. Check similar past episodes.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">A</span> Aggravating Factors</div><div class="lord-val">Turning head, sitting posture, laying flat without support, cold exposure, emotional stress.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Relieving Factors</div><div class="lord-val">Heat, gentle massage, diaphragmatic breathing, supported resting position, passive stretching (later phase).</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Impact on Function</div><div class="lord-val">Limited cervical ROM; difficulty driving, sleeping, working, or ADLs involving head movement; pain with talking, eating, or deep breathing.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Other Symptoms</div><div class="lord-val">Headaches, facial tension, anxiety, rapid shallow breathing. If SCM involved: dizziness, ear fullness, or visual disturbances (TrP referral).</div></div>
+      </div>
+    </div>
+
+    <!-- Objective & Special Tests -->
+    <div id="tort-obj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">🩺 Objective Assessment &amp; Informed Consent</h3>
+        <span class="card-tag">Consent Mandatory</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <ul class="clean-list">
+            <li><strong>Informed Consent:</strong> Obtain clear and informed consent prior to assessment and prior to beginning any manual therapy.</li>
+            <li><strong>Observation:</strong> Assess postural alignment — head position (sidebent toward / rotated away), shoulder elevation, cervical scoliosis.</li>
+            <li><strong>APR ROM (AROM / PROM / RROM):</strong> Assess neck motion limitations. Painful and guarded in acute stages.</li>
+            <li><strong>Primary Areas of Focus:</strong> Sternocleidomastoid (SCM), Scalenes, Levator scapulae (use assessment, palpation, and client feedback).</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">Special Tests (with informed consent):</strong>
+          <ul class="clean-list">
+            <li><strong>Spurling’s Test</strong></li>
+            <li><strong>Cervical Compression Test</strong></li>
+            <li><strong>Cervical Distraction (Decompression) Test</strong></li>
+          </ul>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:8px 0 0;"><em>Note:</em> Only perform if safe and pain reproduction is tolerable. Inform patient you will recreate pain, not injure them.</p>
+        </div>
+      </div>
+      <strong style="font-size:0.84rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Palpation — The 4 Ts Throughout Treatment:</strong>
+      <div class="four-ts-grid">
+        <div class="t-box"><strong>Temperature</strong><span>Hot / cool tissue</span></div>
+        <div class="t-box"><strong>Texture</strong><span>Firm, fibrotic, ropey</span></div>
+        <div class="t-box"><strong>Tenderness</strong><span>Affected muscles</span></div>
+        <div class="t-box"><strong>Tone</strong><span>Hypertonic vs. hypotonic</span></div>
+      </div>
+    </div>
+
+    <!-- Contraindications -->
+    <div id="tort-contra" class="callout-danger searchable-block" style="margin-bottom:16px;">
+      <h3>⚠️ Contraindications &amp; Clinical Cautions</h3>
+      <ul>
+        <li><strong>Avoid deep techniques</strong> or direct pressure to acutely spasmodic muscles.</li>
+        <li><strong>Never treat SCM bilaterally</strong> at the same time.</li>
+        <li><strong>No aggressive stretching</strong> in the acute phase.</li>
+        <li><strong>Vertebral artery caution:</strong> No cervical rotation if dizziness is present.</li>
+        <li><strong>Cervical Traction Cautions/Contraindications:</strong> Rheumatoid arthritis, cervical fracture or instability, acute sprain/strain, or recent/unassessed neck trauma.</li>
+      </ul>
+    </div>
+
+    <!-- Treatment Phases -->
+    <div id="tort-flow" class="stack-16 searchable-block">
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num">Session 1</span>
+            <div class="phase-title-group">
+              <h4>Initial Treatment — Acute Phase (Severe Pain &amp; Spasm · 10-Min Core Flow)</h4>
+              <p>Supine or Sidelying on unaffected side · Nervous system down-regulation</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Positioning:</strong> Supine or sidelying on unaffected side; head supported with pillows/bolsters for comfort &amp; alignment. Avoid prone if painful.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Diaphragmatic Breathing Coaching:</strong> Reduce sympathetic nervous system tone.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>General Warm-Up (Start on Unaffected Side/Limb):</strong> Light stroking effleurage, gentle petrissage, and light rhythmic finger kneading for neural calming and circulation, then transition gently to anterior and posterolateral affected neck.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Trigger Point Work (as tolerated):</strong> SCM, scalenes, levator scapulae using gentle pincer grasp or fingertip compression; avoid pain reproduction.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Indirect Techniques:</strong> Agonist contraction for scalenes (e.g., sidebending away from spasm).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Hydrotherapy:</strong> Post-treatment cold to reduce inflammation if needed; heat applied later (between sessions) to support circulation.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-indigo)">Sessions 2–5</span>
+            <div class="phase-title-group">
+              <h4>Progressive Treatments — Subacute to Chronic Phase (20-Min Core Flow)</h4>
+              <p>As pain decreases: moderate depth, myofascial release, traction &amp; pain-free stretching</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>1. Gradually Increase Intensity:</strong> Move from superficial to moderate depth as tolerance improves; introduce myofascial release (MFR) and long-axis traction on occiput.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>2. Targeted Soft Tissue Techniques:</strong> Muscle-Melting (MM) slow sustained compressions; Trigger Point Therapy (direct or pincer); Cross-Fiber Friction (XXF) to break down adhesions; Longitudinal Muscle Stripping; Pincer Grasp specifically for SCM (lift &amp; hold for decompression and awareness).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>3. Joint Play &amp; Mobilizations:</strong> Gentle cervical traction or oscillations to increase mobility.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>4. Agonist Contraction &amp; Pain-Free Stretching:</strong> Begin with patient-initiated gentle movement; progress to passive relaxed stretching of contralateral scalenes, upper traps, and SCM (clavicular &amp; sternal heads) once spasm decreases.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>5. Cervical Spine Traction (Decompression) Setup &amp; Action:</strong> Cradle patient’s head in supinated forearm (forearm under occiput, palm up) → apply gentle superior pull to lengthen cervical spine → slowly pronate forearm (palm down) to complete movement → carefully return spine to neutral.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Homecare -->
+    <div id="tort-home" class="glass-card searchable-block">
+      <div class="card-header">
+        <h3 class="card-title">🏠 Postural Education &amp; Homecare Prescription</h3>
+        <span class="card-tag">Daily Self-Care</span>
+      </div>
+      <ul class="clean-list">
+        <li><strong>Postural &amp; Sleep Ergonomics:</strong> Address poor sleeping positions; demonstrate supportive pillow use and neutral spine sleeping strategies.</li>
+        <li><strong>Diaphragmatic Breathing:</strong> Practice daily to keep accessory respiratory muscles (SCM, scalenes) relaxed.</li>
+        <li><strong>Self-Massage &amp; Hydrotherapy:</strong> Gentle self-massage and moist heat between sessions.</li>
+        <li><strong>Mirror ROM:</strong> Gentle, pain-free cervical ROM exercises performed in front of a mirror for visual alignment feedback.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FUNCTIONAL HYPERKYPHOSIS                                           -->
+  <!-- ===================================================================== -->
+  <section id="hyperkyphosis" class="condition-view" data-title="Functional Hyperkyphosis">
+    <div class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="pill-badge" style="color:var(--accent-indigo)">Upper Crossed / Postural Protocol</span>
+        <span class="pill-badge">60 Min · 1×/week for 6 weeks</span>
+      </div>
+      <h2 class="hero-title">Treatment Plan: Functional Hyperkyphosis</h2>
+      <p class="hero-subtitle">Gradual postural dysfunction characterized by forward head posture, protracted scapulae, increased thoracic kyphosis, anterior pelvic tilt, and shortened anterior chest musculature paired with inhibited/weakened mid-trapezius and rhomboids.</p>
+      <div class="meta-strip">
+        <div class="meta-chip">
+          <div class="meta-chip-label">Treatment Frequency</div>
+          <div class="meta-chip-value">1×/week for 6 weeks (60 min, tolerance dependent) → reassess</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Positional Sequence</div>
+          <div class="meta-chip-value">1. Supine (anterior) → 2. Prone (posterior) → 3. Sidelying (opt.) → 4. Seated/Final</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Expected Outcome</div>
+          <div class="meta-chip-value">Improved posture, reduced pain, enhanced thoracic mobility with compliance</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav-bar" aria-label="Hyperkyphosis Sections">
+      <a href="#hk-subj" class="subnav-chip">LODRFICHARIO</a>
+      <a href="#hk-obj" class="subnav-chip">Objective Findings</a>
+      <a href="#hk-flow" class="subnav-chip">Positional Sequence</a>
+      <a href="#hk-pir" class="subnav-chip">3 PIR Protocols</a>
+      <a href="#hk-home" class="subnav-chip">Self-Care &amp; Movement</a>
+    </nav>
+
+    <!-- Subjective -->
+    <div id="hk-subj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">📋 Subjective Assessment — LODRFICHARIO</h3>
+        <span class="card-tag">Gradual Postural</span>
+      </div>
+      <div class="lord-grid">
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">L</span> Location</div><div class="lord-val">Upper thoracic spine, shoulders, anterior chest.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Onset</div><div class="lord-val">Gradual, linked to postural habits (prolonged sitting, computer/phone use).</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">D</span> Duration</div><div class="lord-val">Persistent discomfort; variable intensity.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Radiation</div><div class="lord-val">May refer to anterior chest or cervical area.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">F</span> Frequency</div><div class="lord-val">Daily discomfort or stiffness.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Intensity</div><div class="lord-val">Mild to moderate.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">C</span> Character</div><div class="lord-val">Achy, stiff, occasionally sharp with movement.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">H</span> History</div><div class="lord-val">Poor posture, prolonged sitting, previous lack of corrective care.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">A</span> Aggravating</div><div class="lord-val">Sitting, texting, overhead reaching, prolonged poor posture.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Relieving</div><div class="lord-val">Stretching, movement, manual therapy.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Investigations</div><div class="lord-val">Postural assessment, palpation, ROM testing.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Other Symptoms</div><div class="lord-val">Reports breathing is more shallow; increased fatigue.</div></div>
+      </div>
+    </div>
+
+    <!-- Objective -->
+    <div id="hk-obj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">🩺 Objective Assessment Summary</h3>
+        <span class="card-tag">Posture · Palpation · ROM</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:0;">
+        <div class="sub-step">
+          <h5>Postural Assessment</h5>
+          <ul class="clean-list">
+            <li>Forward head posture</li>
+            <li>Protracted scapulae</li>
+            <li>↑ thoracic kyphosis</li>
+            <li>Anterior pelvic tilt</li>
+            <li>Possible winging scapulae</li>
+            <li>↑ cervical lordosis</li>
+          </ul>
+        </div>
+        <div class="sub-step">
+          <h5>Palpation Findings</h5>
+          <ul class="clean-list">
+            <li><strong>Hypertonic &amp; tender:</strong> Pecs, SCM, subclavius, upper cervical extensors</li>
+            <li><strong>Trigger points (TrPs):</strong> Rhomboids, mid traps, pecs, rotator cuff (RC)</li>
+          </ul>
+        </div>
+        <div class="sub-step">
+          <h5>ROM &amp; Special Tests</h5>
+          <ul class="clean-list">
+            <li><strong>AROM:</strong> ↓ thoracic extension</li>
+            <li><strong>PROM:</strong> ↓ cervical flexion &amp; lateral flexion</li>
+            <li><strong>RROM:</strong> Weakness in mid traps &amp; rhomboids</li>
+            <li><strong>Special Tests:</strong> Positive for shortened pecs, altered rib mobility; possibly positive <strong>Adson’s</strong> or <strong>Spurling’s</strong> if nerve entrapment present</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Positional Flow & Summary Table -->
+    <div id="hk-flow" class="stack-16 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🔄 Positional Flow Overview</h3>
+          <span class="card-tag">4-Stage Sequence</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th>Clinical Focus</th>
+                <th>Key Techniques</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Supine</strong></td>
+                <td>Anterior chain release, relaxation</td>
+                <td>Moist heat (5–10m), towel roll under spine, V-drape fascial work, PIR (pec major/minor, lats), pecs/subclavius/intercostals, diaphragmatic breathing</td>
+              </tr>
+              <tr>
+                <td><strong>2. Prone</strong></td>
+                <td>Posterior muscle treatment</td>
+                <td>Rhomboids, mid traps, thoracic ES, TrPs (RC, lats, serratus), SC/AC &amp; thoracic joint play, rib springing, cool hydro &amp; tapotement</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sidelying (Opt.)</strong></td>
+                <td>Modifications if back is tender</td>
+                <td>Gentle access to scapula &amp; back supported with pillows</td>
+              </tr>
+              <tr>
+                <td><strong>4. Seated / Final</strong></td>
+                <td>Neck care &amp; postural integration</td>
+                <td>Cervical PROM (if indicated), gentle suboccipital release/stretch, postural cueing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-indigo)">Step 1</span>
+            <div class="phase-title-group">
+              <h4>SUPINE — Relaxation &amp; Anterior Chain Opening</h4>
+              <p>Prep tissue, decrease sympathetic firing, lengthen anterior chest &amp; lats</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Hydrotherapy:</strong> Apply moist heat over pectoral region for 5–10 minutes to decrease sympathetic firing and prep tissues.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Towel Roll Positioning:</strong> Longitudinal towel roll along thoracic spine (optional small rolls under each scapula to encourage chest opening).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Fascial Work:</strong> V-drape for access to sternal attachment of pecs (or work through sheet if uncomfortable); address fascial restrictions in anterior chest and intercostals.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Diaphragmatic Breathing Cueing:</strong> Educate and cue relaxed belly breathing throughout treatment.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Soft Tissue Treatment:</strong> Pecs, subclavius, anterior deltoid, intercostals; Trigger Point therapy for pecs and rotator cuff.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>PIR (Post-Isometric Relaxation):</strong> Pectoralis major (clavicular/sternal), pectoralis minor, and latissimus dorsi (see full instructions below).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-indigo)">Step 2–4</span>
+            <div class="phase-title-group">
+              <h4>PRONE, SIDELYING (Opt.) &amp; SEATED/FINAL — Posterior &amp; Integration</h4>
+              <p>Towel rolls under each shoulder in prone · Avoid rib springing if hypermobile</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Prone Positioning &amp; Soft Tissue:</strong> Place towel rolls under each shoulder. Treat rhomboids, mid traps, thoracic erector spinae; TrPs in rotator cuff, lats, and serratus anterior.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Joint Mobilization &amp; Rib Springing:</strong> SC and AC joints; gentle joint play to hypomobile thoracic vertebrae (avoid hypermobile segments); rib springing (<strong>contraindicated if hypermobility suspected</strong>).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Stimulating Finish:</strong> Light tapotement over thoracic spine and brief cool hydro if over-treated or stimulation needed for hypotonic muscles.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Sidelying Modification (Optional):</strong> Use if prone is too tender; support comfort with pillows for gentle scapular/back access.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Seated or Final Supine:</strong> Cervical PROM (if indicated), gentle stretch for suboccipitals, and postural cueing/reinforcement.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIR Detailed Instructions -->
+    <div id="hk-pir" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">🧘 Post-Isometric Relaxation (PIR) Step-by-Step Guide</h3>
+        <span class="card-tag">10–20% Effort · 3× Reps</span>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
+        <strong>General Guidelines:</strong> Patient relaxed and breathing steadily · Always pain-free range · <strong>10–20% isometric strength for 5–7 sec</strong> → exhale completely → <strong>passive stretch 10–15 sec</strong> · Repeat <strong>3 times</strong>. Cue: <em>“Push gently against me… and relax… good… now let it go.”</em>
+      </p>
+      <div class="grid-3" style="margin-bottom:0;">
+        <div class="pir-card">
+          <h4>1. Pectoralis Major (Clavicular &amp; Sternal)</h4>
+          <div class="pir-meta">Patient: Supine · Therapist: Beside table</div>
+          <ol class="pir-steps">
+            <li>Bring arm out to side and slightly horizontally abducted (chest-opening stretch).</li>
+            <li>Ask patient to gently adduct arm toward chest at 10–20% effort against resistance for <strong>5–7 sec</strong>.</li>
+            <li>Relax completely; on exhalation, gently stretch further into horizontal abduction.</li>
+            <li>Hold <strong>10–15 sec</strong>. Repeat <strong>3×</strong>.</li>
+          </ol>
+        </div>
+        <div class="pir-card">
+          <h4>2. Pectoralis Minor</h4>
+          <div class="pir-meta">Patient: Supine · Therapist: At head of table</div>
+          <ol class="pir-steps">
+            <li>Place hand under scapula, cupping slightly; gently retract scapula (posterior tilt).</li>
+            <li>Ask patient to push shoulder forward (protract) against resistance for <strong>5–7 sec</strong>.</li>
+            <li>Relax; on exhalation, guide shoulder gently into retraction.</li>
+            <li>Hold stretch <strong>10–15 sec</strong>. Repeat <strong>3×</strong>.</li>
+          </ol>
+        </div>
+        <div class="pir-card">
+          <h4>3. Latissimus Dorsi</h4>
+          <div class="pir-meta">Patient: Supine (arm overhead) or Sidelying · Therapist: At side</div>
+          <ol class="pir-steps">
+            <li>Bring arm overhead into shoulder flexion (keep lumbar spine neutral).</li>
+            <li>Ask patient to pull arm down toward table/floor against resistance for <strong>5–7 sec</strong>.</li>
+            <li>Relax; gently increase stretch into flexion on exhale.</li>
+            <li>Hold <strong>10–15 sec</strong>. Repeat <strong>3×</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Homecare -->
+    <div id="hk-home" class="glass-card searchable-block">
+      <div class="card-header">
+        <h3 class="card-title">🏠 Self-Care &amp; Homecare Plan</h3>
+        <span class="card-tag">Corrective Habits</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <ul class="clean-list">
+          <li><strong>Postural Correction:</strong> Ergonomic education and frequent movement breaks.</li>
+          <li><strong>Lumbar Support:</strong> Use lumbar support during sitting to assist natural scapular retraction.</li>
+          <li><strong>Sleeping Posture:</strong> Avoid curled/fetal positions that reinforce thoracic flexion.</li>
+          <li><strong>Breathing Exercises:</strong> Daily diaphragmatic breathing.</li>
+        </ul>
+        <ul class="clean-list">
+          <li><strong>Stretching (Tight Anterior/Upper):</strong> Pectorals, upper trapezius, suboccipitals.</li>
+          <li><strong>Strengthening (Weak Posterior):</strong> Mid trapezius and rhomboids.</li>
+          <li><strong>Somatic Movement Therapy:</strong> Feldenkrais, Mitzvah, or Alexander techniques.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SINUSITIS                                                          -->
+  <!-- ===================================================================== -->
+  <section id="sinusitis" class="condition-view" data-title="Sinusitis">
+    <div class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="pill-badge" style="color:var(--accent-teal)">Facial Drainage &amp; Cervical Relief</span>
+        <span class="pill-badge">Reassess after 3–4 sessions</span>
+      </div>
+      <h2 class="hero-title">Massage Therapy Treatment Plan: Sinusitis</h2>
+      <p class="hero-subtitle">Focused protocol to promote sinus drainage, relieve facial/sinus pressure, reduce facial edema and puffiness, release cervical/facial hypertonicity and trigger points, and improve cervical spine range of motion.</p>
+      <div class="meta-strip">
+        <div class="meta-chip">
+          <div class="meta-chip-label">Treatment Frequency</div>
+          <div class="meta-chip-value">1–2×/week during acute congestion or flare-up → reassess after 3–4 sessions</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Room Setup &amp; Hygiene</div>
+          <div class="meta-chip-value">Tissues, towels, disinfectant ready; sanitize all surfaces thoroughly post-session</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Orthopedic Special Tests</div>
+          <div class="meta-chip-value">None required (perform Cervical ROM + forward-bend pressure check)</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav-bar" aria-label="Sinusitis Sections">
+      <a href="#sin-goals" class="subnav-chip">Goals &amp; Outcomes</a>
+      <a href="#sin-assess" class="subnav-chip">Assessment &amp; LORDFICHARO</a>
+      <a href="#sin-seq" class="subnav-chip">Treatment &amp; Facial Drainage</a>
+      <a href="#sin-anat" class="subnav-chip">Drainage Anatomy &amp; Safety</a>
+    </nav>
+
+    <div id="sin-goals" class="grid-2 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Treatment Goals</h3>
+          <span class="card-tag">5 Goals</span>
+        </div>
+        <ul class="clean-list">
+          <li>Promote sinus drainage and relieve sinus pressure.</li>
+          <li>Reduce muscle hypertonicity (HT) and trigger points (TPs) in cervical and facial muscles.</li>
+          <li>Decrease edema and facial puffiness.</li>
+          <li>Improve cervical spine range of motion (ROM).</li>
+          <li>Enhance overall client comfort and breathing ability.</li>
+        </ul>
+      </div>
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">✨ Expected Outcomes</h3>
+          <span class="card-tag">Post-Session</span>
+        </div>
+        <ul class="clean-list">
+          <li>Increased sinus drainage.</li>
+          <li>Reduced facial and cervical tissue congestion.</li>
+          <li>Decreased sinus-related pain or pressure.</li>
+          <li>Improved cervical ROM.</li>
+          <li>Client reports improved breathing, reduced facial swelling, and decreased headache symptoms.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Assessment & LORDFICHARO -->
+    <div id="sin-assess" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">📋 Initial Assessment &amp; Sinusitis LORDFICHARO</h3>
+        <span class="card-tag">Consent to Assess Required</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="sub-step">
+          <h5>Pre-Treatment &amp; Observation</h5>
+          <ul class="clean-list">
+            <li><strong>Prep:</strong> Set up tissues, towels, and disinfectant before client arrival.</li>
+            <li><strong>Gait &amp; Posture:</strong> Look for slouched posture (may indicate sinus pressure or headache).</li>
+            <li><strong>Visual Signs:</strong> Puffy eyes, facial swelling, nasal congestion, red or irritated nasal area.</li>
+          </ul>
+        </div>
+        <div class="sub-step">
+          <h5>Physical Assessment (No Special Ortho Tests)</h5>
+          <ul class="clean-list">
+            <li><strong>Informed Consent:</strong> Must obtain informed consent to assess.</li>
+            <li><strong>Cervical Spine ROM:</strong> Flexion, extension, rotation, and side-bending. Ask if <strong>bending forward</strong> increases sinus pressure or facial pain.</li>
+            <li><strong>Palpation:</strong> Palpate cervical and facial regions for hypertonicity (HT), trigger points (TPs), and edema.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lord-grid">
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">L</span> Location</div><div class="lord-val">Forehead, cheeks, behind eyes, jaw, ears.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Onset</div><div class="lord-val">Following cold, allergies, or recent illness.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">D</span> Duration</div><div class="lord-val">Constant pressure/pain vs. intermittent; total length of episode.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Radiation</div><div class="lord-val">Spreading to ears, jaw, or back of head.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">F</span> Frequency</div><div class="lord-val">Constant vs. worse in morning or at night.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Intensity</div><div class="lord-val">Rate pressure/pain on a 0–10 scale.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">C</span> Character</div><div class="lord-val">Throbbing, dull, heavy, or sharp sensation.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">H</span> History</div><div class="lord-val">Past episodes of sinusitis, allergies, recent infections, previous treatments.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">A</span> Aggravating</div><div class="lord-val">Bending forward, lying flat, weather changes.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Relieving</div><div class="lord-val">Steam, hydration, medications.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Other Symptoms</div><div class="lord-val">Fever, dental pain, sore throat, dizziness, cough, or post-nasal drip.</div></div>
+      </div>
+    </div>
+
+    <!-- Treatment Sequence -->
+    <div id="sin-seq" class="stack-16 searchable-block">
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-teal)">Step 1–3</span>
+            <div class="phase-title-group">
+              <h4>Facial Steam, Prone (if tolerated) &amp; Sidelying Drainage Positioning</h4>
+              <p>5-min steam · Affected side UP in sidelying for maxillary drainage</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>1. Hydrotherapy (Facial Steam):</strong> Apply a 5-minute facial steam before treatment to loosen mucus and warm facial tissues.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>2. Prone Position (if tolerated):</strong> If prone increases sinus pressure, allow client to rest with head turned to one side; if still too uncomfortable, switch to sidelying.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>3. Sidelying Position (if needed):</strong> Begin in sidelying for better sinus drainage—especially when one maxillary sinus is more congested. Keep <strong>affected side UP</strong> to facilitate drainage. Focus on upper back and shoulders to reduce muscular tension contributing to congestion.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-teal)">Step 4</span>
+            <div class="phase-title-group">
+              <h4>Supine (or Semi-Recumbent) — Cervical &amp; Facial Sinus Drainage Sequence</h4>
+              <p>Keep head horizontal during maxillary strokes · Count passes accurately</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Cervical Neck Treatment:</strong> Reduce HT, TPs, and adhesions in cervical musculature; improve ROM and decrease sinus blockage through cervical relaxation.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Frontal Region:</strong> Medial-to-lateral strokes along frontal bone working closer to eyebrows (<strong>×3 passes</strong>); pressure points between eyes, at center of nose (apply medial pressure), and slightly inferior (<strong>×3</strong>); eyebrow squeezing med-lat and lat-med (<strong>×3</strong>); finger tapotement; circular kneading at temples (<strong>~30 seconds</strong>).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Maxillary Region:</strong> Gentle stroking along zygomatic arch and superior toward nasal cavity (<strong>×3–5 passes</strong>). <em>Keep head horizontal during treatment</em> to allow proper sinus drainage (maxillary sinuses cannot drain until full and upright). Follow with finger tapotement.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Platysma &amp; Jawline:</strong> Gentle strokes following jawline superiorly toward the temple (<strong>×3–5 passes</strong>).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Scalp &amp; Finishing Strokes:</strong> End with a relaxing scalp massage and broad effleurage strokes over the entire face.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="sin-anat" class="grid-2 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🧠 Anatomical Drainage Pathways</h3>
+          <span class="card-tag">Nasal Cavity</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Frontal Sinuses:</strong> Drain into ducts at the <strong>top</strong> of the nasal cavity.</li>
+          <li><strong>Ethmoid Sinuses:</strong> Drain into <strong>lateral portions</strong> of the nasal cavity.</li>
+          <li><strong>Sphenoid Sinuses:</strong> Drain into the <strong>posterior</strong> nasal cavity.</li>
+          <li><strong>Maxillary Sinuses:</strong> Ostium sits high on medial wall — cannot drain fully until full and upright.</li>
+          <li><strong>Output:</strong> Sinus drainage exits via blowing nose or emitted into throat (swallowing mucus).</li>
+        </ul>
+      </div>
+
+      <div class="callout-safe">
+        <h3 style="margin:0 0 10px;font-size:0.98rem;">✅ Safety &amp; Post-Treatment Considerations</h3>
+        <ul class="clean-list" style="color:inherit;">
+          <li>Monitor client comfort closely, especially sinus pressure while prone; modify to sidelying or semi-recumbent as needed.</li>
+          <li>Emphasize informed consent and frequent comfort checks throughout the session.</li>
+          <li>Provide tissues and towels for client use during and after treatment.</li>
+          <li><strong>Clean and disinfect</strong> all surfaces thoroughly after each session.</li>
+          <li>Encourage post-treatment hydration and nasal rinsing if appropriate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. TENSION HEADACHES & MIGRAINE                                       -->
+  <!-- ===================================================================== -->
+  <section id="headache" class="condition-view" data-title="Tension Headaches & Migraine">
+    <div class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="pill-badge" style="color:var(--accent-rose)">60-Minute Protocol · Prone + Supine</span>
+        <span class="pill-badge">1×/week for 3–4 weeks</span>
+      </div>
+      <h2 class="hero-title">Treatment Plan: Tension Headaches &amp; Migraines</h2>
+      <p class="hero-subtitle">Structured 60-minute protocol (35–40 min Prone, 15+ min Supine, optional 5–10 min Pectorals) to reduce headache frequency and intensity, decrease muscular tension, and confirm/deactivate contributing myofascial trigger points.</p>
+      <div class="meta-strip">
+        <div class="meta-chip">
+          <div class="meta-chip-label">Frequency &amp; Reassessment</div>
+          <div class="meta-chip-value">1×/week for 3–4 weeks → reassess intensity, frequency &amp; pattern</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Hydrotherapy Rules</div>
+          <div class="meta-chip-value">Tension HA / Between Migraines: Heat · During Migraine: Cool on neck/forehead, heat inferior</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Positioning Flow</div>
+          <div class="meta-chip-value">Prone (35–40m) → Sidelying if discomfort → Supine (15m+ with eye &amp; hair towel)</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav-bar" aria-label="Headache Sections">
+      <a href="#ha-assess" class="subnav-chip">LORDFICHARO &amp; Special Tests</a>
+      <a href="#ha-safety" class="subnav-chip">Critical Cautions</a>
+      <a href="#ha-prone" class="subnav-chip">Prone (35–40m)</a>
+      <a href="#ha-supine" class="subnav-chip">Supine (15m+)</a>
+      <a href="#ha-home" class="subnav-chip">TrP Confirmation &amp; Homecare</a>
+    </nav>
+
+    <!-- Assessment & Special Tests -->
+    <div id="ha-assess" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">📋 LORDFICHARO, Consent &amp; Neurological/Orthopedic Screening</h3>
+        <span class="card-tag">Rule Out Red Flags</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="sub-step">
+          <h5>LORDFICHARO Highlights</h5>
+          <ul class="clean-list">
+            <li><strong>Location &amp; Radiation:</strong> Cervical spine, upper back, head, face; referral patterns from neck/shoulders to head.</li>
+            <li><strong>Onset, Duration &amp; Frequency:</strong> Timeline (sudden vs. gradual), migraine history, episode length, how often they occur.</li>
+            <li><strong>Intensity &amp; Character:</strong> 0–10 pain scale; throbbing, dull, sharp, etc.</li>
+            <li><strong>Aggravating / Relieving:</strong> Posture, stress, sleep, etc.</li>
+            <li><strong>Other &amp; Past History:</strong> Nausea, light sensitivity (photophobia), aura; head injuries, stress levels, other treatments.</li>
+          </ul>
+        </div>
+        <div class="sub-step">
+          <h5>Consent, Palpation &amp; Special Tests (if tolerated)</h5>
+          <ul class="clean-list">
+            <li><strong>Informed Consent:</strong> Separate consent to assess (ROM/APRs, palpation, special tests) and consent to treat (soft tissue, hydro, positioning).</li>
+            <li><strong>VBI Test:</strong> To rule out vertebrobasilar insufficiency (thrombus).</li>
+            <li><strong>Spurling’s Test:</strong> For nerve root compression or facet joint irritation.</li>
+            <li><strong>Kernig’s Sign:</strong> If neurological signs/symptoms are present to screen for meningitis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-safe">
+        <strong>🌡️ Hydrotherapy Selection:</strong>
+        <strong>Tension HA:</strong> Apply heat to upper back (move heat to lower back mid-session). ·
+        <strong>Between Migraines:</strong> Apply heat to upper back. ·
+        <strong>During Active Migraine:</strong> Use <strong>cool cloth</strong> on neck/forehead with heat placed inferiorly.
+      </div>
+    </div>
+
+    <!-- Safety Warnings -->
+    <div id="ha-safety" class="callout-danger searchable-block" style="margin-bottom:16px;">
+      <h3>⚠️ Critical Cervical &amp; Suboccipital Precautions</h3>
+      <ul>
+        <li><strong>Never press directly into C1 or C2:</strong> Direct pressure on upper cervical spinous/transverse processes may provoke cervicogenic headaches.</li>
+        <li><strong>Suboccipital Pacing:</strong> Avoid deep pressure too quickly to prevent post-treatment rebound headaches. Direct compression along the nuchal line <em>toward you</em> (into occiput), never anteriorly into the spine.</li>
+        <li><strong>Brachial Plexus Caution (Scalenes):</strong> Stay mindful around the SCM midpoint and inferior scalene triangle to avoid compressing the brachial plexus.</li>
+        <li><strong>Body Mechanics Tip:</strong> In prone trapezius work, stand at the head of the table in a <strong>sumo squat stance</strong> to push rather than pull.</li>
+      </ul>
+    </div>
+
+    <!-- Prone & Supine Sequence -->
+    <div id="ha-prone" class="stack-16 searchable-block">
+      <div class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-rose)">Prone · 35–40m</span>
+            <div class="phase-title-group">
+              <h4>Prone Treatment Protocol — Upper Back, Scapula &amp; Posterior Neck</h4>
+              <p>Place patient’s arms beside them (not on armrest) to lengthen trapezius</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <div class="sub-step">
+            <h5>Compression Points &amp; Primary Areas of Focus</h5>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+              <strong>Compression Points:</strong> Cervical spine TVPs &amp; lamina groove (between TVPs &amp; SPs), 1st &amp; 2nd ribs, occiput, scapula.<br>
+              <strong>Focus Muscles:</strong> Upper &amp; middle trapezius, posterior/lateral cervical spine, levator scapulae (between superior angle of scapula and C/S TVPs). <em>Optional:</em> Infraspinatus, subscapularis, latissimus dorsi.
+            </p>
+          </div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Warm-Up &amp; Hydro:</strong> Optional hydrocollator heat pack to upper back; rock, compress, and flush lower back; MFR across upper back; effleurage &amp; petrissage.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>TrP &amp; Deep Soft Tissue:</strong> Compression, sustained TrP pressure, stripping, cross-fiber friction (XXF), and kneading using thumbs, fingers, or knuckles (MCPs/PIPs) on hypertonic bands.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Posterior &amp; Lateral Neck:</strong> Strip upward from C7 with thumb until compressing suboccipitals into occiput (check in with patient as facial compression may occur).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Trapezius-Specific Techniques:</strong> Cross-body pull (trapezius &amp; levator scapulae), ipsilateral downward pull (use sumo squat at head of table to push), reinforced thumb stripping, pincer grasp (use armrest to elevate shoulder and soften traps), flush to finish.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>TrP Focus Superior &amp; Medial to Scapula:</strong> Upper trapezius, middle trapezius, levator scapulae, rhomboids. Move heat pack to lower back mid-session.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="ha-supine" class="phase-block">
+        <button type="button" class="phase-header" aria-expanded="true">
+          <div class="phase-header-left">
+            <span class="phase-num" style="background:var(--accent-rose)">Supine · 15m+</span>
+            <div class="phase-title-group">
+              <h4>Supine Treatment Protocol — Anterior-to-Posterior Cervical &amp; Suboccipitals</h4>
+              <p>Eye towel (optional) · Hair wrap towel · Forearm cradle support</p>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="phase-body">
+          <div class="sub-step">
+            <h5>Supine Setup &amp; Directional Progression</h5>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+              <strong>Setup:</strong> Cover eyes with towel (optional). Thread towel under head and wrap hair; cradle trapezius palm-up and rest patient’s head on your forearm.<br>
+              <strong>Progression (Anterior → Posterior):</strong> SCM → Scalenes → Levator scapulae → Upper trapezius → Erector spinae → Spinous processes + Suboccipitals (nuchal line).
+            </p>
+          </div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox"><span><strong>Overlapping Zigzag Application:</strong> Gentle effleurage warm-up → palpate taut bands/nodules → apply C-scoops, circular fingertip motions, and finger/thumb stripping in a zigzag pattern (Superior → Inferior and Anterior → Lateral → Posterior).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Suboccipitals &amp; Occipitalis:</strong> Thumb kneading along nuchal line; compression into occiput directed toward you (never into C1/C2); MCP/PIP sustained pressure or XXF; finger kneading into occipitalis (above nuchal line, below EOP).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Targeted Cervical TrP Work:</strong> <strong>SCM:</strong> pincer grasp; <strong>Splenius capitis/cervicis:</strong> XXF, stripping, sustained pressure; <strong>Levator scapulae:</strong> anterior to traps near neck base &amp; 1st rib; <strong>Erector spinae:</strong> posterior C/S adjacent to SPs.</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Scalenes:</strong> Three deep thumb strips (medial to lateral) starting from clavicle and progressing superiorly (avoid brachial plexus around SCM midpoint/inferior area).</span></li>
+            <li class="check-item"><input type="checkbox"><span><strong>Finishing &amp; Optional Pectorals (+5–10m):</strong> Cervical PROM in all directions with gentle stretching/overpressure, cervical traction, face &amp; scalp massage. Optional pectoral MFR, effleurage, petrissage, minor stripping.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="ha-home" class="grid-2 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Trigger Point Confirmation</h3>
+          <span class="card-tag">Clinical Verification</span>
+        </div>
+        <ul class="clean-list">
+          <li>Attempt to recreate and reduce headache pain through targeted TrP release.</li>
+          <li>Confirm primary myofascial source of headache by identifying referred pain patterns and real-time client feedback.</li>
+        </ul>
+      </div>
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🏠 Homecare Recommendations</h3>
+          <span class="card-tag">Verbal Plan</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Self-Hydrotherapy:</strong> Heat or cool depending on presentation (most commonly moist heat for tension headaches).</li>
+          <li><strong>Breathing &amp; Mobility:</strong> Daily diaphragmatic breathing and gentle cervical/upper-back stretches.</li>
+          <li><strong>Trigger Management:</strong> Personalized stress management suggestions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SPASM / CRAMP (RIGHT CALF CASE PROTOCOL)                           -->
+  <!-- ===================================================================== -->
+  <section id="spasm" class="condition-view" data-title="Spasm / Cramp">
+    <div class="hero-card glass-panel">
+      <div class="hero-badge-row">
+        <span class="pill-badge" style="color:var(--accent-amber)">SOAP Clinical Case · Lower Extremity</span>
+        <span class="pill-badge">2×/week for 1 week → reassess</span>
+      </div>
+      <h2 class="hero-title">Massage Therapy SOAP Protocol: Muscle Spasm / Cramp</h2>
+      <p class="hero-subtitle">Right gastrocnemius/soleus cramping presentation linked to suspected tissue dehydration and potential electrolyte insufficiency (Ca, K, Mg), screened negative for DVT via Homan’s Sign and treated with circulatory, neuromuscular, and PIR techniques.</p>
+      <div class="meta-strip">
+        <div class="meta-chip">
+          <div class="meta-chip-label">Treatment Frequency</div>
+          <div class="meta-chip-value">2×/week for 1 week, then reassess</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Special Test Screening</div>
+          <div class="meta-chip-value">Homan’s Sign: Negative (−ve) — cleared for massage</div>
+        </div>
+        <div class="meta-chip">
+          <div class="meta-chip-label">Immediate Post-Tx Re-Test</div>
+          <div class="meta-chip-value">R ankle DF AROM full with ↓ pain; 0 pain in knee extension</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav-bar" aria-label="Spasm Sections">
+      <a href="#sp-subj" class="subnav-chip">S — Subjective (LODRFICHARO)</a>
+      <a href="#sp-obj" class="subnav-chip">O — Objective &amp; ROM</a>
+      <a href="#sp-tx" class="subnav-chip">A — Assessment &amp; Treatment</a>
+      <a href="#sp-plan" class="subnav-chip">P — Plan &amp; Homecare</a>
+    </nav>
+
+    <!-- Subjective -->
+    <div id="sp-subj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">📋 S — Subjective (LODRFICHARO)</h3>
+        <span class="card-tag">Right Calf Cramp</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:0;">
+        <strong>Clinical Notes:</strong> Client cannot identify a specific mechanism of injury; did not sleep with a window open; no trauma, though suspects insufficient water intake (H₂O). Plans to see a physician if symptoms do not improve after a few treatments to check electrolyte levels (Calcium, Potassium, or Magnesium).
+      </p>
+      <div class="lord-grid">
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">L</span> Location</div><div class="lord-val">Right (Ⓡ) calf.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Onset</div><div class="lord-val">A few weeks ago.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">D</span> Duration</div><div class="lord-val">A few seconds at a time.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Radiation</div><div class="lord-val">None (ø).</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">F</span> Frequency</div><div class="lord-val">Every day, sometimes every couple of days.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">I</span> Intensity</div><div class="lord-val"><strong>4–5 / 10</strong>.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">C</span> Character</div><div class="lord-val">Tight / cramping.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">H</span> History</div><div class="lord-val">None (ø).</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">A</span> Aggravating</div><div class="lord-val">Quick movements.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">R</span> Relieving</div><div class="lord-val">Light stretching / massage.</div></div>
+        <div class="lord-item"><div class="lord-key"><span class="lord-letter">O</span> Other / Meds</div><div class="lord-val">No current meds; took muscle relaxants when spasms began, nothing today.</div></div>
+      </div>
+    </div>
+
+    <!-- Objective -->
+    <div id="sp-obj" class="glass-card searchable-block" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">🩺 O — Objective Findings (Informed Consent Obtained)</h3>
+        <span class="card-tag">4 Ts · Ankle &amp; Knee ROM</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="sub-step">
+          <h5>Observation, Special Testing &amp; Palpation (4 Ts)</h5>
+          <ul class="clean-list">
+            <li><strong>Gait &amp; Posture:</strong> Normal (N).</li>
+            <li><strong>Special Testing:</strong> <strong>Homan’s Sign — Negative (−ve)</strong> (with informed consent).</li>
+            <li><strong>Texture:</strong> Hypertonic (ht).</li>
+            <li><strong>Tone:</strong> Increased (↑).</li>
+            <li><strong>Temperature:</strong> Normal (N), slightly ischemic.</li>
+            <li><strong>Tenderness:</strong> Tender to touch (ttt), but not intolerable.</li>
+          </ul>
+        </div>
+
+        <div class="sub-step">
+          <h5>Ankle &amp; Knee Range of Motion (AF / PR / AR)</h5>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Joint &amp; Test</th>
+                  <th>Left (L)</th>
+                  <th>Right (R — Affected)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ankle AROM (AF)</strong></td>
+                  <td>Full ROM</td>
+                  <td>Full ROM with slight tightness in dorsiflexion</td>
+                </tr>
+                <tr>
+                  <td><strong>Ankle PROM (PR)</strong></td>
+                  <td>—</td>
+                  <td>Full ROM with a slight spasm endfeel</td>
+                </tr>
+                <tr>
+                  <td><strong>Ankle RROM (AR)</strong></td>
+                  <td>—</td>
+                  <td>Full with some pain in plantarflexion</td>
+                </tr>
+                <tr>
+                  <td><strong>Knee AROM (AF)</strong></td>
+                  <td>Full ROM</td>
+                  <td>Full ROM with slight tightness in extension</td>
+                </tr>
+                <tr>
+                  <td><strong>Knee PROM (PR)</strong></td>
+                  <td>—</td>
+                  <td>Full ROM with a normal (N) endfeel in extension &amp; flexion</td>
+                </tr>
+                <tr>
+                  <td><strong>Knee RROM (AR)</strong></td>
+                  <td>—</td>
+                  <td>Full with some pain in flexion</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assessment & Treatment + Plan -->
+    <div id="sp-tx" class="grid-2 searchable-block">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">💆 A — Assessment &amp; Treatment Sequence</h3>
+          <span class="card-tag">Gastrocs / Soleus</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;"><strong>Clinical Impression:</strong> Tissue feels dehydrated.</p>
+        <ul class="checklist">
+          <li class="check-item"><input type="checkbox"><span><strong>General Circulatory Warm-Up:</strong> Effleurage and petrissage to back, glutes, hamstrings, calves, and quads.</span></li>
+          <li class="check-item"><input type="checkbox"><span><strong>Gastrocnemius &amp; Soleus Neuromuscular Work:</strong> Origin &amp; Insertion (O&amp;I) work, Golgi Tendon Organ (GTO) release, muscle approximation, and muscle squeezing.</span></li>
+          <li class="check-item"><input type="checkbox"><span><strong>Gentle Passive Stretching:</strong> Gastrocnemius and soleus (knee extended &amp; knee flexed).</span></li>
+          <li class="check-item"><input type="checkbox"><span><strong>PIR (Post-Isometric Relaxation):</strong> Gastrocnemius and soleus.</span></li>
+          <li class="check-item"><input type="checkbox"><span><strong>Post-Treatment Re-Test:</strong> R calf dorsiflexion AROM is full with ↓ pain and 0 (ø) pain in knee extension.</span></li>
+        </ul>
+      </div>
+
+      <div id="sp-plan" class="glass-card">
+        <div class="card-header">
+          <h3 class="card-title">🏠 P — Plan &amp; Client Homecare</h3>
+          <span class="card-tag">1-Week Reassess</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Treatment Schedule:</strong> 2×/week for 1 week, then reassess.</li>
+          <li><strong>Hydration:</strong> Increase daily water (H₂O) intake.</li>
+          <li><strong>Home Stretching:</strong> Gentle gastrocnemius and soleus stretches.</li>
+          <li><strong>Hydrotherapy &amp; Recovery:</strong> Apply heat to calf; rest after massage.</li>
+          <li><strong>Self-Care:</strong> Gentle self-massage to calf musculature.</li>
+          <li><strong>Medical Follow-Up:</strong> Consult physician for electrolyte panel (Ca, K, Mg) if cramping persists after several treatments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  // 1. Tab Navigation & URL Hash Support
+  const tabs = document.querySelectorAll('.tab-pill');
+  const views = document.querySelectorAll('.condition-view');
+
+  function activateTab(targetId, updateHash = true) {
+    let matched = false;
+    tabs.forEach(tab => {
+      const isMatch = tab.dataset.target === targetId;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      if (isMatch) matched = true;
+    });
+    if (!matched && tabs.length) {
+      targetId = tabs[0].dataset.target;
+      tabs[0].classList.add('active');
+      tabs[0].setAttribute('aria-selected', 'true');
+    }
+    views.forEach(view => {
+      view.classList.toggle('active', view.id === targetId);
+    });
+    if (updateHash) {
+      history.replaceState(null, '', '#' + targetId);
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activateTab(tab.dataset.target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  if (window.location.hash) {
+    const h = window.location.hash.replace('#', '');
+    if (document.getElementById(h) && document.getElementById(h).classList.contains('condition-view')) {
+      activateTab(h, false);
+    }
+  }
+
+  // 2. Collapsible Phase Accordions
+  document.querySelectorAll('.phase-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const block = btn.closest('.phase-block');
+      const collapsed = block.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', !collapsed);
+    });
+  });
+
+  // 3. Interactive Session Checklists (Persistent via localStorage)
+  const STORAGE_KEY = 'rmt_tx_protocols_checks_v1';
+  let savedChecks = {};
+  try {
+    savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch (e) { savedChecks = {}; }
+
+  const checkItems = document.querySelectorAll('.check-item');
+  checkItems.forEach((item, idx) => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    const id = 'chk_' + idx;
+    if (savedChecks[id]) {
+      cb.checked = true;
+      item.classList.add('checked');
+    }
+    item.addEventListener('click', (e) => {
+      if (e.target !== cb) cb.checked = !cb.checked;
+      item.classList.toggle('checked', cb.checked);
+      savedChecks[id] = cb.checked;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch (err) {}
+    });
+  });
+
+  document.getElementById('resetChecksBtn').addEventListener('click', () => {
+    checkItems.forEach(item => {
+      item.querySelector('input[type="checkbox"]').checked = false;
+      item.classList.remove('checked');
+    });
+    savedChecks = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+  });
+
+  // 4. Light / Dark Liquid Glass Theme Toggle
+  const THEME_KEY = 'rmt_tx_theme_v1';
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // 5. Cross-Protocol Search with Auto-Tab Jump
+  const searchInput = document.getElementById('globalSearch');
+  const clearBtn = document.getElementById('clearSearch');
+  const statusBanner = document.getElementById('searchStatus');
+  const statusText = document.getElementById('searchStatusText');
+  const statusReset = document.getElementById('searchStatusReset');
+
+  function runSearch(rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    clearBtn.classList.toggle('visible', q.length > 0);
+
+    const blocks = document.querySelectorAll('.searchable-block');
+    if (!q) {
+      blocks.forEach(b => b.style.display = '');
+      statusBanner.classList.remove('visible');
+      tabs.forEach(t => {
+        const base = t.dataset.baseLabel || t.textContent.trim();
+        t.dataset.baseLabel = base;
+        const dot = t.querySelector('.tab-dot');
+        t.innerHTML = '';
+        if (dot) t.appendChild(dot);
+        t.append(' ' + base);
+      });
+      return;
+    }
+
+    let totalMatches = 0;
+    let firstMatchedViewId = null;
+    const perViewCounts = {};
+
+    views.forEach(v => perViewCounts[v.id] = 0);
+
+    blocks.forEach(block => {
+      const parentView = block.closest('.condition-view');
+      const text = block.textContent.toLowerCase();
+      const match = text.includes(q);
+      block.style.display = match ? '' : 'none';
+      if (match && parentView) {
+        totalMatches++;
+        perViewCounts[parentView.id] = (perViewCounts[parentView.id] || 0) + 1;
+        if (!firstMatchedViewId) firstMatchedViewId = parentView.id;
+        // Expand collapsed accordions if match is inside
+        block.querySelectorAll('.phase-block.collapsed').forEach(pb => pb.classList.remove('collapsed'));
+      }
+    });
+
+    tabs.forEach(t => {
+      const base = t.dataset.baseLabel || t.textContent.trim();
+      t.dataset.baseLabel = base;
+      const count = perViewCounts[t.dataset.target] || 0;
+      const dot = t.querySelector('.tab-dot');
+      t.innerHTML = '';
+      if (dot) t.appendChild(dot);
+      t.append(` ${base} (${count})`);
+    });
+
+    const activeView = document.querySelector('.condition-view.active');
+    if (activeView && (perViewCounts[activeView.id] || 0) === 0 && firstMatchedViewId) {
+      activateTab(firstMatchedViewId, false);
+    }
+
+    statusBanner.classList.add('visible');
+    statusText.textContent = totalMatches > 0
+      ? `Showing ${totalMatches} matching clinical section${totalMatches === 1 ? '' : 's'} for “${rawQuery.trim()}”`
+      : `No sections matched “${rawQuery.trim()}”`;
+  }
+
+  searchInput.addEventListener('input', e => runSearch(e.target.value));
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    runSearch('');
+    searchInput.focus();
+  });
+  statusReset.addEventListener('click', () => {
+    searchInput.value = '';
+    runSearch('');
+  });
+
+  // 6. Clinical Technique Countdown Timer
+  let timerSeconds = 0;
+  let timerInterval = null;
+  const display = document.getElementById('timerDisplay');
+  const startPauseBtn = document.getElementById('timerStartPause');
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    startPauseBtn.textContent = 'Start';
+  }
+
+  function startTimer() {
+    if (timerSeconds <= 0) return;
+    if (timerInterval) {
+      stopTimer();
+      return;
+    }
+    startPauseBtn.textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      display.textContent = formatTime(timerSeconds);
+      if (timerSeconds <= 0) {
+        stopTimer();
+        display.textContent = 'Done!';
+      }
+    }, 1000);
+  }
+
+  document.querySelectorAll('.preset-btn[data-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopTimer();
+      timerSeconds = parseInt(btn.dataset.sec, 10);
+      display.textContent = formatTime(timerSeconds);
+      startTimer();
+    });
+  });
+
+  startPauseBtn.addEventListener('click', startTimer);
+  document.getElementById('timerReset').addEventListener('click', () => {
+    stopTimer();
+    timerSeconds = 0;
+    display.textContent = '00:00';
+  });
+})();
+</script>
+</body>
+</html>
