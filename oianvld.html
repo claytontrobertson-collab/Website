@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OIA Atlas — Verbal &amp; Sequential Anatomy Study Guide</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f9f9fb;
+    --text: #1d1d1f;
+    --text-muted: #515154;
+    --accent: #0066cc;
+    --accent-soft: rgba(0, 102, 204, 0.08);
+    --rule-bg: #f0f7ff;
+    --rule-border: #b8daff;
+    --border: rgba(0, 0, 0, 0.12);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .brand span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  main.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+  }
+
+  section.view {
+    display: none;
+  }
+
+  section.view.active {
+    display: block;
+  }
+
+  .orientation-banner {
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .orientation-banner h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .orientation-banner p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Single-column predictable stack */
+  .linear-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Structured key-value table for zero ambiguity */
+  .oia-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+  }
+
+  .oia-table th {
+    width: 135px;
+    text-align: left;
+    vertical-align: top;
+    padding: 7px 12px 7px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .oia-table td {
+    vertical-align: top;
+    padding: 7px 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .logic-box {
+    background: var(--rule-bg);
+    border: 1px solid var(--rule-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #0b3d75;
+    margin-bottom: 14px;
+  }
+
+  .logic-box strong {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+    color: var(--accent);
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chip-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .chip.muscle-chip {
+    background: var(--accent-soft);
+    border-color: rgba(0, 102, 204, 0.25);
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .chip.muscle-chip:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Sequential Head-to-Toe Landmark Directory */
+  .landmark-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .landmark-step.highlighted {
+    border: 2px solid var(--accent);
+  }
+
+  .step-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-number {
+    display: inline-block;
+    background: var(--text);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+
+  .landmark-step h3 {
+    display: inline;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Flashcards */
+  .flashcard-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+
+  .flashcard-prompt {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 16px 0;
+  }
+
+  .flashcard-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .flashcard-answer {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+
+  .actions-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Quiz */
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .quiz-option.correct {
+    background: rgba(40, 167, 69, 0.14);
+    border-color: #28a745;
+    font-weight: 700;
+  }
+
+  .quiz-option.incorrect {
+    background: rgba(220, 53, 69, 0.12);
+    border-color: #dc3545;
+  }
+
+  .quiz-feedback-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  /* Glossary */
+  .glossary-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .glossary-item dt {
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .glossary-item dd {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 6px;
+  }
+
+  .glossary-example {
+    font-size: 0.88rem;
+    color: #0b3d75;
+    background: var(--rule-bg);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="header-inner">
+    <div class="brand">
+      <h1>OIA Atlas — Structured Study Guide</h1>
+      <span>Sequential Head-to-Toe Reference &amp; Biomechanical Rules</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="muscles" role="tab">1. Muscles (OIA)</button>
+      <button class="tab-btn" data-tab="landmarks" role="tab">2. Head-to-Toe Landmarks</button>
+      <button class="tab-btn" data-tab="flashcards" role="tab">3. Flashcards</button>
+      <button class="tab-btn" data-tab="quiz" role="tab">4. Practice Quiz</button>
+      <button class="tab-btn" data-tab="glossary" role="tab">5. Directional Decoder</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: MUSCLES -->
+  <section id="muscles" class="view active">
+    <div class="orientation-banner">
+      <h2>How This Section Is Organized</h2>
+      <p>Muscles are listed in a single vertical column from <strong>head to foot</strong>. Every entry uses the exact same 4-part layout: <strong>Origin</strong> (anchor), <strong>Insertion</strong> (moving attachment), <strong>Action</strong> (joint movement), and a plain-language <strong>Biomechanical Rule</strong> explaining why the muscle pulls that way.</p>
+    </div>
+
+    <div class="controls-card">
+      <div class="search-box">
+        <input id="muscleSearch" type="text" placeholder="Search by muscle name, bone, landmark, or movement (e.g., rotation, abduction)..." />
+      </div>
+      <div class="filter-pills" id="regionFilters">
+        <button class="pill-btn active" data-region="All">All Regions (Head to Foot)</button>
+        <button class="pill-btn" data-region="Head &amp; Neck">1. Head &amp; Neck</button>
+        <button class="pill-btn" data-region="Trunk &amp; Spine">2. Trunk &amp; Spine</button>
+        <button class="pill-btn" data-region="Shoulder &amp; Arm">3. Shoulder &amp; Arm</button>
+        <button class="pill-btn" data-region="Pelvis &amp; Leg">4. Pelvis &amp; Leg</button>
+      </div>
+    </div>
+
+    <div class="linear-stack" id="musclesGrid"></div>
+  </section>
+
+  <!-- TAB 2: HEAD-TO-TOE BONY LANDMARKS -->
+  <section id="landmarks" class="view">
+    <div class="orientation-banner">
+      <h2>Sequential Bony Landmark Directory (Superior to Inferior)</h2>
+      <p>Instead of an abstract skeleton map, landmarks are ordered strictly from <strong>Step 1 (Skull)</strong> down to <strong>Step 8 (Lower Leg)</strong> with exact anatomical coordinates, palpation cues, and attached muscles.</p>
+    </div>
+
+    <div class="controls-card">
+      <div class="search-box">
+        <input id="landmarkSearch" type="text" placeholder="Filter landmarks by bone name, location cue, or attached muscle..." />
+      </div>
+      <div class="filter-pills" id="landmarkRegionFilters">
+        <button class="pill-btn active" data-lregion="All">All Landmarks (1–8)</button>
+        <button class="pill-btn" data-lregion="Head &amp; Neck">Head &amp; Neck</button>
+        <button class="pill-btn" data-lregion="Trunk &amp; Spine">Trunk &amp; Spine</button>
+        <button class="pill-btn" data-lregion="Shoulder &amp; Arm">Shoulder &amp; Arm</button>
+        <button class="pill-btn" data-lregion="Pelvis &amp; Leg">Pelvis &amp; Leg</button>
+      </div>
+    </div>
+
+    <div class="linear-stack" id="landmarkCardsGrid"></div>
+  </section>
+
+  <!-- TAB 3: FLASHCARDS -->
+  <section id="flashcards" class="view">
+    <div class="orientation-banner">
+      <h2>Keyboard &amp; Click Controls</h2>
+      <p>Press <strong>Spacebar</strong> (or click the card) to reveal the Origin, Insertion, Action, and Biomechanical Rule. Use <strong>Left / Right Arrow keys</strong> or the buttons below to move sequentially through the deck.</p>
+    </div>
+
+    <div class="flashcard-box" id="flashcardBox" tabindex="0">
+      <div>
+        <div class="badge" id="fcRegion">Head &amp; Neck</div>
+        <div class="flashcard-prompt" id="fcPrompt">Loading...</div>
+        <div class="flashcard-hint" id="fcHint">Press Spacebar or click card to reveal OIA &amp; biomechanical rule</div>
+      </div>
+      <div class="flashcard-answer" id="fcAnswer" style="display:none;"></div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-secondary" id="prevCardBtn">&larr; Previous Card</button>
+      <button class="btn-primary" id="flipCardBtn">Reveal / Hide Answer (Space)</button>
+      <button class="btn-secondary" id="nextCardBtn">Next Card &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: PRACTICE QUIZ -->
+  <section id="quiz" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Deductive OIA Practice Quiz</div>
+        <div class="badge" id="quizScore">Score: 0 / 0</div>
+      </div>
+      <p id="quizQuestion" style="font-size: 1.04rem; font-weight: 600; margin-bottom: 16px;"></p>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" class="quiz-feedback-box"></div>
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="nextQuizBtn">Next Question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: GLOSSARY & DIRECTIONAL DECODER -->
+  <section id="glossary" class="view">
+    <div class="orientation-banner">
+      <h2>Verbal Rules for Spatial &amp; Anatomical Terms</h2>
+      <p>Use this reference whenever you encounter directional words like <em>ipsilateral</em>, <em>contralateral</em>, <em>proximal</em>, or <em>distal</em>.</p>
+    </div>
+    <dl id="glossaryList"></dl>
+  </section>
+</main>
+
+<script>
+  const MUSCLES = [
+    {
+      name: "Sternocleidomastoid (SCM)",
+      region: "Head & Neck",
+      origin: "Manubrium of sternum (anterior midline chest) and medial 1/3 of clavicle (collarbone)",
+      insertion: "Mastoid process of temporal bone (bony bump directly behind the ear) and lateral superior nuchal line",
+      action: "Unilateral: Contralateral (opposite-side) head rotation + ipsilateral (same-side) lateral neck flexion. Bilateral: Flexes lower neck while extending upper head.",
+      rule: "Because the muscle runs diagonally from the front center of the chest up and back behind the ear, pulling one side turns the chin toward the opposite shoulder.",
+      landmarks: ["mastoid"]
+    },
+    {
+      name: "Anterior Scalene",
+      region: "Head & Neck",
+      origin: "Transverse processes (lateral projections) of cervical vertebrae C3–C6",
+      insertion: "Scalene tubercle on the superior surface of the 1st rib",
+      action: "Ipsilateral (same-side) neck side-bending, bilateral cervical flexion, and elevates the 1st rib during forced inhalation.",
+      rule: "Connects the side of the neck vertebrae straight down to the top rib; shortening pulls the neck sideways toward that same rib, or lifts the rib if the neck stays still.",
+      landmarks: ["xiphoid"]
+    },
+    {
+      name: "Rectus Capitis Posterior Major",
+      region: "Head & Neck",
+      origin: "Spinous process (posterior midline bump) of C2 (axis)",
+      insertion: "Lateral portion of the inferior nuchal line on the occipital bone (base of skull)",
+      action: "Head extension (tilting chin up), ipsilateral (same-side) head rotation, and ipsilateral lateral bending.",
+      rule: "Unlike the SCM on the front/side, this small deep muscle sits on the back of the upper neck, so pulling on the back of the skull rotates the face toward the same side.",
+      landmarks: ["mastoid"]
+    },
+    {
+      name: "Erector Spinae (Iliocostalis, Longissimus, Spinalis)",
+      region: "Trunk & Spine",
+      origin: "Posterior iliac crest, posterior sacrum, and lumbar/thoracic spinous processes",
+      insertion: "Angles of the ribs, thoracic/cervical transverse and spinous processes, and mastoid process",
+      action: "Bilateral: Extends the vertebral column (straightens the back). Unilateral: Laterally flexes (side-bends) the spine to the same side.",
+      rule: "Runs vertically like twin cables along the back of the spine; pulling both cables arches the back upright, while pulling one side bends the trunk to that side.",
+      landmarks: ["iliac-crest", "lumbar-tvp", "mastoid"]
+    },
+    {
+      name: "Quadratus Lumborum (QL)",
+      region: "Trunk & Spine",
+      origin: "Posterior medial iliac crest (top rim of hip bone) and iliolumbar ligament",
+      insertion: "Inferior border of the 12th rib and transverse processes of lumbar vertebrae L1–L4",
+      action: "Ipsilateral lateral flexion of the lumbar spine, elevates the pelvis (hip hike) when ribs are fixed, and stabilizes/depresses the 12th rib.",
+      rule: "Forms a rectangular sheet bridging the top of the hip bone to the lowest rib; whichever end is unanchored gets pulled toward the fixed end.",
+      landmarks: ["iliac-crest", "lumbar-tvp", "xiphoid"]
+    },
+    {
+      name: "Rectus Abdominis",
+      region: "Trunk & Spine",
+      origin: "Pubic crest and pubic symphysis (anterior bottom of pelvis)",
+      insertion: "Costal cartilages of ribs 5–7 and the xiphoid process of the sternum",
+      action: "Flexes the trunk (brings ribcage toward pelvis), creates posterior pelvic tilt, and compresses abdominal contents.",
+      rule: "Runs vertically down the front midline of the abdomen; shortening decreases the distance between the sternum and pubic bone.",
+      landmarks: ["xiphoid"]
+    },
+    {
+      name: "Deltoid",
+      region: "Shoulder & Arm",
+      origin: "Lateral 1/3 of clavicle (anterior), acromion process (middle), and spine of scapula (posterior)",
+      insertion: "Deltoid tuberosity on the lateral mid-shaft of the humerus",
+      action: "All fibers: Shoulder abduction (lifting arm out to side). Anterior fibers: Flexion & internal rotation. Posterior fibers: Extension & external rotation.",
+      rule: "Wraps over the top cap of the shoulder joint like a horseshoe; front fibers pull the arm forward, middle fibers lift it outward, and back fibers pull it backward.",
+      landmarks: ["acromion"]
+    },
+    {
+      name: "Supraspinatus",
+      region: "Shoulder & Arm",
+      origin: "Supraspinous fossa (hollow basin above the spine of the scapula)",
+      insertion: "Superior facet of the greater tubercle of the humerus",
+      action: "Initiates shoulder abduction (first 0–15 degrees) and compresses the humeral head into the glenoid socket.",
+      rule: "Runs horizontally across the top of the shoulder blade directly under the acromion to pull the top of the arm bone inward and upward.",
+      landmarks: ["acromion"]
+    },
+    {
+      name: "Gluteus Maximus",
+      region: "Pelvis & Leg",
+      origin: "Posterior gluteal line of ilium, posterior sacrum/coccyx, and sacrotuberous ligament",
+      insertion: "Iliotibial (IT) tract (75%) and gluteal tuberosity of the posterior femur (25%)",
+      action: "Powerful hip extension (moving thigh backward), lateral (external) hip rotation; upper fibers assist abduction, lower fibers assist adduction.",
+      rule: "Angles downward and outward across the back of the hip joint, pulling the femur backward into extension and rolling the thigh outward.",
+      landmarks: ["iliac-crest", "greater-trochanter"]
+    },
+    {
+      name: "Gluteus Medius",
+      region: "Pelvis & Leg",
+      origin: "External surface of the ilium between the anterior and posterior gluteal lines",
+      insertion: "Lateral surface of the greater trochanter of the femur",
+      action: "Hip abduction (lifting leg out to side) and stabilizes the level pelvis during single-leg stance; anterior fibers medially rotate, posterior fibers laterally rotate.",
+      rule: "Sits on the outer side of the hip bone and attaches to the outer bump of the femur; when standing on one foot, it keeps the opposite hip from dropping.",
+      landmarks: ["iliac-crest", "greater-trochanter"]
+    },
+    {
+      name: "Biceps Femoris",
+      region: "Pelvis & Leg",
+      origin: "Long head: Ischial tuberosity (sitting bone). Short head: Linea aspera of posterior femur.",
+      insertion: "Head of the fibula (lateral side of the lower leg below the knee)",
+      action: "Knee flexion (bending the knee), hip extension (long head only), and lateral (external) rotation of the flexed knee.",
+      rule: "Crosses the back of the knee on the outer (lateral) side, so it bends the knee and turns the lower leg slightly outward.",
+      landmarks: ["ischial-tuberosity"]
+    },
+    {
+      name: "Rectus Femoris",
+      region: "Pelvis & Leg",
+      origin: "Anterior inferior iliac spine (AIIS) and superior rim of the acetabulum (hip socket)",
+      insertion: "Base of the patella (kneecap), continuing via the patellar ligament to the tibial tuberosity",
+      action: "Knee extension (straightening the knee) and hip flexion (lifting the thigh forward).",
+      rule: "The only quadriceps muscle that crosses both the front of the hip and the front of the knee, enabling it to bend the hip while straightening the knee.",
+      landmarks: ["tibial-tuberosity"]
+    }
+  ];
+
+  const LANDMARKS = [
+    {
+      step: 1,
+      id: "mastoid",
+      name: "Mastoid Process (Temporal Bone)",
+      region: "Head & Neck",
+      coordinates: "Inferior and posterior to the external ear canal on the lateral base of the skull.",
+      palpation: "Place a finger directly behind the earlobe and press inward to feel a prominent, rounded downward-pointing bony cone.",
+      attachments: ["Sternocleidomastoid (Insertion)", "Longissimus Capitis (Insertion)", "Digastric - Posterior Belly (Origin)"]
+    },
+    {
+      step: 2,
+      id: "acromion",
+      name: "Acromion Process (Scapula)",
+      region: "Shoulder & Arm",
+      coordinates: "Superior-lateral summit of the shoulder girdle, forming the lateral point of the shoulder.",
+      palpation: "Trace your finger outward along the top ridge of the collarbone (clavicle) until it meets the flat bony roof directly above the shoulder joint.",
+      attachments: ["Deltoid - Acromial Fibers (Origin)", "Trapezius - Descending & Middle Fibers (Insertion)"]
+    },
+    {
+      step: 3,
+      id: "xiphoid",
+      name: "Xiphoid Process & Lower Costal Margin",
+      region: "Trunk & Spine",
+      coordinates: "Inferior midline tip of the sternum (breastbone) flanked by the cartilages of ribs 7–10 and the 12th floating rib.",
+      palpation: "Follow the center of the breastbone downward until it ends in a small, firm point just above the soft upper abdomen.",
+      attachments: ["Rectus Abdominis (Insertion)", "Diaphragm (Sternal & Costal Origin)", "Quadratus Lumborum (12th Rib Insertion)"]
+    },
+    {
+      step: 4,
+      id: "lumbar-tvp",
+      name: "Lumbar Transverse Processes (L1–L5)",
+      region: "Trunk & Spine",
+      coordinates: "Lateral bony levers projecting horizontally from the left and right sides of the 5 lumbar vertebrae in the lower back.",
+      palpation: "Located deep beneath the erector spinae muscles roughly 2–3 finger-widths lateral to the midline lumbar spinous bumps.",
+      attachments: ["Quadratus Lumborum (Insertion)", "Erector Spinae / Intertransversarii (Attachments)", "Psoas Major (Deep Anterior Origin)"]
+    },
+    {
+      step: 5,
+      id: "iliac-crest",
+      name: "Iliac Crest (Pelvis / Ilium)",
+      region: "Pelvis & Leg",
+      coordinates: "Superior curved upper border of the hip bone, spanning from the front hip point (ASIS) to the back hip dimple (PSIS).",
+      palpation: "Rest your hands on your waist and press downward; the solid curved bony shelf supporting your hands is the iliac crest.",
+      attachments: ["Quadratus Lumborum (Origin)", "Erector Spinae (Origin)", "Abdominal Obliques & Transversus Abdominis"]
+    },
+    {
+      step: 6,
+      id: "greater-trochanter",
+      name: "Greater Trochanter (Proximal Femur)",
+      region: "Pelvis & Leg",
+      coordinates: "Large lateral bony projection at the upper outer corner of the thigh bone, just below the hip joint.",
+      palpation: "Place your palm on the upper outer side of your thigh and rotate your leg inward and outward; the large moving knob under your hand is the greater trochanter.",
+      attachments: ["Gluteus Medius (Insertion)", "Gluteus Minimus (Insertion)", "Piriformis & Deep Lateral Rotators (Insertions)"]
+    },
+    {
+      step: 7,
+      id: "ischial-tuberosity",
+      name: "Ischial Tuberosity (Inferior Pelvis)",
+      region: "Pelvis & Leg",
+      coordinates: "Heavy, roughened inferior-posterior prominence at the base of the pelvis.",
+      palpation: "Sit upright on a firm chair with your hands underneath your gluteal fold; the two hard 'sitting bones' bearing your body weight are the ischial tuberosities.",
+      attachments: ["Biceps Femoris - Long Head (Origin)", "Semitendinosus & Semimembranosus (Origin)", "Adductor Magnus - Ischial Head (Origin)"]
+    },
+    {
+      step: 8,
+      id: "tibial-tuberosity",
+      name: "Tibial Tuberosity (Proximal Tibia)",
+      region: "Pelvis & Leg",
+      coordinates: "Anterior midline prominence on the upper shinbone, approximately 2–3 cm inferior to the bottom edge of the kneecap.",
+      palpation: "Trace straight down from the center of the kneecap (patella) across the patellar ligament until you hit the distinct hard bump on the upper shin.",
+      attachments: ["Quadriceps Femoris via Patellar Ligament (Insertion)"]
+    }
+  ];
+
+  const GLOSSARY = [
+    {
+      term: "Origin (O) vs. Insertion (I)",
+      def: "The Origin is the more fixed, proximal (closer to center/trunk) attachment that acts as an anchor. The Insertion is the more mobile, distal attachment that gets pulled toward the origin when the muscle contracts.",
+      example: "Rule of thumb: During normal contraction, the Insertion moves toward the Origin."
+    },
+    {
+      term: "Ipsilateral vs. Contralateral",
+      def: "Ipsilateral means on the SAME side of the body as the contracting muscle. Contralateral means on the OPPOSITE side of the body.",
+      example: "Right SCM contracts -> right lateral flexion (ipsilateral, same side) + left head rotation (contralateral, opposite side)."
+    },
+    {
+      term: "Anterior vs. Posterior",
+      def: "Anterior refers to the front surface of the body (belly/face side). Posterior refers to the back surface of the body (spine/heel side).",
+      example: "Muscles crossing the anterior knee (Rectus Femoris) extend the knee; muscles crossing the posterior knee (Biceps Femoris) flex it."
+    },
+    {
+      term: "Medial vs. Lateral",
+      def: "Medial means closer to the vertical center midline of the body. Lateral means farther away from the midline toward the outer side.",
+      example: "The tibial tuberosity is anterior midline; the fibular head (Biceps Femoris insertion) is on the lateral (outer) side of the knee."
+    },
+    {
+      term: "Proximal vs. Distal",
+      def: "Used primarily on limbs: Proximal means closer to where the limb attaches to the trunk; Distal means farther away from the trunk toward the fingers or toes.",
+      example: "The greater trochanter is on the proximal femur (near hip); the tibial tuberosity is distal to the knee joint."
+    },
+    {
+      term: "Abduction vs. Adduction",
+      def: "Abduction moves a limb away from the body's midline (think 'abduct' = take away). Adduction moves a limb back toward the midline (think 'add' back to the body).",
+      example: "Gluteus Medius abducts the hip (lifts leg out to the side)."
+    }
+  ];
+
+  let activeRegion = "All";
+  let activeLandmarkRegion = "All";
+  let highlightedLandmarkId = null;
+  let fcIndex = 0;
+  let score = 0;
+  let totalAsked = 0;
+
+  // Tab switching
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.querySelectorAll("section.view").forEach(v => v.classList.toggle("active", v.id === tabName));
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Render Muscles (Single-Column Structured Table)
+  function renderMuscles() {
+    const q = document.getElementById("muscleSearch").value.trim().toLowerCase();
+    const grid = document.getElementById("musclesGrid");
+    const filtered = MUSCLES.filter(m => {
+      const matchesRegion = activeRegion === "All" || m.region === activeRegion;
+      const matchesQuery = !q ||
+        m.name.toLowerCase().includes(q) ||
+        m.origin.toLowerCase().includes(q) ||
+        m.insertion.toLowerCase().includes(q) ||
+        m.action.toLowerCase().includes(q) ||
+        m.rule.toLowerCase().includes(q);
+      return matchesRegion && matchesQuery;
+    });
+
+    grid.innerHTML = filtered.map((m, idx) => `
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">${idx + 1}. ${m.name}</h3>
+          <span class="badge">${m.region}</span>
+        </div>
+        <table class="oia-table">
+          <tr>
+            <th>Origin (Anchor):</th>
+            <td>${m.origin}</td>
+          </tr>
+          <tr>
+            <th>Insertion (Moves):</th>
+            <td>${m.insertion}</td>
+          </tr>
+          <tr>
+            <th>Action:</th>
+            <td>${m.action}</td>
+          </tr>
+        </table>
+        <div class="logic-box">
+          <strong>Biomechanical Cause &amp; Effect Rule</strong>
+          ${m.rule}
+        </div>
+        <div class="chip-list">
+          <span class="chip-label">Key Bony Landmarks:</span>
+          ${m.landmarks.map(lid => {
+            const lm = LANDMARKS.find(x => x.id === lid);
+            return lm ? `<button type="button" class="chip muscle-chip" onclick="jumpToLandmark('${lid}')">Step ${lm.step}: ${lm.name} &rarr;</button>` : "";
+          }).join("")}
+        </div>
+      </article>
+    `).join("") || `<div class="card"><p>No matching muscles found. Try clearing the search filter.</p></div>`;
+  }
+
+  // Render Sequential Landmarks
+  function renderLandmarks() {
+    const q = document.getElementById("landmarkSearch").value.trim().toLowerCase();
+    const filtered = LANDMARKS.filter(l => {
+      const matchesRegion = activeLandmarkRegion === "All" || l.region === activeLandmarkRegion;
+      const matchesQuery = !q ||
+        l.name.toLowerCase().includes(q) ||
+        l.coordinates.toLowerCase().includes(q) ||
+        l.palpation.toLowerCase().includes(q) ||
+        l.attachments.some(a => a.toLowerCase().includes(q));
+      return matchesRegion && matchesQuery;
+    });
+
+    document.getElementById("landmarkCardsGrid").innerHTML = filtered.map(l => `
+      <article id="lm-${l.id}" class="landmark-step ${highlightedLandmarkId === l.id ? "highlighted" : ""}">
+        <div class="step-header">
+          <div>
+            <span class="step-number">STEP ${l.step} OF 8</span>
+            <h3>${l.name}</h3>
+          </div>
+          <span class="badge">${l.region}</span>
+        </div>
+        <table class="oia-table">
+          <tr>
+            <th>Anatomical Location:</th>
+            <td>${l.coordinates}</td>
+          </tr>
+          <tr>
+            <th>How to Palpate:</th>
+            <td>${l.palpation}</td>
+          </tr>
+        </table>
+        <div class="chip-list">
+          <span class="chip-label">Attached Structures:</span>
+          ${l.attachments.map(att => `<span class="chip">${att}</span>`).join("")}
+        </div>
+      </article>
+    `).join("") || `<div class="card"><p>No matching bony landmarks found.</p></div>`;
+  }
+
+  window.jumpToLandmark = function(id) {
+    activeLandmarkRegion = "All";
+    document.getElementById("landmarkSearch").value = "";
+    document.querySelectorAll("#landmarkRegionFilters .pill-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.lregion === "All");
+    });
+    highlightedLandmarkId = id;
+    switchTab("landmarks");
+    renderLandmarks();
+    const targetEl = document.getElementById(`lm-${id}`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  document.getElementById("muscleSearch").addEventListener("input", renderMuscles);
+  document.getElementById("landmarkSearch").addEventListener("input", renderLandmarks);
+
+  document.querySelectorAll("#regionFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#regionFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeRegion = btn.dataset.region;
+      renderMuscles();
+    });
+  });
+
+  document.querySelectorAll("#landmarkRegionFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#landmarkRegionFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeLandmarkRegion = btn.dataset.lregion;
+      highlightedLandmarkId = null;
+      renderLandmarks();
+    });
+  });
+
+  // Flashcards with predictable Spacebar toggle
+  function renderFlashcard() {
+    const m = MUSCLES[fcIndex % MUSCLES.length];
+    document.getElementById("fcRegion").textContent = `${m.region} — Card ${(fcIndex % MUSCLES.length) + 1} of ${MUSCLES.length}`;
+    document.getElementById("fcPrompt").textContent = m.name;
+    document.getElementById("fcHint").style.display = "block";
+    document.getElementById("fcAnswer").innerHTML = `
+      <table class="oia-table">
+        <tr><th>Origin:</th><td>${m.origin}</td></tr>
+        <tr><th>Insertion:</th><td>${m.insertion}</td></tr>
+        <tr><th>Action:</th><td>${m.action}</td></tr>
+      </table>
+      <div class="logic-box" style="margin-bottom:0;">
+        <strong>Biomechanical Rule</strong>
+        ${m.rule}
+      </div>
+    `;
+    document.getElementById("fcAnswer").style.display = "none";
+  }
+
+  function toggleFlashcard() {
+    const ans = document.getElementById("fcAnswer");
+    const hint = document.getElementById("fcHint");
+    const isHidden = ans.style.display === "none";
+    ans.style.display = isHidden ? "block" : "none";
+    hint.style.display = isHidden ? "none" : "block";
+  }
+
+  document.getElementById("flipCardBtn").addEventListener("click", toggleFlashcard);
+  document.getElementById("flashcardBox").addEventListener("click", toggleFlashcard);
+  document.getElementById("nextCardBtn").addEventListener("click", () => {
+    fcIndex = (fcIndex + 1) % MUSCLES.length;
+    renderFlashcard();
+  });
+  document.getElementById("prevCardBtn").addEventListener("click", () => {
+    fcIndex = (fcIndex - 1 + MUSCLES.length) % MUSCLES.length;
+    renderFlashcard();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const flashcardTabActive = document.getElementById("flashcards").classList.contains("active");
+    if (!flashcardTabActive || document.activeElement.tagName === "INPUT") return;
+
+    if (e.code === "Space") {
+      e.preventDefault();
+      toggleFlashcard();
+    } else if (e.code === "ArrowRight") {
+      fcIndex = (fcIndex + 1) % MUSCLES.length;
+      renderFlashcard();
+    } else if (e.code === "ArrowLeft") {
+      fcIndex = (fcIndex - 1 + MUSCLES.length) % MUSCLES.length;
+      renderFlashcard();
+    }
+  });
+
+  // Quiz with Detailed Verbal Rationale
+  function generateQuestion() {
+    const target = MUSCLES[Math.floor(Math.random() * MUSCLES.length)];
+    const distractors = MUSCLES.filter(m => m.name !== target.name)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+    const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+    document.getElementById("quizQuestion").textContent =
+      `Which muscle originates at "${target.origin}" and performs "${target.action}"?`;
+    const fb = document.getElementById("quizFeedback");
+    fb.style.display = "none";
+    fb.innerHTML = "";
+
+    const optContainer = document.getElementById("quizOptions");
+    optContainer.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-option";
+      btn.textContent = opt.name;
+      btn.onclick = () => {
+        totalAsked += 1;
+        document.querySelectorAll(".quiz-option").forEach(b => b.disabled = true);
+        fb.style.display = "block";
+        if (opt.name === target.name) {
+          score += 1;
+          btn.classList.add("correct");
+          fb.innerHTML = `<strong>Correct: ${target.name}.</strong><br>Insertion: ${target.insertion}.<br><em>Why:</em> ${target.rule}`;
+        } else {
+          btn.classList.add("incorrect");
+          fb.innerHTML = `<strong>Incorrect. The correct answer is ${target.name}.</strong><br>Insertion: ${target.insertion}.<br><em>Why:</em> ${target.rule}`;
+        }
+        document.getElementById("quizScore").textContent = `Score: ${score} / ${totalAsked}`;
+      };
+      optContainer.appendChild(btn);
+    });
+  }
+
+  document.getElementById("nextQuizBtn").addEventListener("click", generateQuestion);
+
+  // Glossary
+  document.getElementById("glossaryList").innerHTML = GLOSSARY.map(g => `
+    <div class="glossary-item">
+      <dt>${g.term}</dt>
+      <dd>${g.def}</dd>
+      <div class="glossary-example"><strong>Practical Rule:</strong> ${g.example}</div>
+    </div>
+  `).join("");
+
+  renderMuscles();
+  renderLandmarks();
+  renderFlashcard();
+  generateQuestion();
+</script>
+</body>
+</html>
