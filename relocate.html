@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robertson Master Relocation, Wealth &amp; Crisis-Resilience Blueprint (2026–2040)</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-alt: #fbfbfd;
+    --ink: #1d1d1f;
+    --ink-secondary: #515154;
+    --ink-muted: #86868b;
+    --accent: #0066cc;
+    --accent-soft: #e8f2ff;
+    --accent-hover: #004499;
+    --success: #1b873f;
+    --success-soft: #e6f6ec;
+    --warning: #b25900;
+    --warning-soft: #fff4e5;
+    --danger: #c92a2a;
+    --danger-soft: #ffe8e8;
+    --purple: #6f42c1;
+    --purple-soft: #f3ebff;
+    --border: #d2d2d7;
+    --border-light: #e8e8ed;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.09);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout Shell */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar Navigation */
+  .sidebar {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border-light);
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    padding: 0 10px 20px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 18px;
+  }
+
+  .brand-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .search-box {
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 9px 12px 9px 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .nav-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 12px 10px 6px;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .nav-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.25);
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(0,0,0,0.06);
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .nav-btn.active .nav-badge {
+    background: rgba(255,255,255,0.22);
+  }
+
+  .sidebar-footer {
+    margin-top: 22px;
+    padding: 14px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  /* Main Content Area */
+  .main-content {
+    flex: 1;
+    padding: 32px 40px 80px;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: var(--bg);
+    border-color: var(--ink-muted);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-purple {
+    background: var(--purple-soft);
+    color: var(--purple);
+    border-color: #d8c2ff;
+  }
+
+  .btn-purple:hover {
+    background: #e7d8ff;
+  }
+
+  /* Sections / Views */
+  .view-section {
+    display: none;
+    animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #1d1d1f 0%, #2c3e50 100%);
+    color: #ffffff;
+    padding: 32px 36px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-banner .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64b5f6;
+    margin-bottom: 8px;
+  }
+
+  .hero-banner h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  .hero-banner p {
+    font-size: 14.5px;
+    color: #d2d2d7;
+    max-width: 920px;
+  }
+
+  /* Cards & Grids */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .kpi-value.positive { color: var(--success); }
+  .kpi-value.accent { color: var(--accent); }
+  .kpi-value.warning { color: var(--warning); }
+  .kpi-value.danger { color: var(--danger); }
+  .kpi-value.purple { color: var(--purple); }
+
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin-top: 6px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .card-subtitle {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--surface-alt);
+    font-weight: 600;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tr:hover td {
+    background: #fafafc;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Pills & Tags */
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pill-blue { background: var(--accent-soft); color: var(--accent); }
+  .pill-green { background: var(--success-soft); color: var(--success); }
+  .pill-amber { background: var(--warning-soft); color: var(--warning); }
+  .pill-red { background: var(--danger-soft); color: var(--danger); }
+  .pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+  /* Interactive Sliders & Form Controls */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    background: var(--surface-alt);
+    padding: 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    margin-bottom: 20px;
+  }
+
+  .control-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .control-item span.val {
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    background: var(--surface);
+  }
+
+  /* Mode Switcher Segmented Control */
+  .segmented-bar {
+    display: inline-flex;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .seg-btn {
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* SVG Chart Container */
+  .chart-container {
+    width: 100%;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12.5px;
+    margin-top: 10px;
+    color: var(--ink-secondary);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    font-size: 13.8px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .callout.success { border-left-color: var(--success); background: var(--success-soft); }
+  .callout.warning { border-left-color: var(--warning); background: var(--warning-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* Interactive Checklists */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    background: var(--surface);
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+
+  .checklist-item:hover {
+    background: var(--surface-alt);
+  }
+
+  .checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--success);
+    cursor: pointer;
+  }
+
+  .checklist-item.done .chk-title {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .chk-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .chk-meta {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  /* Decision Matrix Scorebars */
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border-light);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  /* Print Styles */
+  @media print {
+    .sidebar, .topbar-actions, .controls-grid, .segmented-bar { display: none !important; }
+    .main-content { padding: 0; max-width: 100%; }
+    .view-section { display: block !important; page-break-after: always; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 960px) {
+    .app-shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .main-content { padding: 20px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-eyebrow">Master Strategic Dossier</div>
+      <div class="brand-title">Robertson Relocation, Wealth &amp; Resilience Blueprint</div>
+      <div class="brand-sub">Saskatoon / Arelee, SK &rarr; St. John&rsquo;s, Avalon &amp; Wind-Sheltered Inland (2026&ndash;2040)</div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="globalSearch" placeholder="Filter 4% SWR, inland shelter, tax, ETFs..." oninput="filterContent(this.value)">
+    </div>
+
+    <div class="nav-group-label">Core Strategy Modules</div>
+    <button class="nav-btn active" onclick="switchView('exec', this)">
+      <span>&#127968;</span> Executive Master Plan
+      <span class="nav-badge">Overview</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('capital', this)">
+      <span>&#128200;</span> Capital, 4% SWR &amp; ETF Sim
+      <span class="nav-badge">4% + 7%</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('disaster', this)">
+      <span>&#128737;&#65039;</span> Economic Disaster &amp; Resilience
+      <span class="nav-badge">Stress Test</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('tax', this)">
+      <span>&#128176;</span> 2026 Tax, OAS &amp; Estate Split
+      <span class="nav-badge">SK vs NL</span>
+    </button>
+
+    <div class="nav-group-label">Relocation &amp; Operations</div>
+    <button class="nav-btn" onclick="switchView('geo', this)">
+      <span>&#127794;</span> Inland Micro-Locations &amp; Matrix
+      <span class="nav-badge">9 Sites</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('rmt', this)">
+      <span>&#129658;</span> RMT Licensing &amp; Clinic Economics
+      <span class="nav-badge">CMTNL</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('healthcare', this)">
+      <span>&#129504;</span> Healthcare &amp; Psychiatric Access
+      <span class="nav-badge">St. John&rsquo;s</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('logistics', this)">
+      <span>&#128008;</span> Two-Cat Travel, Transit &amp; Ops
+      <span class="nav-badge">4,600 km</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('roadmap', this)">
+      <span>&#9989;</span> Master Execution Checklist
+      <span class="nav-badge" id="checklistBadge">0%</span>
+    </button>
+
+    <div class="sidebar-footer">
+      <strong>Offline Self-Contained Engine</strong><br>
+      Includes both <strong>4.0% Safe Withdrawal Rate (SWR)</strong> perpetual rules and <strong>7.0% Enhanced-Yield ETF</strong> models. All data persists locally in <code>localStorage</code>.
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <span class="pill pill-blue">Verified 2026 Tax &amp; Regulatory Baseline</span>
+        <span class="pill pill-purple">4.0% SWR + 7.0% Enhanced ETF Dual Engine</span>
+        <span class="pill pill-green">Coastal + Wind-Sheltered Inland Micro-Locations</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" onclick="exportStateJSON()">&#128190; Export Custom Parameters</button>
+        <button class="btn" onclick="resetAllState()">&#8634; Reset Defaults</button>
+        <button class="btn btn-primary" onclick="window.print()">&#128424; Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: EXECUTIVE MASTER PLAN                                       -->
+    <!-- =================================================================== -->
+    <section id="view-exec" class="view-section active">
+      <div class="hero-banner">
+        <div class="eyebrow">Integrated Multi-Generational Transition Blueprint</div>
+        <h1>From 1,100-Acre Prairie Landholding to a Debt-Free Wind-Sheltered Inland or Coastal Estate &amp; Perpetual Wealth Engine</h1>
+        <p>This consolidated operating plan governs the 50/50 division and sale of the Arelee, Saskatchewan agricultural property (1,100 acres, three power-serviced sites, log farmhouse, heated Quonset shop) and Saskatoon condo equity into a debt-free home and clinical base in Newfoundland&rsquo;s Avalon Peninsula—comparing <strong>wind-sheltered inland leeward valleys and forested pond basins</strong> (Salmonier/Colinet, Holyrood/Avondale inland woods, Goulds/Southlands wooded pockets) against <strong>coastal Avalon communities</strong> (Portugal Cove&ndash;St. Philip&rsquo;s, Logy Bay&ndash;Middle Cove&ndash;Outer Cove, Quidi Vidi), paired with both <strong>4.0% Safe Withdrawal Rate (SWR)</strong> and <strong>7.0% Enhanced-Yield ETF</strong> portfolio tracks, CMTNL RMT licensing, two-cat transit, and severe economic crisis fortification.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Base Combined ETF Pool</div>
+          <div class="kpi-value accent">$2,390,000</div>
+          <div class="kpi-sub">$1,195,000 per brother (50/50 split) after debt-free NL purchase</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">4.0% SWR Perpetual Draw</div>
+          <div class="kpi-value purple">$95,600 / yr</div>
+          <div class="kpi-sub">$47,800/yr each on $2.39M ($175,600/yr = $87,800 each on $4.39M)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">7.0% Enhanced Yield Draw</div>
+          <div class="kpi-value positive">$167,300 / yr</div>
+          <div class="kpi-sub">$83,650/yr each Day 1 on $2.39M ($153,650/yr each on $4.39M)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Inland Wind Shelter Gain</div>
+          <div class="kpi-value positive">-45% to -65%</div>
+          <div class="kpi-sub">Lower sustained gale/salt-spray load &amp; $150k&ndash;$400k lower purchase price</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Strategic Architecture: The Six Pillars of the Relocation</div>
+            <div class="card-subtitle">How land monetization, 4% SWR vs. 7% yield engineering, wind-sheltered inland site selection, RMT portability, and disaster resilience fit together</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Pillar 1 &bull; Asset Conversion</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Arelee Land &amp; Saskatoon Liquidity</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Execute an equal 50/50 division and sale of the 1,100-acre Arelee farm (three power-serviced sites, log farmhouse, heated Quonset shop) alongside Saskatoon condo liquidation. Leverage the <strong>Qualified Farm Property (QFP) Lifetime Capital Gains Exemption ($1,250,000 per individual)</strong> where eligible and close in a Saskatchewan Dec 31 tax year before establishing NL residency.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Pillar 2 &bull; Wind-Sheltered Inland vs. Coast</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Leeward Forested Acreage ($0 Debt)</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Buy 100% in cash ($0 mortgage). Targeting a <strong>wind-sheltered inland property</strong> (2&ndash;10+ acres on a leeward southeast slope behind mature balsam fir/spruce stands in the Salmonier/Colinet, Holyrood/Avondale, or Goulds/Bay Bulls inland corridors) cuts gale loads, salt corrosion, and wood/heat demand while staying 20&ndash;45 minutes from St. John&rsquo;s and coastal coves.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-purple" style="margin-bottom:8px;">Pillar 3 &bull; 4% SWR &amp; 7% Yield Dual Engine</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Perpetual Withdrawal &amp; Growth</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">In the simulator tab, toggle directly between a conservative <strong>4.0% Safe Withdrawal Rate (SWR)</strong> inflation-adjusted perpetual draw ($95,600/yr combined on $2.39M; $175,600/yr combined on $4.39M) and the <strong>7.0% Enhanced-Yield ETF</strong> trajectory toward $100,000+/yr per brother.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Pillar 4 &bull; Clinical Portability</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">RMT Career &amp; CMTNL Pathway</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Graduate from Axiom Career College in Saskatoon (2,200-hour competency standard), then apply for <strong>CMTNL Initial Registration</strong> (transcripts, CMTNL theory/OSCE exams, Jurisprudence exam, NLMTA membership, $3M+ liability insurance). Part-time practice (12&ndash;18 clients/wk) adds $55k&ndash;$90k/yr net income on top of passive distributions.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-red" style="margin-bottom:8px;">Pillar 5 &bull; Crisis &amp; Disaster Fortification</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Systemic Collapse &amp; Grid Resilience</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Wind-sheltered inland acreage combines NL&rsquo;s low gang/violent crime profile with tree concealment, local hardwood fuel, sheltered garden/greenhouse microclimates, bedrock well water, an EPA woodstove + 15&ndash;30 kWh LFP battery/generator microgrid, and a 6-month rolling pantry &amp; two-cat vault.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Pillar 6 &bull; Healthcare &amp; Two-Cat Ops</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Specialist Care &amp; Feline Transit</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary);">Access St. John&rsquo;s concentrated psychiatric specialist supply, the new Mental Health and Addictions Centre at Health Sciences Centre, and MUN training pipelines, while relocating both cats in a single day via Air Canada in-cabin (2 travelers = 2 carriers) or climate-controlled ferry stateroom.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Master Comparison: Wind-Sheltered Inland vs. Exposed Oceanfront vs. Hybrid / Alternative Paths</div>
+            <div class="card-subtitle">Side-by-side comparison across microclimate, capital efficiency, RMT studio zoning, and crisis survival</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategic Dimension</th>
+                <th>Option A1: Wind-Sheltered Inland Avalon (2&ndash;10+ Acres)</th>
+                <th>Option A2: Exposed Avalon Oceanfront</th>
+                <th>Option B: Hybrid (Partial SK Land + NL Base)</th>
+                <th>Option C: Sheltered Inland Valley (Nova Scotia)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Wind &amp; Weather Exposure</strong></td>
+                <td><span class="pill pill-green">Optimal Leeward Shelter</span><br>Forested ridges &amp; mature fir/spruce break prevailing west/NW/NE gales by 45%&ndash;65%; minimal salt corrosion.</td>
+                <td><span class="pill pill-amber">High Gale / Salt Spray</span><br>Direct North Atlantic gusts, horizontal rain, higher roof/window/siding maintenance.</td>
+                <td>Prairie wind exposure in SK + maritime exposure in NL.</td>
+                <td>Strong wind shelter in Annapolis/Margaree valleys; milder winter temps.</td>
+              </tr>
+              <tr>
+                <td><strong>Cash Purchase Price &amp; Leftover ETF Pool</strong></td>
+                <td><strong>$440k&ndash;$760k</strong> &rarr; leaves <strong>$2.55M&ndash;$4.60M+</strong> in ETF pool ($102k&ndash;$184k/yr at 4% SWR)</td>
+                <td>$650k&ndash;$1.15M &rarr; <strong>$2.39M&ndash;$4.39M</strong> ETF pool ($95.6k&ndash;$175.6k/yr at 4% SWR)</td>
+                <td>$1.45M&ndash;$2.10M ETF pool (capital tied in SK land)</td>
+                <td>$430k&ndash;$760k &rarr; $2.55M&ndash;$4.60M+ ETF pool</td>
+              </tr>
+              <tr>
+                <td><strong>Food, Garden &amp; Foraging</strong></td>
+                <td><strong>Sheltered microclimate</strong> for raised beds, cold frames, greenhouses, berries &amp; firewood; 20&ndash;35 min drive to coastal coves for cod/mussels.</td>
+                <td>Immediate shoreline fishing/mussels/kelp; thinner soil and wind-burn on garden beds.</td>
+                <td>Bulk grain/well in SK + freight-dependent NL base.</td>
+                <td>Orchard/vegetable valley soils; Atlantic coves 15&ndash;30 min away.</td>
+              </tr>
+              <tr>
+                <td><strong>RMT Clinic &amp; Healthcare Access</strong></td>
+                <td><strong>20&ndash;45 min to St. John&rsquo;s</strong> via TCH/regional highways; quiet acreage ideal for a dedicated home RMT sanctuary or commuter clinic.</td>
+                <td>10&ndash;25 min to St. John&rsquo;s metro &amp; Health Sciences Centre.</td>
+                <td>Split provincial health cards &amp; licensing friction.</td>
+                <td>Unregulated RMT province; 2&ndash;4.5 hrs from Halifax tertiary psychiatric care.</td>
+              </tr>
+              <tr>
+                <td><strong>Crisis &amp; Grid Resilience</strong></td>
+                <td><strong>Top Overall Resilience:</strong> Low gang/violent crime + tree concealment + abundant firewood + high solar/LFP efficiency + max liquid ETF buffer.</td>
+                <td>Strong marine food access; higher storm-surge/wind-outage stress on structure.</td>
+                <td>Dual-property upkeep &amp; travel risk during crisis.</td>
+                <td>High rural resilience; lower RMT regulatory protection.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: INTERACTIVE CAPITAL, 4% SWR & ETF SIMULATOR                 -->
+    <!-- =================================================================== -->
+    <section id="view-capital" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Per-Brother Wealth Simulator: 4.0% Safe Withdrawal Rate (SWR) &amp; Enhanced ETF Engine</div>
+            <div class="card-subtitle">Compare the classic 4.0% inflation-adjusted Safe Withdrawal Rate (Trinity Study perpetual baseline) against fixed-dollar draws and 7.0% enhanced-yield reinvestment</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-purple" onclick="applyPreset('swr4_base')">Preset: 4% SWR ($2.39M)</button>
+            <button class="btn btn-purple" onclick="applyPreset('swr4_expanded')">Preset: 4% SWR ($4.39M +$2M)</button>
+            <button class="btn" onclick="applyPreset('base')">Preset: $100k Draw @ 7%</button>
+            <button class="btn" onclick="applyPreset('expanded')">Preset: $4.39M @ 7%</button>
+            <button class="btn" onclick="applyPreset('crisis')">Preset: Crisis Stagflation</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <span style="font-size:12.5px; font-weight:700; color:var(--ink-secondary); margin-right:10px; text-transform:uppercase;">Withdrawal Rule Mode:</span>
+          <div class="segmented-bar">
+            <button class="seg-btn active" id="modeSwrBtn" onclick="setDrawMode('swr')">Percentage Safe Withdrawal Rate (e.g. 4.0% SWR)</button>
+            <button class="seg-btn" id="modeFixedBtn" onclick="setDrawMode('fixed')">Fixed Dollar Household Draw ($/Yr)</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Combined Starting Pool <span class="val" id="lblCapital">$2,390,000</span></label>
+            <input type="range" id="simCapital" min="1500000" max="6500000" step="50000" value="2390000" oninput="updateSim()">
+          </div>
+          <div class="control-item" id="swrControlWrap">
+            <label>Safe Withdrawal Rate (SWR %) <span class="val" id="lblSwr">4.00%</span></label>
+            <input type="range" id="simSwr" min="3.0" max="6.5" step="0.25" value="4.0" oninput="updateSim()">
+          </div>
+          <div class="control-item" id="fixedControlWrap" style="display:none;">
+            <label>Household Annual Draw <span class="val" id="lblDraw">$100,000</span></label>
+            <input type="range" id="simDraw" min="0" max="300000" step="5000" value="100000" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Portfolio Total Return / Yield (%) <span class="val" id="lblRate">7.00%</span></label>
+            <input type="range" id="simRate" min="4.0" max="10.0" step="0.25" value="7.0" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Projection Horizon (Years) <span class="val" id="lblYears">15 yrs</span></label>
+            <input type="range" id="simYears" min="5" max="30" step="1" value="15" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>Annual Inflation Adjustment (%) <span class="val" id="lblInf">2.0%</span></label>
+            <input type="range" id="simInf" min="0" max="6.0" step="0.5" value="2.0" oninput="updateSim()">
+          </div>
+          <div class="control-item">
+            <label>RMT Net Income Supplement (/yr) <span class="val" id="lblRmt">$0</span></label>
+            <input type="range" id="simRmt" min="0" max="120000" step="5000" value="0" oninput="updateSim()">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpi1Label">Day-1 4.0% SWR Income Each</div>
+            <div class="kpi-value purple" id="outDay1">$47,800</div>
+            <div class="kpi-sub" id="outDay1Sub">$95,600 combined (4.0% of $2,390,000)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Portfolio Yield Each</div>
+            <div class="kpi-value accent" id="outGrossEach">$83,650</div>
+            <div class="kpi-sub" id="outGrossSub">$167,300 combined @ 7.00% return (surplus reinvested)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Crossing $100k/Yr Each</div>
+            <div class="kpi-value positive" id="outCrossYear">Year 15.2</div>
+            <div class="kpi-sub" id="outTargetCap">4% SWR target pool: $5,000,000 ($2.5M each)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Year-N Income Each (Active Mode)</div>
+            <div class="kpi-value" id="outEndPartial">$98,740</div>
+            <div class="kpi-sub" id="outEndPool">Ending combined pool: $4,937,000</div>
+          </div>
+        </div>
+
+        <div class="callout purple">
+          <strong>How the 4.0% Safe Withdrawal Rate (SWR) Works With a 7.0% Portfolio Return:</strong>
+          Under the classic 4.0% SWR rule, you withdraw <strong>4.0% of the starting pool in Year 1</strong> ($95,600 combined / $47,800 each on $2.39M; or $175,600 combined / $87,800 each on $4.39M) and adjust that dollar draw by inflation each subsequent year—or dynamically take 4.0% of the growing balance. Because a 7.0% blended portfolio generates 3.0% more than a 4.0% withdrawal in Year 1, the unspent 3.0% surplus compounds the principal continuously while insulating your draw against 30-year sequence-of-returns crashes.
+        </div>
+
+        <div class="chart-container">
+          <svg id="simChart" viewBox="0 0 900 320" style="width:100%; height:auto; display:block;"></svg>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#6f42c1;"></i>4.0% SWR Dynamic/Inflation-Adjusted Draw (Per Brother)</span>
+            <span><i class="legend-dot" style="background:#0066cc;"></i>Active Strategy Total Spendable Income Each (Draw + RMT)</span>
+            <span><i class="legend-dot" style="background:#1b873f;"></i>Full Reinvestment (100% DRIP, $0 Draw, Per Brother)</span>
+            <span><i class="legend-dot" style="background:#c92a2a;"></i>Six-Figure Target ($100,000/Yr Per Brother)</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="simTable">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Starting Pool</th>
+                <th class="num">Gross Return</th>
+                <th class="num">Portfolio Draw</th>
+                <th class="num">Surplus Reinvested</th>
+                <th class="num">Ending Pool</th>
+                <th class="num">4% SWR Each</th>
+                <th class="num">Active Income Each</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Portfolio Architecture -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Dual-Purpose ETF Portfolio Architecture (Supports Both 4% SWR &amp; ~7.0% Enhanced Yield)</div>
+            <div class="card-subtitle">Balancing Canadian eligible dividends, return-of-capital (ROC) tax deferral, covered-call income, and crisis-resistant real assets</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sleeve / Bucket</th>
+                <th>Target Weight</th>
+                <th>Representative Canadian ETFs</th>
+                <th>Est. Yield</th>
+                <th>Tax &amp; Crisis Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Canadian Dividend &amp; Infrastructure Core</strong></td>
+                <td class="num">35%</td>
+                <td>XEI, VDY, ZWU (Utilities/Pipelines), XUT</td>
+                <td class="num">5.2% &ndash; 6.4%</td>
+                <td>Eligible Canadian Dividend Tax Credit; regulated monopolies (hydro, telecom, pipelines) retain pricing power in inflation.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Enhanced Covered-Call Equity &amp; Financials</strong></td>
+                <td class="num">35%</td>
+                <td>HDIV, HYLD, ZWB, BKCL / HMAX</td>
+                <td class="num">8.5% &ndash; 10.5%</td>
+                <td>Monetizes market volatility into monthly cash distributions; high Return of Capital (ROC) component lowers current-year taxable income &amp; protects OAS.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Short-Duration Fixed Income &amp; Cash T-Bills</strong></td>
+                <td class="num">15%</td>
+                <td>CBIL, CASH.TO, ZST, XSB</td>
+                <td class="num">3.5% &ndash; 4.5%</td>
+                <td>Zero-duration dry powder (2+ years of 4% SWR living expenses) so equities are never sold during a 40% market crash.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Real Assets, Gold &amp; Energy Hedge</strong></td>
+                <td class="num">15%</td>
+                <td>CGL.C / PHYS (Physical Gold), XEG, PRA</td>
+                <td class="num">2.5% &ndash; 4.5%</td>
+                <td>Protects purchasing power against sovereign currency debasement, stagflation, and geopolitical supply shocks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ECONOMIC DISASTER & RESILIENCE STRESS TEST                  -->
+    <!-- =================================================================== -->
+    <section id="view-disaster" class="view-section">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #2b1d1d 0%, #4a2525 100%);">
+        <div class="eyebrow" style="color:#ff8a80;">Severe Macroeconomic &amp; Systemic Crisis Analysis</div>
+        <h1>Arelee, SK Farm vs. Avalon Oceanfront vs. Wind-Sheltered Inland: Stress-Testing a Severe Global Economic Disaster</h1>
+        <p>A comprehensive comparative evaluation across physical security, social/gang tensions, caloric and water self-sufficiency, wind-load and heating continuity, supply-chain bottlenecks, and financial/banking survival during a prolonged depression, currency crisis, or grid disruption.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Three-Way Crisis Vulnerability &amp; Viability Matrix</div>
+            <div class="card-subtitle">Comparing the 1,100-acre Arelee rural farm, an exposed Avalon oceanfront lot, and a wind-sheltered inland property</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">Resilience Domain</th>
+                <th style="width:28%;">Arelee, SK Rural Farm (1,100 Acres, Log House, Quonset)</th>
+                <th style="width:28%;">Avalon Oceanfront (Exposed Headland / Cove)</th>
+                <th style="width:28%;">Wind-Sheltered Inland Property (Leeward Valley / Forest Buffer)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Physical Security &amp; Social / Gang Tensions</strong></td>
+                <td>
+                  <span class="pill pill-amber">Mixed / Isolated</span><br>
+                  Low density &amp; clear sightlines, but ~55 km west of Saskatoon highway corridors with higher rural theft/gang spillover onto isolated yards with fuel &amp; equipment.
+                </td>
+                <td>
+                  <span class="pill pill-green">Low Gang / Violent Crime</span><br>
+                  Strong coastal mutual aid and low gang activity; watch for urban spillover if too close to St. John&rsquo;s downtown core.
+                </td>
+                <td>
+                  <span class="pill pill-green">High Privacy + Low Gang Risk</span><br>
+                  Combines NL&rsquo;s low violent/gang crime profile with natural tree/topographic concealment from road sightlines and minimal casual trespass.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Wind, Storm &amp; Thermal Microclimate</strong></td>
+                <td>
+                  <span class="pill pill-amber">Extreme Cold (-40&deg;C)</span><br>
+                  High heating load across log house and Quonset shop; open prairie winds amplify chill and snow drifting.
+                </td>
+                <td>
+                  <span class="pill pill-amber">High Gusts &amp; Salt Spray</span><br>
+                  Milder winter temps (-5&deg;C to -12&deg;C), but fierce North Atlantic gales, horizontal rain, and salt corrosion test roofs, windows, and siding.
+                </td>
+                <td>
+                  <span class="pill pill-green">Optimal Wind &amp; Heat Profile</span><br>
+                  Forested ridges and leeward slope geometry substantially cut sustained gale speeds, wind-driven rain, and convective heat loss while keeping milder coastal/boreal temperatures.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Food Supply &amp; Caloric Self-Sufficiency</strong></td>
+                <td>
+                  <span class="pill pill-green">Bulk Grain / Well</span><br>
+                  High arable/pasture scale and Quonset storage, but short ~105&ndash;115 day frost-free window and diesel/input reliance.
+                </td>
+                <td>
+                  <span class="pill pill-amber">Ocean Abundant / Freight Risk</span><br>
+                  Direct access to marine protein (cod, mackerel, capelin, mussels, lobster); 75%&ndash;85% of store groceries rely on Marine Atlantic / Oceanex freight.
+                </td>
+                <td>
+                  <span class="pill pill-green">Garden + Forest + 20&ndash;35m Coast</span><br>
+                  Wind shelter protects fruit trees, raised beds, cold frames, and greenhouses; inland woods offer game/berries while coastal coves remain a short drive away for seafood.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. Electricity, Wood Heat &amp; Water</strong></td>
+                <td>
+                  <span class="pill pill-amber">High Thermal Demand</span><br>
+                  Three power-serviced sites &amp; wells with strong solar hours; requires large fuel/wood reserve for deep prairie freeze.
+                </td>
+                <td>
+                  <span class="pill pill-green">Hydro Grid (&gt;95%)</span><br>
+                  Clean hydro power &amp; bedrock/rainwater supply; needs woodstove + LFP/generator backup for coastal ice/wind outages.
+                </td>
+                <td>
+                  <span class="pill pill-green">Prime Wood + Hydro + Well</span><br>
+                  Abundant local firewood/timber for woodstove heat, high wind-shelter efficiency for solar/LFP backup, and bedrock well/pond water security.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5. Economic Depression &amp; Banking Resilience</strong></td>
+                <td>
+                  <span class="pill pill-amber">Illiquid Land</span><br>
+                  Farmland becomes hard to liquidate during credit freezes while RM taxes and maintenance persist.
+                </td>
+                <td>
+                  <span class="pill pill-green">Debt-Free + Liquid ETFs</span><br>
+                  $0 mortgage + liquid T-bills, gold, and dividend ETFs eliminate foreclosure risk.
+                </td>
+                <td>
+                  <span class="pill pill-green">Debt-Free + Max ETF Cushion</span><br>
+                  Lower cash purchase price leaves even more liquid ETF principal and dry powder while maintaining a zero-debt homestead.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Preparedness Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Crisis-Fortification Budget &amp; Readiness Calculator</div>
+            <div class="card-subtitle">Capital allocation out of the relocation reserve to make your coastal or wind-sheltered inland property autonomous for 6&ndash;12 months</div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Household Size (Adults) <span class="val" id="lblAdults">3 Adults</span></label>
+            <input type="range" id="prepAdults" min="2" max="5" step="1" value="3" oninput="updatePrep()">
+          </div>
+          <div class="control-item">
+            <label>Pantry &amp; Cat Supply Runway <span class="val" id="lblMonths">6 Months</span></label>
+            <input type="range" id="prepMonths" min="3" max="12" step="1" value="6" oninput="updatePrep()">
+          </div>
+          <div class="control-item">
+            <label>Energy Tier <span class="val" id="lblEnergyTier">Tier 2: Wood + LFP + Gen</span></label>
+            <select id="prepEnergy" onchange="updatePrep()">
+              <option value="1">Tier 1: EPA Woodstove + 7kW Inverter Generator ($11,500)</option>
+              <option value="2" selected>Tier 2: Woodstove + 15kWh LFP Battery + Dual-Fuel Gen ($24,000)</option>
+              <option value="3">Tier 3: Full Off-Grid Solar/Wind + 30kWh LFP + Wood + Diesel ($46,000)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Physical Bullion / Cash Reserve <span class="val" id="lblBullion">$35,000</span></label>
+            <input type="range" id="prepBullion" min="10000" max="100000" step="5000" value="35000" oninput="updatePrep()">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Fortification CapEx</div>
+            <div class="kpi-value accent" id="outPrepTotal">$69,800</div>
+            <div class="kpi-sub">One-time allocation from land sale proceeds (~2.9% of base pool)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dry Pantry &amp; Freeze-Dried</div>
+            <div class="kpi-value" id="outPrepFood">$6,300</div>
+            <div class="kpi-sub" id="outPrepFoodSub">2,200 kcal/day/adult + 2-cat food/litter reserve</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Marine &amp; Inland Foraging Kit</div>
+            <div class="kpi-value positive">$4,500</div>
+            <div class="kpi-sub">Coastal skiff/kayak gear + garden/root-cellar/wood-processing kit</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sovereign Liquidity Buffer</div>
+            <div class="kpi-value warning" id="outPrepLiquid">$35,000</div>
+            <div class="kpi-sub">CAD/USD physical cash + 1-oz Canadian Gold/Silver Maple Leafs</div>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          <strong>Critical Island Supply-Chain Rule (Newfoundland Specific):</strong>
+          Never allow household staples, prescription medications, or specialty cat food/litter to fall below a <strong>90-day rolling buffer</strong>. Winter North Atlantic storms and Marine Atlantic ferry suspensions routinely delay mainland restocking by 10&ndash;21 days even in normal years; in a sovereign debt or banking crisis, port delays could extend 60&ndash;90 days.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: 2026 TAX, OAS & ESTATE DIVISION                             -->
+    <!-- =================================================================== -->
+    <section id="view-tax" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2026 Federal &amp; Provincial Tax Comparison: Saskatchewan vs. Newfoundland &amp; Labrador</div>
+            <div class="card-subtitle">Verified 2026 CRA, Saskatchewan Finance, and NL Department of Finance brackets &amp; dividend tax credit rates</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:15px; margin-bottom:8px;">2026 Federal Brackets (Both Provinces)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>2026 Taxable Income</th><th class="num">Rate</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Up to $58,523</td><td class="num">14.00%</td></tr>
+                  <tr><td>$58,523.01 to $117,045</td><td class="num">20.50%</td></tr>
+                  <tr><td>$117,045.01 to $181,440</td><td class="num">26.00%</td></tr>
+                  <tr><td>$181,440.01 to $258,482</td><td class="num">29.00%</td></tr>
+                  <tr><td>Over $258,482</td><td class="num">33.00%</td></tr>
+                  <tr><td><strong>Federal Basic Personal Amount</strong></td><td class="num"><strong>$16,452</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:15px; margin-bottom:8px;">2026 Top Combined Marginal Rates by Income Type</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Income Character</th><th class="num">Saskatchewan</th><th class="num">Newfoundland &amp; Lab.</th><th class="num">NL Spread</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ordinary Income (Interest / RMT)</td><td class="num">47.50%</td><td class="num">54.80%</td><td class="num" style="color:var(--danger);">+7.30%</td></tr>
+                  <tr><td>Capital Gains (50% Inclusion)</td><td class="num">23.75%</td><td class="num">27.40%</td><td class="num" style="color:var(--warning);">+3.65%</td></tr>
+                  <tr><td>Canadian Eligible Dividends</td><td class="num">29.64%</td><td class="num">46.20%</td><td class="num" style="color:var(--danger);">+16.56%</td></tr>
+                  <tr><td>Non-Eligible Dividends</td><td class="num">41.34%</td><td class="num">48.96%</td><td class="num" style="color:var(--warning);">+7.62%</td></tr>
+                  <tr><td><strong>Provincial Basic Personal Amt</strong></td><td class="num"><strong>$20,381</strong></td><td class="num"><strong>$15,000</strong></td><td class="num">-$5,381</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <strong>Crucial Tax-Timing Strategy Before Changing Residency:</strong>
+          Provincial income tax for the entire calendar year is determined by your <strong>province of residence on December 31</strong>. If you trigger taxable capital gains on the Arelee land sale (beyond the $1.25M Qualified Farm Property exemption) or Saskatoon condo sale, completing the sale and closing in a calendar year where you remain resident in Saskatchewan on December 31 saves <strong>3.65% on taxable capital gains</strong> and up to <strong>7.30% on ordinary income</strong> compared to closing after moving to Newfoundland.
+        </div>
+
+        <h3 style="font-size:16px; margin: 18px 0 10px;">Five Structural Mechanisms to Neutralize NL&rsquo;s Higher Tax Rate &amp; Protect OAS</h3>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>1. Return of Capital (ROC) Covered-Call ETFs</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Covered-call ETFs (e.g., HDIV, HYLD, ZWB) distribute option premiums largely classified as <strong>Return of Capital (ROC)</strong>. ROC is <strong>not included in Line 23600 Net Income</strong>—meaning $0 current tax and $0 impact on Old Age Security (OAS) clawback thresholds—until your Adjusted Cost Base (ACB) reaches zero, after which distributions are taxed as capital gains (27.40% top NL rate vs. 46.20% eligible dividend rate).</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>2. Maxed TFSA Shelters ($109,000+ Cumulative Room Each)</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Sheltering the highest-yielding ETF units inside each brother&rsquo;s and parent&rsquo;s TFSA generates completely tax-free monthly cash flow (~$7,500&ndash;$10,000/yr per account) with zero OAS recovery impact.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>3. Qualified Farm Property (QFP) LCGE &amp; Inter-Generational Rollover</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Verify with a Saskatchewan agricultural CPA whether the 1,100-acre Arelee parcel qualifies under CRA rules for the <strong>$1,250,000 Lifetime Capital Gains Exemption</strong> per owner (or spousal/parental rollover prior to third-party sale), potentially shielding $2.5M+ of land gain from federal and provincial tax.</p>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <strong>4. Equal 50/50 Brother Co-Ownership &amp; Joint Tenancy Agreement</strong>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px;">Execute a formal Co-Ownership &amp; Shotgun/Buy-Sell Agreement before purchasing the NL estate. Splitting investment income 50/50 across two individual returns keeps both brothers in lower marginal brackets (~30%&ndash;38% effective combined rate rather than the 54.80% top bracket).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: INLAND MICRO-LOCATIONS, LOT CRITERIA & DECISION MATRIX      -->
+    <!-- =================================================================== -->
+    <section id="view-geo" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Destination, Coastal &amp; Wind-Sheltered Inland Weighting Matrix</div>
+            <div class="card-subtitle">Adjust your personal priority weights (1&ndash;10) to dynamically re-rank wind-sheltered inland pockets against coastal Avalon communities</div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Wind Shelter &amp; Leeward Microclimate <span class="val" id="wWindVal">9</span></label>
+            <input type="range" id="wWind" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Oceanfront / Scenic Proximity <span class="val" id="wOceanVal">8</span></label>
+            <input type="range" id="wOcean" min="1" max="10" value="8" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>RMT Clinic Market &amp; Income <span class="val" id="wRmtVal">9</span></label>
+            <input type="range" id="wRmt" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Crisis / Disaster Self-Sufficiency <span class="val" id="wCrisisVal">9</span></label>
+            <input type="range" id="wCrisis" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Tertiary Healthcare &amp; Psych Access <span class="val" id="wHealthVal">9</span></label>
+            <input type="range" id="wHealth" min="1" max="10" value="9" oninput="updateMatrix()">
+          </div>
+          <div class="control-item">
+            <label>Purchase Price Efficiency (Cash) <span class="val" id="wPriceVal">8</span></label>
+            <input type="range" id="wPrice" min="1" max="10" value="8" oninput="updateMatrix()">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="matrixTable">
+            <thead>
+              <tr>
+                <th>Rank &amp; Location</th>
+                <th>Typical Cash Budget</th>
+                <th>Microclimate, Wind Shelter &amp; Lifestyle Profile</th>
+                <th style="width:180px;">Weighted Fit Score</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Narrowed-Down Wind-Sheltered Inland Micro-Locations & Lot Criteria -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Shortlist: Wind-Sheltered Inland Micro-Locations &amp; Ideal Property Specifications</div>
+            <div class="card-subtitle">Comparing the top four Avalon inland pockets against your coastal Avalon shortlist across acreage, woodlot/garden ratio, RMT studio zoning, and commute time</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Inland Micro-Location</th>
+                <th>Drive to St. John&rsquo;s / HSC</th>
+                <th>Terrain &amp; Wind-Shelter Geometry</th>
+                <th>Acreage, Woodlot &amp; RMT Zoning Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Salmonier Line / Colinet River Valley (Route 90 Corridor)</strong></td>
+                <td>35&ndash;48 min via TCH &amp; Route 90</td>
+                <td>Deeply forested river &amp; pond basins shielded by interior hills; among the calmest inland microclimates on the Avalon, with warm summer valley temperatures and low gale velocity.</td>
+                <td><strong>3&ndash;15+ acres</strong> common ($420k&ndash;$680k); abundant birch/spruce firewood, sheltered valley soil for greenhouses, unincorporated/rural flexibility for a quiet retreat-style home RMT studio.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Holyrood / Avondale / Conception Harbour Inland Woods</strong></td>
+                <td>28&ndash;38 min via TCH (Hwy 1)</td>
+                <td>Wooded south- and east-facing slopes set back 2&ndash;6 km inland from Conception Bay South headlands; coastal hills block northeast sea gales while keeping bay boat launches 10 min away.</td>
+                <td><strong>1.5&ndash;6 acres</strong> ($460k&ndash;$760k); municipal rural-residential zoning generally permits home-based health/RMT offices with off-street parking.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Goulds / Petty Harbour&ndash;Maddox Cove Inland &amp; Bay Bulls Woods</strong></td>
+                <td>15&ndash;25 min to Downtown &amp; HSC</td>
+                <td>Treed interior valleys tucked behind the South Side Hills and coastal barrens; dramatically cuts Atlantic fog/gale exposure while keeping the shortest commute to St. John&rsquo;s.</td>
+                <td><strong>1&ndash;4 acres</strong> ($520k&ndash;$820k); highest client density for an on-site home RMT studio; verify municipal home-occupation bylaws (1 practitioner, dedicated entrance/parking).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Portugal Cove&ndash;St. Philip&rsquo;s / Thorburn Rd / Indian Meal Line Interior</strong></td>
+                <td>12&ndash;20 min to HSC &amp; Airport</td>
+                <td>Forested ridge-and-pond pockets between St. John&rsquo;s and Conception Bay; western/leeward tree cover buffers easterly storms while sitting 5&ndash;10 min from Bell Island ferry/bay coves.</td>
+                <td><strong>1&ndash;3 acres</strong> ($540k&ndash;$850k); strong resale liquidity, reliable Bell Aliant FibreOP, and straightforward RMT home-clinic commute.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div>
+            <h4 style="font-size:15px; margin-bottom:6px;">Ideal Lot &amp; Site Engineering Checklist</h4>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Target Acreage (2.5 to 8 Acres):</strong> Large enough to maintain a permanent 40&ndash;60 m upwind boreal windbreak belt plus 0.5&ndash;1.0 acre of cleared south-facing garden/greenhouse space, without the heavy tax/maintenance burden of 1,100 acres.</li>
+              <li><strong>3&times; to 5&times; Tree-Height Shelter Zone:</strong> Position the dwelling and garden leeward (southeast/east) of mature 12&ndash;18 m spruce/fir stands—reducing sustained wind speed by 50%&ndash;70% while keeping a 15&ndash;20 m fire-safe defensible clearing around the house.</li>
+              <li><strong>Walkout Basement / Separate Entry for RMT Studio:</strong> Look for a grade-level lower floor or detached heated workshop/garage bay that converts cleanly into a sound-insulated RMT treatment room with private client parking.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-size:15px; margin-bottom:6px;">Inland Due-Diligence &amp; Infrastructure Verification</h4>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Bedrock Well &amp; Drainage Audit:</strong> Require a pump flow test (&ge;3&ndash;5 GPM), potability/mineral lab test, and verify the house foundation sits on well-drained glacial till above bog/muskeg seepage.</li>
+              <li><strong>Heating &amp; Microgrid Readiness:</strong> Prioritize homes with an existing WETT-certified woodstove flue, 200-amp electrical panel with transfer-switch space for a dual-fuel generator/LFP battery bank, and south-facing roof/ground solar exposure.</li>
+              <li><strong>Connectivity Check:</strong> Confirm exact street-address availability of Bell Aliant FibreOP or unobstructed northern sky view for Starlink before waiving conditions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: RMT LICENSING & CLINIC ECONOMICS                            -->
+    <!-- =================================================================== -->
+    <section id="view-rmt" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">RMT Interprovincial Licensing: Saskatchewan (Axiom Career College) &rarr; Newfoundland (CMTNL)</div>
+            <div class="card-subtitle">Verified 2026-2027 regulatory pathway for graduates from an unregulated province entering a regulated province</div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <strong>Regulatory Reality Check (Unregulated SK &rarr; Regulated NL):</strong>
+          Because Saskatchewan does not have a statutory regulatory college for massage therapy, you cannot use the streamlined "Transfer Registration (Labour Mobility)" form reserved for registrants of regulated colleges (CMTO, CMTBC, CMTNB, CMTPEI). Instead, you apply via <strong>CMTNL Initial Registration</strong> upon completing your Axiom Career College diploma.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>CMTNL Requirement (2026&ndash;2027 Rules)</th>
+                <th>Action &amp; Timeline</th>
+                <th class="num">Est. Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><strong>Educational Credential Verification</strong></td>
+                <td>Submit official transcripts and diploma from Axiom Career College (Saskatoon) verifying completion of an approved 2,200-hour competency-aligned massage therapy program.</td>
+                <td class="num">$0 &ndash; $50</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><strong>CMTNL Certification Examinations</strong></td>
+                <td>Pass the CMTNL written multiple-choice theory exam and practical OSCE clinical evaluation (or recognized equivalent entry-to-practice exam).</td>
+                <td class="num">~$650 &ndash; $900</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><strong>CMTNL Online Jurisprudence Exam</strong></td>
+                <td>Complete the mandatory online self-study exam covering the NL <em>Massage Therapy Act</em>, Regulations, Standards of Practice, and Code of Ethics.</td>
+                <td class="num">Included</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><strong>NLMTA Membership &amp; Malpractice Insurance</strong></td>
+                <td>Join the Newfoundland and Labrador Massage Therapists&rsquo; Association (NLMTA) and secure mandatory professional liability insurance (&ge;$3,000,000 per occurrence).</td>
+                <td class="num">~$350 &ndash; $450</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><strong>Police Check, First Aid &amp; CMTNL Dues</strong></td>
+                <td>Provide RCMP/police Criminal Record + Vulnerable Sector Check (&lt;6 months old), valid Standard First Aid/CPR-C, and pay CMTNL annual registration ($450/yr, prorated by $35/month across the April 1&ndash;March 31 fiscal year).</td>
+                <td class="num">$450 (prorated)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RMT Clinical Economics Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">St. John&rsquo;s / Avalon RMT Practice Income &amp; Direct-Billing Estimator</div>
+            <div class="card-subtitle">Model your clinical revenue across home-studio ($0 rent) vs. multidisciplinary clinic split (70/30)</div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>Treatments Per Week <span class="val" id="lblRmtClients">15 clients/wk</span></label>
+            <input type="range" id="rmtClients" min="5" max="30" step="1" value="15" oninput="updateRmtCalc()">
+          </div>
+          <div class="control-item">
+            <label>60-Min Session Fee (St. John&rsquo;s) <span class="val" id="lblRmtFee">$115</span></label>
+            <input type="range" id="rmtFee" min="95" max="140" step="5" value="115" oninput="updateRmtCalc()">
+          </div>
+          <div class="control-item">
+            <label>Working Weeks Per Year <span class="val" id="lblRmtWeeks">46 wks</span></label>
+            <input type="range" id="rmtWeeks" min="36" max="50" step="1" value="46" oninput="updateRmtCalc()">
+          </div>
+          <div class="control-item">
+            <label>Practice Model <span class="val" id="lblRmtModel">Home Studio (100%)</span></label>
+            <select id="rmtModel" onchange="updateRmtCalc()">
+              <option value="1.0" selected>Home Studio / Sheltered Suite (100% gross, ~$4.5k overhead)</option>
+              <option value="0.70">Multidisciplinary Clinic Split (70% therapist / 30% clinic)</option>
+              <option value="0.75">Room Rental Co-Op (75% net equivalent)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Annual Gross Billings</div>
+            <div class="kpi-value" id="outRmtGross">$79,350</div>
+            <div class="kpi-sub">Eligible for Blue Cross, Sun Life, Manulife, Canada Life direct billing</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Pre-Tax Clinical Income</div>
+            <div class="kpi-value positive" id="outRmtNet">$74,850</div>
+            <div class="kpi-sub">After clinic split / supplies, JaneApp software &amp; CMTNL/NLMTA dues</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Combined Brother Income (Yr 1)</div>
+            <div class="kpi-value accent" id="outRmtCombined">$122,650</div>
+            <div class="kpi-sub">Your 4% SWR ETF share ($47,800) + RMT clinical net income</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 7: HEALTHCARE & PSYCHIATRIC ACCESS                             -->
+    <!-- =================================================================== -->
+    <section id="view-healthcare" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Psychiatric, Mental Health &amp; Tertiary Medical Access: St. John&rsquo;s vs. Saskatoon</div>
+            <div class="card-subtitle">Comparative capacity across specialist supply ratios, inpatient facilities, academic pipelines, and referral-free entry</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Healthcare Metric</th>
+                <th>St. John&rsquo;s, NL (NL Health Services &ndash; Eastern Zone)</th>
+                <th>Saskatoon, SK (Saskatchewan Health Authority)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Psychiatrist Supply per 100k</strong></td>
+                <td><strong>Higher per-capita concentration (~13&ndash;15 per 100k provincially, heavily concentrated in St. John&rsquo;s metro)</strong> due to centralized tertiary care for the entire province.</td>
+                <td>Lower per-capita ratio (~9&ndash;10 per 100k), strained by wide geographic catchment across central and northern Saskatchewan.</td>
+              </tr>
+              <tr>
+                <td><strong>Flagship Tertiary Psychiatric Facility</strong></td>
+                <td><strong>New Adult Mental Health and Addictions Centre</strong> (adjacent to Health Sciences Centre, St. John&rsquo;s) replacing Waterford Hospital with modern private inpatient rooms, psychiatric ICU, and outpatient clinics.</td>
+                <td><strong>Irene &amp; Leslie Dub&eacute; Centre for Mental Health</strong> (Royal University Hospital campus, 64 inpatient beds).</td>
+              </tr>
+              <tr>
+                <td><strong>Academic &amp; Residency Pipeline</strong></td>
+                <td><strong>Memorial University (MUN) Faculty of Medicine</strong> (Discipline of Psychiatry) &mdash; retains a high proportion of graduates locally in St. John&rsquo;s.</td>
+                <td><strong>University of Saskatchewan College of Medicine</strong> &mdash; higher out-migration of specialists to larger western centers.</td>
+              </tr>
+              <tr>
+                <td><strong>Referral-Free Entry &amp; Crisis Access</strong></td>
+                <td><strong>DoorWays Walk-In Counselling</strong> (single-session, zero referral/waitlist across St. John&rsquo;s), 811 Mental Health &amp; Addictions, and Psychiatric Assessment Unit (PAU) at Health Sciences Centre.</td>
+                <td>Mental Health &amp; Addiction Services Centralized Intake (306-655-7777), Brief &amp; Social Detox, and RUH Emergency Psychiatric team.</td>
+              </tr>
+              <tr>
+                <td><strong>Provincial Health Card Transition</strong></td>
+                <td><strong>NL Medical Care Plan (MCP):</strong> Apply immediately upon establishing residency; SK Health covers you for the 3-month interprovincial waiting period under the Canada Health Act portability rules.</td>
+                <td>Maintain active SK Health card until MCP card arrives; request full electronic medical record (EMR) &amp; prescription transfer 60 days prior to departure.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 8: TWO-CAT TRAVEL, TRANSIT & OPERATIONS                        -->
+    <!-- =================================================================== -->
+    <section id="view-logistics" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">4,600 km Two-Cat Relocation Protocol: Saskatoon &rarr; St. John&rsquo;s / Avalon</div>
+            <div class="card-subtitle">Comparing single-day air transit vs. overland + Marine Atlantic ferry options for two adult cats</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-green" style="margin-bottom:8px;">Recommended &bull; 1-Day Air Transit</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Option 1: Air Canada In-Cabin (2 Travelers = 2 Cats)</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:10px;">Total door-to-door transit time is <strong>~9 to 11 hours</strong> (YXE &rarr; YYZ or YUL &rarr; YYT) vs. 6+ days of driving and ferry crossings.</p>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Cabin Quota Rule:</strong> Air Canada allows <strong>1 in-cabin cat carrier per ticketed passenger</strong>. With you and your brother traveling together, both cats ride in-cabin under your seats ($50&ndash;$59 CAD fee per direction per pet).</li>
+              <li><strong>Soft-Sided Carrier Specs:</strong> Max dimensions ~27 cm H &times; 40 cm W &times; 55 cm L (e.g., Sherpa Original Deluxe Medium/Large).</li>
+              <li><strong>Pre-Flight Vet Protocol:</strong> Obtain a pre-flight wellness check in Saskatoon 14 days prior and test a trial dose of <strong>gabapentin</strong> (50&ndash;100 mg per cat as prescribed by your vet) 5 days before flying to confirm calm sedation without paradoxical agitation.</li>
+              <li><strong>Security Screening:</strong> Request a <strong>private screening room</strong> at YXE and YYZ/YUL CATSA checkpoints so cats are never removed from carriers in an open terminal.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <span class="pill pill-blue" style="margin-bottom:8px;">Alternative &bull; Vehicle + Household Move</span>
+            <h3 style="font-size:16px; margin-bottom:6px;">Option 2: Overland SUV + Marine Atlantic Ferry</h3>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:10px;">Ideal if driving a primary vehicle filled with high-value electronics, books, and feline gear while shipping household furniture via container.</p>
+            <ul style="font-size:13.5px; color:var(--ink-secondary); padding-left:18px;">
+              <li><strong>Route:</strong> Saskatoon &rarr; Trans-Canada Hwy 1/17 through Northern Ontario &rarr; North Sydney, NS (~4,450 km, 5 driving days at 850&ndash;900 km/day).</li>
+              <li><strong>Ferry Crossing:</strong> Book <strong>Marine Atlantic North Sydney &rarr; Argentia</strong> (seasonal mid-June to late September; 16-hr overnight crossing landing just 90 minutes from St. John&rsquo;s) or <strong>North Sydney &rarr; Port aux Basques</strong> (year-round, 6&ndash;7 hrs + 905 km Trans-Canada drive across NL).</li>
+              <li><strong>Ferry Pet Policy:</strong> Reserve a <strong>Pet-Friendly Cabin</strong> 4&ndash;6 months in advance so both cats remain with you in a private, climate-controlled stateroom rather than on the vehicle car deck.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 9: MASTER EXECUTION CHECKLIST (PERSISTENT)                     -->
+    <!-- =================================================================== -->
+    <section id="view-roadmap" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Phased Master Execution Checklist (Interactive &amp; Saved Locally)</div>
+            <div class="card-subtitle">Track progress across Estate Division, Tax Structuring, RMT Licensing, Property Acquisition, Two-Cat Transit, and Crisis Prep</div>
+          </div>
+          <div>
+            <span class="pill pill-green" id="checklistProgressText">0 of 16 Completed</span>
+          </div>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// =========================================================================
+// 1. NAVIGATION & GLOBAL SEARCH FILTER
+// =========================================================================
+function switchView(viewId, btn) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterContent(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    document.querySelectorAll('.card, tr, .checklist-item').forEach(el => el.style.display = '');
+    return;
+  }
+  const sections = ['exec', 'capital', 'disaster', 'tax', 'geo', 'rmt', 'healthcare', 'logistics', 'roadmap'];
+  for (const id of sections) {
+    const sec = document.getElementById('view-' + id);
+    if (sec && sec.innerText.toLowerCase().includes(q)) {
+      const btn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(id));
+      switchView(id, btn);
+      break;
+    }
+  }
+}
+
+// =========================================================================
+// 2. INTERACTIVE CAPITAL, 4% SWR & ETF SIMULATOR + SVG CHART
+// =========================================================================
+const fmtCAD = n => '$' + Math.round(n).toLocaleString('en-CA');
+let currentDrawMode = 'swr'; // 'swr' (4% rule) or 'fixed' ($/yr)
+
+function setDrawMode(mode) {
+  currentDrawMode = mode;
+  document.getElementById('modeSwrBtn').classList.toggle('active', mode === 'swr');
+  document.getElementById('modeFixedBtn').classList.toggle('active', mode === 'fixed');
+  document.getElementById('swrControlWrap').style.display = mode === 'swr' ? '' : 'none';
+  document.getElementById('fixedControlWrap').style.display = mode === 'fixed' ? '' : 'none';
+  updateSim();
+}
+
+function applyPreset(type) {
+  if (type === 'swr4_base') {
+    setDrawMode('swr');
+    document.getElementById('simCapital').value = 2390000;
+    document.getElementById('simSwr').value = 4.0;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'swr4_expanded') {
+    setDrawMode('swr');
+    document.getElementById('simCapital').value = 4390000;
+    document.getElementById('simSwr').value = 4.0;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'base') {
+    setDrawMode('fixed');
+    document.getElementById('simCapital').value = 2390000;
+    document.getElementById('simDraw').value = 100000;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 12;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'expanded') {
+    setDrawMode('fixed');
+    document.getElementById('simCapital').value = 4390000;
+    document.getElementById('simDraw').value = 120000;
+    document.getElementById('simRate').value = 7.0;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 2.0;
+    document.getElementById('simRmt').value = 0;
+  } else if (type === 'crisis') {
+    setDrawMode('swr');
+    document.getElementById('simCapital').value = 2390000;
+    document.getElementById('simSwr').value = 4.0;
+    document.getElementById('simRate').value = 5.25;
+    document.getElementById('simYears').value = 15;
+    document.getElementById('simInf').value = 4.0;
+    document.getElementById('simRmt').value = 35000;
+  }
+  updateSim();
+}
+
+function updateSim() {
+  const capital = parseFloat(document.getElementById('simCapital').value);
+  const swrRate = parseFloat(document.getElementById('simSwr').value) / 100;
+  const fixedDraw0 = parseFloat(document.getElementById('simDraw').value);
+  const rate = parseFloat(document.getElementById('simRate').value) / 100;
+  const years = parseInt(document.getElementById('simYears').value, 10);
+  const inf = parseFloat(document.getElementById('simInf').value) / 100;
+  const rmt = parseFloat(document.getElementById('simRmt').value);
+
+  document.getElementById('lblCapital').textContent = fmtCAD(capital);
+  document.getElementById('lblSwr').textContent = (swrRate * 100).toFixed(2) + '%';
+  document.getElementById('lblDraw').textContent = fmtCAD(fixedDraw0);
+  document.getElementById('lblRate').textContent = (rate * 100).toFixed(2) + '%';
+  document.getElementById('lblYears').textContent = years + ' yrs';
+  document.getElementById('lblInf').textContent = (inf * 100).toFixed(1) + '%';
+  document.getElementById('lblRmt').textContent = fmtCAD(rmt);
+
+  const day1GrossEach = 0.5 * capital * rate;
+  const day1Swr4Each = 0.5 * capital * 0.04;
+  const day1ActiveDraw = currentDrawMode === 'swr' ? (capital * swrRate) : fixedDraw0;
+  const day1ActiveEach = 0.5 * day1ActiveDraw + rmt;
+
+  document.getElementById('kpi1Label').textContent = currentDrawMode === 'swr'
+    ? `Day-1 ${(swrRate * 100).toFixed(1)}% SWR Income Each`
+    : 'Day-1 Fixed Draw Income Each';
+  document.getElementById('outDay1').textContent = fmtCAD(day1ActiveEach);
+  document.getElementById('outDay1Sub').textContent = currentDrawMode === 'swr'
+    ? `${fmtCAD(day1ActiveDraw)} combined (${(swrRate * 100).toFixed(2)}% SWR) + ${fmtCAD(rmt)} RMT`
+    : `${fmtCAD(fixedDraw0)} combined household draw + ${fmtCAD(rmt)} RMT`;
+
+  document.getElementById('outGrossEach').textContent = fmtCAD(day1GrossEach);
+  document.getElementById('outGrossSub').textContent = `${fmtCAD(capital * rate)} combined @ ${(rate * 100).toFixed(2)}% yield`;
+
+  const targetPoolSwr4 = 200000 / 0.04; // $5,000,000 for $100k each at 4% SWR
+  const targetPoolYield = rate > 0 ? (200000 / rate) : 0;
+  document.getElementById('outTargetCap').textContent = currentDrawMode === 'swr'
+    ? `4% SWR $100k/ea pool: ${fmtCAD(targetPoolSwr4)} (${fmtCAD(targetPoolSwr4 / 2)} ea)`
+    : `${(rate * 100).toFixed(1)}% yield $100k/ea pool: ${fmtCAD(targetPoolYield)}`;
+
+  let poolActive = capital;
+  let poolFull = capital;
+  let crossYear = null;
+
+  const startMetric = currentDrawMode === 'swr' ? day1ActiveEach : (day1GrossEach + rmt);
+  if (startMetric >= 100000) crossYear = 0;
+
+  const seriesSwr4 = [day1Swr4Each];
+  const seriesActive = [startMetric];
+  const seriesFull = [day1GrossEach];
+
+  const tbody = document.querySelector('#simTable tbody');
+  tbody.innerHTML = '';
+
+  for (let t = 1; t <= years; t++) {
+    const startP = poolActive;
+    const grossReturn = startP * rate;
+
+    // In SWR mode, take dynamic swrRate of current portfolio (or inflation-adjusted initial SWR if higher, capped for sustainability)
+    // Using dynamic swrRate of current pool models perpetual endowment/SWR scaling directly with portfolio growth:
+    const desiredHouseholdDraw = currentDrawMode === 'swr'
+      ? (startP * swrRate)
+      : (fixedDraw0 * Math.pow(1 + inf, t - 1));
+
+    const netPortfolioDraw = Math.max(0, desiredHouseholdDraw - rmt);
+    const reinvested = grossReturn - netPortfolioDraw;
+    poolActive = Math.max(0, startP + reinvested);
+    poolFull = poolFull * (1 + rate);
+
+    const swr4Each = 0.5 * poolActive * 0.04;
+    const activeSpendableEach = 0.5 * desiredHouseholdDraw + rmt;
+    const yieldCapacityEach = 0.5 * poolActive * rate + rmt;
+    const metricThisYear = currentDrawMode === 'swr' ? activeSpendableEach : yieldCapacityEach;
+    const fullEach = 0.5 * poolFull * rate;
+
+    seriesSwr4.push(swr4Each);
+    seriesActive.push(metricThisYear);
+    seriesFull.push(fullEach);
+
+    if (crossYear === null && metricThisYear >= 100000) {
+      const prev = seriesActive[t - 1];
+      const frac = (100000 - prev) / Math.max(1, metricThisYear - prev);
+      crossYear = (t - 1 + Math.max(0, Math.min(1, frac))).toFixed(1);
+    }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>Year ${t}</strong></td>
+      <td class="num">${fmtCAD(startP)}</td>
+      <td class="num">${fmtCAD(grossReturn)}</td>
+      <td class="num">${fmtCAD(netPortfolioDraw)}</td>
+      <td class="num" style="color:${reinvested >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtCAD(reinvested)}</td>
+      <td class="num"><strong>${fmtCAD(poolActive)}</strong></td>
+      <td class="num" style="color:var(--purple);">${fmtCAD(swr4Each)}</td>
+      <td class="num" style="color:${metricThisYear >= 100000 ? 'var(--success)' : 'var(--accent)'};"><strong>${fmtCAD(metricThisYear)}</strong></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById('outCrossYear').textContent = crossYear === 0
+    ? 'Day 1 (Achieved)'
+    : (crossYear !== null ? 'Year ' + crossYear : '>' + years + ' Years');
+  document.getElementById('outEndPartial').textContent = fmtCAD(seriesActive[years]);
+  document.getElementById('outEndPool').textContent = 'Ending combined pool: ' + fmtCAD(poolActive);
+
+  drawSimSVG(seriesSwr4, seriesActive, seriesFull, years);
+  updateRmtCalc();
+  saveUserPrefs();
+}
+
+function drawSimSVG(sSwr4, sActive, sFull, years) {
+  const svg = document.getElementById('simChart');
+  const W = 900, H = 320, padL = 75, padR = 30, padT = 25, padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxVal = Math.max(120000, ...sFull, ...sActive, ...sSwr4) * 1.08;
+  const minVal = 0;
+
+  const xPos = i => padL + (i / years) * plotW;
+  const yPos = v => padT + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
+
+  let gridHTML = '';
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const val = (maxVal / steps) * i;
+    const y = yPos(val);
+    gridHTML += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e2e8" stroke-width="1"/>`;
+    gridHTML += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6e6e73" font-family="monospace">$${Math.round(val / 1000)}k</text>`;
+  }
+
+  for (let t = 0; t <= years; t += Math.max(1, Math.floor(years / 10))) {
+    const x = xPos(t);
+    gridHTML += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#6e6e73">Yr ${t}</text>`;
+  }
+
+  const ptsSwr4 = sSwr4.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+  const ptsActive = sActive.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+  const ptsFull = sFull.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+  const areaActive = `${padL},${yPos(0)} ${ptsActive} ${xPos(years)},${yPos(0)}`;
+  const targetY = yPos(100000);
+
+  svg.innerHTML = `
+    ${gridHTML}
+    <polygon points="${areaActive}" fill="rgba(0, 102, 204, 0.08)"/>
+    <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6,5"/>
+    <text x="${W - padR - 6}" y="${targetY - 6}" text-anchor="end" font-size="11" font-weight="bold" fill="#c92a2a">$100k/Yr Target</text>
+    <polyline fill="none" stroke="#1b873f" stroke-width="2.2" points="${ptsFull}"/>
+    <polyline fill="none" stroke="#0066cc" stroke-width="2.8" points="${ptsActive}"/>
+    <polyline fill="none" stroke="#6f42c1" stroke-width="2.6" stroke-dasharray="4,3" points="${ptsSwr4}"/>
+    ${sActive.map((v, i) => `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="3.2" fill="#0066cc"/>`).join('')}
+  `;
+}
+
+// =========================================================================
+// 3. CRISIS PREPAREDNESS CALCULATOR
+// =========================================================================
+function updatePrep() {
+  const adults = parseInt(document.getElementById('prepAdults').value, 10);
+  const months = parseInt(document.getElementById('prepMonths').value, 10);
+  const tier = parseInt(document.getElementById('prepEnergy').value, 10);
+  const bullion = parseInt(document.getElementById('prepBullion').value, 10);
+
+  document.getElementById('lblAdults').textContent = adults + ' Adults';
+  document.getElementById('lblMonths').textContent = months + ' Months';
+  const tierLabels = {
+    1: 'Tier 1: Wood + 7kW Gen',
+    2: 'Tier 2: Wood + LFP + Gen',
+    3: 'Tier 3: Full Off-Grid Solar/Wind'
+  };
+  document.getElementById('lblEnergyTier').textContent = tierLabels[tier];
+  document.getElementById('lblBullion').textContent = fmtCAD(bullion);
+
+  const energyCosts = { 1: 11500, 2: 24000, 3: 46000 };
+  const foodCost = adults * months * 320 + months * 110;
+  const marineCost = 4500;
+  const total = energyCosts[tier] + foodCost + marineCost + bullion;
+
+  document.getElementById('outPrepTotal').textContent = fmtCAD(total);
+  document.getElementById('outPrepFood').textContent = fmtCAD(foodCost);
+  document.getElementById('outPrepFoodSub').textContent = `${adults} adults + 2 cats for ${months} months`;
+  document.getElementById('outPrepLiquid').textContent = fmtCAD(bullion);
+}
+
+// =========================================================================
+// 4. DESTINATION WEIGHTED DECISION MATRIX (COASTAL + WIND-SHELTERED INLAND)
+// =========================================================================
+const destinations = [
+  {
+    name: "Wind-Sheltered Inland Leeward Valley (Salmonier / Colinet / Route 90 Forest Belt)",
+    budget: "$420k – $680k CAD",
+    profile: "Deeply forested river/pond basins shielded by interior hills; 45%–65% lower gale speeds, firewood/garden autonomy, 35–48 min to St. John's.",
+    scores: { wind: 9.8, ocean: 6.2, rmt: 8.3, crisis: 9.6, health: 8.7, price: 8.8 }
+  },
+  {
+    name: "Sheltered Inland Woods & Pond Pockets (Holyrood / Avondale / Conception Bay Inland)",
+    budget: "$460k – $760k CAD",
+    profile: "Wooded south/east-facing slopes set back 2–6 km from Conception Bay; coastal ridges block sea gales while keeping TCH access to St. John's (28–38 min).",
+    scores: { wind: 9.2, ocean: 7.2, rmt: 8.6, crisis: 9.2, health: 9.0, price: 8.4 }
+  },
+  {
+    name: "Goulds / Petty Harbour–Maddox Cove Inland & Bay Bulls Woods",
+    budget: "$520k – $820k CAD",
+    profile: "Treed interior valleys behind the South Side Hills; dramatically cuts Atlantic fog/gales while staying 15–25 min from Downtown & Health Sciences Centre.",
+    scores: { wind: 8.5, ocean: 8.0, rmt: 9.1, crisis: 8.8, health: 9.4, price: 8.0 }
+  },
+  {
+    name: "Portugal Cove – St. Philip's (Treed Ridge & Leeward Bay Pockets)",
+    budget: "$540k – $850k CAD",
+    profile: "Sheltered western sunsets facing Bell Island, 12–20 min to St. John's & HSC; forested interior lots offer strong wind buffering plus bay access.",
+    scores: { wind: 7.8, ocean: 9.2, rmt: 8.6, crisis: 9.0, health: 9.3, price: 7.8 }
+  },
+  {
+    name: "Logy Bay – Middle Cove – Outer Cove (Coastal Avalon Shortlist)",
+    budget: "$650k – $1.15M CAD",
+    profile: "Dramatic oceanfront cliffs & 1–3 acre lots 12 min north of St. John's; top Atlantic views, requires wind-rated envelope & wood/LFP backup.",
+    scores: { wind: 5.5, ocean: 10.0, rmt: 8.5, crisis: 9.0, health: 9.5, price: 6.2 }
+  },
+  {
+    name: "Quidi Vidi Village & East End St. John's (Coastal Avalon Shortlist)",
+    budget: "$625k – $950k CAD",
+    profile: "Historic harbour cove 5 min from downtown & Health Sciences Centre; walkable trails, direct Atlantic access, top RMT clinic catchment.",
+    scores: { wind: 6.2, ocean: 9.5, rmt: 9.5, crisis: 7.5, health: 10.0, price: 6.5 }
+  },
+  {
+    name: "Torbay & Flatrock Corridor (Inland / Treed Pockets)",
+    budget: "$480k – $780k CAD",
+    profile: "15–20 min north of St. John's; interior treed lots shelter better than exposed shoreline, straightforward home-occupation RMT zoning.",
+    scores: { wind: 7.3, ocean: 8.2, rmt: 8.3, crisis: 8.8, health: 9.0, price: 8.4 }
+  },
+  {
+    name: "Wind-Sheltered Inland Valley — Nova Scotia (Annapolis / Margaree / Antigonish)",
+    budget: "$430k – $760k CAD",
+    profile: "Rich agricultural/forested valleys with strong wind shelter and milder microclimate, but unregulated RMT market and distance to Halifax tertiary care.",
+    scores: { wind: 9.4, ocean: 7.5, rmt: 6.4, crisis: 8.8, health: 6.0, price: 8.7 }
+  },
+  {
+    name: "Retain Arelee, SK Farm (Status Quo)",
+    budget: "$0 Acquisition (Existing)",
+    profile: "1,100 acres & Quonset shop; high grain/well capacity, but -40°C heating load, prairie wind exposure, rural crime corridor & illiquid land.",
+    scores: { wind: 4.5, ocean: 1.0, rmt: 6.8, crisis: 7.2, health: 7.5, price: 9.5 }
+  }
+];
+
+function updateMatrix() {
+  const w = {
+    wind: parseInt(document.getElementById('wWind').value, 10),
+    ocean: parseInt(document.getElementById('wOcean').value, 10),
+    rmt: parseInt(document.getElementById('wRmt').value, 10),
+    crisis: parseInt(document.getElementById('wCrisis').value, 10),
+    health: parseInt(document.getElementById('wHealth').value, 10),
+    price: parseInt(document.getElementById('wPrice').value, 10)
+  };
+  document.getElementById('wWindVal').textContent = w.wind;
+  document.getElementById('wOceanVal').textContent = w.ocean;
+  document.getElementById('wRmtVal').textContent = w.rmt;
+  document.getElementById('wCrisisVal').textContent = w.crisis;
+  document.getElementById('wHealthVal').textContent = w.health;
+  document.getElementById('wPriceVal').textContent = w.price;
+
+  const totalW = w.wind + w.ocean + w.rmt + w.crisis + w.health + w.price;
+  const ranked = destinations.map(d => {
+    const weighted = (
+      d.scores.wind * w.wind +
+      d.scores.ocean * w.ocean +
+      d.scores.rmt * w.rmt +
+      d.scores.crisis * w.crisis +
+      d.scores.health * w.health +
+      d.scores.price * w.price
+    ) / totalW;
+    return { ...d, score: weighted };
+  }).sort((a, b) => b.score - a.score);
+
+  const tbody = document.querySelector('#matrixTable tbody');
+  tbody.innerHTML = '';
+  ranked.forEach((item, idx) => {
+    const pct = (item.score * 10).toFixed(1);
+    const color = idx === 0 ? 'var(--success)' : (idx <= 2 ? 'var(--accent)' : 'var(--ink-muted)');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="pill ${idx === 0 ? 'pill-green' : 'pill-blue'}">#${idx + 1}</span> <strong>${item.name}</strong></td>
+      <td style="white-space:nowrap;">${item.budget}</td>
+      <td style="font-size:13px; color:var(--ink-secondary);">${item.profile}</td>
+      <td>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;">
+          <span>${item.score.toFixed(2)} / 10</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// =========================================================================
+// 5. PERSISTENT MASTER EXECUTION CHECKLIST
+// =========================================================================
+const checklistData = [
+  { id: 'c1', phase: 'Phase 1: Estate & Tax', title: 'Execute Formal 50/50 Brother Co-Ownership & Division Agreement', meta: 'Legal documentation governing the equal division of Arelee 1,100-acre proceeds and joint NL asset governance.' },
+  { id: 'c2', phase: 'Phase 1: Estate & Tax', title: 'Obtain Farm & Condo Appraisals + CRA Qualified Farm Property (QFP) Audit', meta: 'Confirm eligibility for the $1,250,000 Lifetime Capital Gains Exemption per owner before listing.' },
+  { id: 'c3', phase: 'Phase 1: Estate & Tax', title: 'Coordinate Dec 31 Provincial Tax Residency Cutoff Date', meta: 'Close major capital gains while still SK tax-resident on Dec 31 to save 3.65%–7.30% marginal tax vs. NL.' },
+  { id: 'c4', phase: 'Phase 2: RMT Career', title: 'Complete Axiom Career College RMT Diploma & Clinical Practicum Hours', meta: 'Ensure official transcripts document full 2,200-hour national competency alignment for CMTNL.' },
+  { id: 'c5', phase: 'Phase 2: RMT Career', title: 'Apply to CMTNL Initial Registration & Book Certification Exams', meta: 'Submit transcripts, RCMP Vulnerable Sector Check (<6 mos), Standard First Aid/CPR-C, and complete CMTNL Jurisprudence Exam.' },
+  { id: 'c6', phase: 'Phase 2: RMT Career', title: 'Activate NLMTA Membership & $3M+ Professional Liability Insurance', meta: 'Mandatory prerequisite before CMTNL issues active registration number for direct insurance billing.' },
+  { id: 'c7', phase: 'Phase 3: Capital Deployment', title: 'Max Out TFSAs for All Adult Household Members ($109k+ Room Each)', meta: 'Deploy highest-yielding covered-call/dividend ETFs inside TFSAs for 100% tax-free, OAS-safe cash flow.' },
+  { id: 'c8', phase: 'Phase 3: Capital Deployment', title: 'Deploy $2.39M (or $4.39M) Non-Registered ETF Portfolio with 4% SWR / 7% Yield Rules', meta: '35% Canadian Dividend/Infra, 35% High-ROC Covered Call, 15% T-Bill Dry Powder, 15% Gold/Real Assets.' },
+  { id: 'c9', phase: 'Phase 3: Capital Deployment', title: 'Establish 24-Month Cash / T-Bill Buffer (CBIL / CASH.TO)', meta: 'Eliminates forced selling during equity bear markets or banking liquidity freezes.' },
+  { id: 'c10', phase: 'Phase 4: Real Estate', title: 'Screen Wind-Sheltered Inland Micro-Locations vs. Coastal Avalon Shortlist', meta: 'Compare Salmonier/Colinet, Holyrood/Avondale, and Goulds/Bay Bulls inland treed valleys against Portugal Cove and Logy Bay.' },
+  { id: 'c11', phase: 'Phase 4: Real Estate', title: 'Verify Windbreak Forestry (3x–5x Tree Height), Well Yield, RMT Zoning & FibreOP', meta: 'Check upwind boreal shelter, bedrock well flow, home-occupation studio zoning, and Bell Aliant FibreOP / Starlink.' },
+  { id: 'c12', phase: 'Phase 5: Healthcare', title: 'Request Full EMR & Prescription Transfers 60 Days Pre-Move', meta: 'Transition psychiatric/specialist care to St. John's Eastern Zone / Health Sciences Centre and register for NL MCP card.' },
+  { id: 'c13', phase: 'Phase 6: Two-Cat Ops', title: 'Book Air Canada In-Cabin Pet Spots (2 Passengers = 2 Carriers)', meta: 'Schedule vet wellness check + trial gabapentin dose 14 days pre-flight; request CATSA private screening rooms.' },
+  { id: 'c14', phase: 'Phase 7: Crisis Fortification', title: 'Install EPA Woodstove, 5-Cord Dry Hardwood & Dual-Fuel Generator / LFP Bank', meta: 'Protects against North Atlantic ice-storm grid outages and sovereign energy shocks.' },
+  { id: 'c15', phase: 'Phase 7: Crisis Fortification', title: 'Stock 6-Month Rolling Pantry, Water Filtration & Two-Cat Supply Vault', meta: 'Buffers against 14–60 day Marine Atlantic ferry/port disruptions.' },
+  { id: 'c16', phase: 'Phase 7: Crisis Fortification', title: 'Establish Physical Bullion & Multi-Currency Cash Reserve', meta: 'Keep CAD/USD cash + 1-oz Canadian Maple Leaf coins in a bolted fireproof safe.' }
+];
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}');
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = '';
+  let doneCount = 0;
+
+  checklistData.forEach(item => {
+    const isDone = !!saved[item.id];
+    if (isDone) doneCount++;
+    const div = document.createElement('label');
+    div.className = 'checklist-item' + (isDone ? ' done' : '');
+    div.innerHTML = `
+      <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)">
+      <div>
+        <div class="chk-title"><span class="pill pill-blue" style="margin-right:6px;">${item.phase}</span>${item.title}</div>
+        <div class="chk-meta">${item.meta}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  const pct = Math.round((doneCount / checklistData.length) * 100);
+  document.getElementById('checklistBadge').textContent = pct + '%';
+  document.getElementById('checklistProgressText').textContent = `${doneCount} of ${checklistData.length} Completed (${pct}%)`;
+}
+
+function toggleCheck(id, val) {
+  const saved = JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}');
+  saved[id] = val;
+  localStorage.setItem('robertson_reloc_checks', JSON.stringify(saved));
+  renderChecklist();
+}
+
+// =========================================================================
+// 6. RMT CLINIC CALCULATOR & STATE PERSISTENCE
+// =========================================================================
+function updateRmtCalc() {
+  const clients = parseInt(document.getElementById('rmtClients').value, 10);
+  const fee = parseInt(document.getElementById('rmtFee').value, 10);
+  const weeks = parseInt(document.getElementById('rmtWeeks').value, 10);
+  const split = parseFloat(document.getElementById('rmtModel').value);
+
+  document.getElementById('lblRmtClients').textContent = clients + ' clients/wk';
+  document.getElementById('lblRmtFee').textContent = '$' + fee;
+  document.getElementById('lblRmtWeeks').textContent = weeks + ' wks';
+  document.getElementById('lblRmtModel').textContent = split === 1.0 ? 'Home Studio (100%)' : (split === 0.7 ? '70/30 Clinic Split' : '75% Co-Op');
+
+  const gross = clients * fee * weeks;
+  const net = split === 1.0 ? Math.max(0, gross - 4500) : gross * split;
+  const capital = parseFloat(document.getElementById('simCapital').value);
+  const swrRate = parseFloat(document.getElementById('simSwr').value) / 100;
+  const rate = parseFloat(document.getElementById('simRate').value) / 100;
+  const etfEach = currentDrawMode === 'swr' ? (0.5 * capital * swrRate) : (0.5 * capital * rate);
+
+  document.getElementById('outRmtGross').textContent = fmtCAD(gross);
+  document.getElementById('outRmtNet').textContent = fmtCAD(net);
+  document.getElementById('outRmtCombined').textContent = fmtCAD(etfEach + net);
+}
+
+function saveUserPrefs() {
+  const prefs = {
+    mode: currentDrawMode,
+    capital: document.getElementById('simCapital').value,
+    swr: document.getElementById('simSwr').value,
+    draw: document.getElementById('simDraw').value,
+    rate: document.getElementById('simRate').value,
+    years: document.getElementById('simYears').value,
+    inf: document.getElementById('simInf').value,
+    rmt: document.getElementById('simRmt').value
+  };
+  localStorage.setItem('robertson_reloc_prefs', JSON.stringify(prefs));
+}
+
+function loadUserPrefs() {
+  const raw = localStorage.getItem('robertson_reloc_prefs');
+  if (!raw) return;
+  try {
+    const p = JSON.parse(raw);
+    if (p.mode) setDrawMode(p.mode);
+    if (p.capital) document.getElementById('simCapital').value = p.capital;
+    if (p.swr) document.getElementById('simSwr').value = p.swr;
+    if (p.draw) document.getElementById('simDraw').value = p.draw;
+    if (p.rate) document.getElementById('simRate').value = p.rate;
+    if (p.years) document.getElementById('simYears').value = p.years;
+    if (p.inf) document.getElementById('simInf').value = p.inf;
+    if (p.rmt) document.getElementById('simRmt').value = p.rmt;
+  } catch (e) {}
+}
+
+function exportStateJSON() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    simulator: JSON.parse(localStorage.getItem('robertson_reloc_prefs') || '{}'),
+    checklist: JSON.parse(localStorage.getItem('robertson_reloc_checks') || '{}')
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'robertson_relocation_state_2026.json';
+  a.click();
+}
+
+function resetAllState() {
+  localStorage.removeItem('robertson_reloc_prefs');
+  localStorage.removeItem('robertson_reloc_checks');
+  applyPreset('swr4_base');
+  renderChecklist();
+}
+
+// Boot
+window.addEventListener('DOMContentLoaded', () => {
+  loadUserPrefs();
+  updateSim();
+  updatePrep();
+  updateMatrix();
+  updateRmtCalc();
+  renderChecklist();
+});
+</script>
+</body>
+</html>
